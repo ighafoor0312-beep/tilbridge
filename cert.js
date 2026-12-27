@@ -1,7 +1,17 @@
 // Certificate drawing, shared: build.py puts it into the app page and copies it to cert.js for verify.html.
-// The approved design (img/cert-a1.jpg, sample details erased) with the real details on top.
-// Medal colour by score: silver < 80 %, gold 80–94 % (the picture's own), navy ≥ 95 %.
-const LGCERT=(()=>{const E=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c])),MEDAL={Completed:'img/medal-silver.png',Excellence:'img/medal-navy.png'};
+// The approved design per level (img/cert-a1.jpg, img/cert-b2.jpg: sample details erased) with the real details on top.
+// The seal (drawn here, the TilBridge logo in the middle) covers the picture's old medal. Colour by score: silver < 80 %, gold 80–94 %, navy ≥ 95 %.
+const LGCERT=(()=>{const E=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c])),PIC={'en-b2':'img/cert-b2.jpg'},LVL=b=>/^en-(a1|a2|b1|b2)$/.test(b||'')?b.slice(3).toUpperCase():'A1';
+// seal: scalloped metal edge, two rings, curved text, the logo in the middle
+function seal(kind){const P={gold:['#f1dc9c','#b98a3b','#dcbc6c','#fbf7ea','#a27a32','img/logo-light.png'],silver:['#f4f5f7','#9aa1aa','#d3d7dc','#f6f7f8','#7d858f','img/logo-light.png'],navy:['#f1dc9c','#b98a3b','#dcbc6c','#14294a','#e2c57c','img/logo-dark.png']}[kind],id='lcs'+kind,pts=[];
+ for(let i=0;i<=360;i++){const t=i*Math.PI/180,r=95+2.6*Math.cos(40*t);pts.push((100+r*Math.sin(t)).toFixed(2)+','+(100-r*Math.cos(t)).toFixed(2))}
+ return `<svg class="lcmedal" viewBox="0 0 200 200" role="img" aria-label="${kind} seal"><defs><linearGradient id="${id}g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="${P[0]}"/><stop offset=".55" stop-color="${P[1]}"/><stop offset="1" stop-color="${P[2]}"/></linearGradient>`
+ +`<path id="${id}t" d="M100,100 m-66,0 a66,66 0 1,1 132,0 a66,66 0 1,1 -132,0"/><path id="${id}b" d="M100,100 m-74,0 a74,74 0 0,0 148,0"/></defs>`
+ +`<circle cx="100" cy="100" r="99" fill="#f8f7f2"/><polygon points="${pts.join(' ')}" fill="url(#${id}g)"/><circle cx="100" cy="100" r="82" fill="${P[3]}"/>`
+ +`<circle cx="100" cy="100" r="79" fill="none" stroke="url(#${id}g)" stroke-width="2"/><circle cx="100" cy="100" r="53" fill="none" stroke="url(#${id}g)" stroke-width="1.2"/>`
+ +`<text font-family="Inter,sans-serif" font-weight="600" font-size="12.5" letter-spacing="2.2" fill="${P[4]}"><textPath href="#${id}t" startOffset="25%" text-anchor="middle">TILBRIDGE</textPath></text>`
+ +`<text font-family="Inter,sans-serif" font-weight="600" font-size="10" letter-spacing="1.6" fill="${P[4]}"><textPath href="#${id}b" startOffset="50%" text-anchor="middle">ENGLISH LANGUAGE LEARNING</textPath></text>`
+ +`<text x="38" y="104" font-size="9" fill="${P[4]}" text-anchor="middle">★</text><text x="162" y="104" font-size="9" fill="${P[4]}" text-anchor="middle">★</text><image href="${P[5]}" x="55" y="77" width="90" height="48"/></svg>`}
 const CSS=`/* certificate: the approved picture (1176 × 832) with the learner's details placed on top; positions are % of the picture */
 .lc{position:relative;container-type:inline-size;aspect-ratio:1176/832;overflow:hidden;color:#14294a;text-align:center;border-radius:4px;box-shadow:0 4px 20px #0003;background:#f7f6f1;-webkit-print-color-adjust:exact;print-color-adjust:exact}
 .lc>*{position:absolute}.lcbg{inset:0;width:100%;height:100%;display:block}
@@ -20,12 +30,12 @@ const CSS=`/* certificate: the approved picture (1176 × 832) with the learner's
 `;let added=false;
 function doc(c,v,qr){if(!added&&document.head){const s=document.createElement('style');s.textContent=CSS;document.head.append(s);added=true}
  const cyr=/[\u0400-\u04FF]/.test(c.name);
- return `<div class="czw"><div class="lc"><img class="lcbg" src="img/cert-a1.jpg" alt="">
+ return `<div class="czw"><div class="lc"><img class="lcbg" src="${PIC[c.book]||'img/cert-a1.jpg'}" alt="">
  <div class="lcname${cyr?' lcyr':''}" lang="${cyr?'kk':'en'}">${E(c.name)}</div>
  <div class="lcv lcdate">${E(c.date)}</div><div class="lcv lcscore">${E(c.avg)}%</div><div class="lcv lcid">ID ${E(c.id)}</div>
- <img class="lcsign" src="img/signature.png" alt="Signature"><div class="lcsl">TilBridge · English A1, Lessons 1–${E(c.lessons)}</div><div class="lcsl2">Issued in the TilBridge app</div>
- ${MEDAL[c.level]?`<img class="lcmedal" src="${MEDAL[c.level]}" alt="${E(c.level)} medal">`:`<span class="lcmedal" role="img" aria-label="${E(c.level)} medal"></span>`}
+ <img class="lcsign" src="img/signature.png" alt="Signature"><div class="lcsl">TilBridge · English ${LVL(c.book)}, Lessons 1–${E(c.lessons)}</div><div class="lcsl2">Issued in the TilBridge app</div>
+ ${seal({Completed:'silver',Excellence:'navy'}[c.level]||'gold')}
  <div class="lcqr">${qr||'<div class="ph"></div>'}</div>
  <div class="lcnote">TilBridge қолданбасында оқығанын растайды. Ресми тіл сертификаты емес (CEFR, IELTS).</div>
  ${c.status==='revoked'?'<div class="lcrev" lang="en">REVOKED</div>':''}</div></div>`}
-return{doc}})();
+return{doc,seal,level:LVL}})();
