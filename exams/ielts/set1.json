@@ -1,0 +1,1112 @@
+{
+ "v": 1,
+ "id": "ielts-1",
+ "exam": "ielts",
+ "title": "Mock Test 1",
+ "name": "IELTS Academic",
+ "voices": {
+  "R": "en-GB-RyanNeural",
+  "H": "en-NZ-MollyNeural",
+  "G": "en-GB-SoniaNeural",
+  "J": "en-GB-ThomasNeural",
+  "M": "en-AU-NatashaNeural",
+  "E": "en-GB-LibbyNeural",
+  "L": "en-US-ChristopherNeural",
+  "X": "en-GB-RyanNeural"
+ },
+ "listening": {
+  "min": 30,
+  "parts": [
+   {
+    "n": 1,
+    "id": "i1p1",
+    "intro": "Part 1. You will hear a woman calling a leisure centre.",
+    "groups": [
+     {
+      "type": "gap",
+      "rubric": "Complete the form below. Write ONE WORD AND/OR A NUMBER for each answer.",
+      "title": "Lakeside Leisure Centre – Membership form",
+      "lines": [
+       "Type of membership: standard",
+       "Monthly cost: £{1}",
+       "Name: Hannah {2}",
+       "Address: Flat 3, 48 {3} Road",
+       "Mobile: {4}",
+       "Heard about the centre from: a {5}",
+       "Induction session: {6}, 10 a.m.",
+       "Bring: a {7} for the membership card",
+       "Activity that costs extra: the {8} wall",
+       "Cost: £{9} per session",
+       "Parking: register your {10} at reception"
+      ],
+      "limit": "ONE WORD AND/OR A NUMBER"
+     }
+    ]
+   },
+   {
+    "n": 2,
+    "id": "i1p2",
+    "intro": "Part 2. You will hear a guide talking to new volunteers at a wetland centre.",
+    "groups": [
+     {
+      "type": "mc",
+      "rubric": "Choose the correct letter, A, B or C.",
+      "items": [
+       {
+        "n": 11,
+        "q": "Volunteers who want to work at weekends must",
+        "o": [
+         "have worked at the centre before.",
+         "also work one weekday shift a month.",
+         "give at least two mornings a week."
+        ],
+        "a": 1
+       },
+       {
+        "n": 12,
+        "q": "What do volunteers need to bring themselves?",
+        "o": [
+         "a green fleece",
+         "a bright jacket",
+         "waterproof boots"
+        ],
+        "a": 2
+       },
+       {
+        "n": 13,
+        "q": "According to the guide, the most important quality for the bird count is",
+        "o": [
+         "patience.",
+         "expert knowledge.",
+         "good eyesight."
+        ],
+        "a": 0
+       },
+       {
+        "n": 14,
+        "q": "On the last Friday of the month, the centre",
+        "o": [
+         "closes early.",
+         "provides lunch for volunteers.",
+         "holds a staff meeting."
+        ],
+        "a": 1
+       }
+      ]
+     },
+     {
+      "type": "map",
+      "rubric": "Label the map below. Write the correct letter, A–H, next to Questions 15–20.",
+      "title": "Willowbank Wetland Centre",
+      "map": {
+       "w": 400,
+       "h": 300,
+       "letters": {
+        "A": [
+         338,
+         252
+        ],
+        "B": [
+         78,
+         150
+        ],
+        "C": [
+         322,
+         150
+        ],
+        "D": [
+         118,
+         78
+        ],
+        "E": [
+         282,
+         78
+        ],
+        "F": [
+         200,
+         202
+        ],
+        "G": [
+         200,
+         22
+        ],
+        "H": [
+         44,
+         46
+        ]
+       },
+       "labels": [
+        [
+         "Visitor centre",
+         200,
+         258
+        ],
+        [
+         "Main entrance",
+         200,
+         292
+        ],
+        [
+         "Lake",
+         200,
+         146
+        ]
+       ]
+      },
+      "items": [
+       {
+        "n": 15,
+        "q": "bird hide",
+        "a": "D"
+       },
+       {
+        "n": 16,
+        "q": "picnic area",
+        "a": "A"
+       },
+       {
+        "n": 17,
+        "q": "tool shed",
+        "a": "B"
+       },
+       {
+        "n": 18,
+        "q": "children's pond",
+        "a": "F"
+       },
+       {
+        "n": 19,
+        "q": "first-aid point",
+        "a": "C"
+       },
+       {
+        "n": 20,
+        "q": "viewing tower",
+        "a": "G"
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "n": 3,
+    "id": "i1p3",
+    "intro": "Part 3. You will hear two students, Jack and Mia, talking to their tutor about a project on community gardens.",
+    "groups": [
+     {
+      "type": "mc2",
+      "rubric": "Choose TWO letters, A–E.",
+      "n": [
+       21,
+       22
+      ],
+      "q": "Which TWO benefits of community gardens did most people mention?",
+      "o": [
+       "saving money on food",
+       "meeting neighbours",
+       "learning about the environment",
+       "better mental health",
+       "teaching children about food"
+      ],
+      "a": [
+       1,
+       3
+      ]
+     },
+     {
+      "type": "mc",
+      "rubric": "Choose the correct letter, A, B or C.",
+      "items": [
+       {
+        "n": 23,
+        "q": "How did the students choose the gardens they visited?",
+        "o": [
+         "They chose them at random.",
+         "They chose gardens in different areas of the city.",
+         "They chose the gardens that replied first."
+        ],
+        "a": 1
+       },
+       {
+        "n": 24,
+        "q": "How did they record the interviews?",
+        "o": [
+         "on video",
+         "with audio recordings and notes",
+         "with written questionnaires"
+        ],
+        "a": 1
+       },
+       {
+        "n": 25,
+        "q": "What was the main problem with the research?",
+        "o": [
+         "Some gardeners refused to talk.",
+         "The recordings were poor.",
+         "Bad weather kept people away."
+        ],
+        "a": 2
+       },
+       {
+        "n": 26,
+        "q": "When did the students finish their visits?",
+        "o": [
+         "in April",
+         "in May",
+         "in June"
+        ],
+        "a": 1
+       }
+      ]
+     },
+     {
+      "type": "match",
+      "rubric": "What do the students say about each source? Choose the correct letter, A–F.",
+      "opts": [
+       "useful but out of date",
+       "likely to be the main source",
+       "too technical",
+       "possibly not objective",
+       "too short",
+       "hard to find"
+      ],
+      "items": [
+       {
+        "n": 27,
+        "q": "the government report",
+        "a": 0
+       },
+       {
+        "n": 28,
+        "q": "the book by Harriet Shaw",
+        "a": 1
+       },
+       {
+        "n": 29,
+        "q": "the article by Patel and Green",
+        "a": 2
+       },
+       {
+        "n": 30,
+        "q": "the National Garden Network website",
+        "a": 3
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "n": 4,
+    "id": "i1p4",
+    "intro": "Part 4. You will hear a lecture about the history of glass.",
+    "groups": [
+     {
+      "type": "gap",
+      "rubric": "Complete the notes below. Write ONE WORD ONLY for each answer.",
+      "title": "Glass",
+      "lines": [
+       "Made mainly from sand (silica), melted at about 1,700 °C",
+       "Atoms are disordered, so glass is {31}",
+       "{32} is added to lower the melting temperature",
+       "Lime makes glass stronger and stops it dissolving in water",
+       "History",
+       "• first glass objects: {33}, made in Mesopotamia",
+       "• 1st century BC: glassblowing, probably invented in {34}",
+       "• 1291: Venice moved glassmakers to Murano because of the risk of {35}",
+       "  – also kept the techniques {36}",
+       "• 1950s: float glass – molten glass poured onto liquid {37}",
+       "Future",
+       "• glass can be recycled without losing {38}",
+       "• broken glass melts at a lower temperature, so recycling saves {39}",
+       "• smart glass could reduce the need for air {40}"
+      ],
+      "limit": "ONE WORD ONLY"
+     }
+    ]
+   }
+  ],
+  "answers": {
+   "1": [
+    "32",
+    "thirty-two"
+   ],
+   "2": [
+    "Kowalski"
+   ],
+   "3": [
+    "Marsh"
+   ],
+   "4": [
+    "07723516904"
+   ],
+   "5": [
+    "colleague"
+   ],
+   "6": [
+    "Saturday",
+    "Sat"
+   ],
+   "7": [
+    "photo",
+    "photograph"
+   ],
+   "8": [
+    "climbing"
+   ],
+   "9": [
+    "4",
+    "four"
+   ],
+   "10": [
+    "number plate",
+    "numberplate",
+    "car number plate"
+   ],
+   "31": [
+    "transparent",
+    "clear"
+   ],
+   "32": [
+    "soda"
+   ],
+   "33": [
+    "beads"
+   ],
+   "34": [
+    "Syria"
+   ],
+   "35": [
+    "fire"
+   ],
+   "36": [
+    "secret"
+   ],
+   "37": [
+    "tin"
+   ],
+   "38": [
+    "quality"
+   ],
+   "39": [
+    "energy"
+   ],
+   "40": [
+    "conditioning"
+   ]
+  },
+  "scripts": {
+   "i1p1": [
+    [
+     "R",
+     "Good morning, Lakeside Leisure Centre, Tom speaking. How can I help you?"
+    ],
+    [
+     "H",
+     "Oh, hi. I'm thinking of joining the centre, and I'd like some information about membership, please."
+    ],
+    [
+     "R",
+     "Of course. Is that just for yourself, or for a family?"
+    ],
+    [
+     "H",
+     "Just for me at the moment."
+    ],
+    [
+     "R",
+     "OK. We have two kinds of individual membership. The off-peak one is twenty-one pounds a month, but you can only come before four o'clock on weekdays. The standard membership lets you use everything at any time, and that's thirty-two pounds a month."
+    ],
+    [
+     "H",
+     "I work full-time, so the off-peak one wouldn't really work for me. I'll go for the standard one."
+    ],
+    [
+     "R",
+     "No problem. Can I take a few details, then? What's your name?"
+    ],
+    [
+     "H",
+     "It's Hannah Kowalski."
+    ],
+    [
+     "R",
+     "Could you spell your surname for me?"
+    ],
+    [
+     "H",
+     "Sure. K-O-W-A-L-S-K-I."
+    ],
+    [
+     "R",
+     "Thank you. And your address?"
+    ],
+    [
+     "H",
+     "It's Flat 3, 48 Marsh Road."
+    ],
+    [
+     "R",
+     "Is that Marsh, M-A-R-S-H?"
+    ],
+    [
+     "H",
+     "That's right."
+    ],
+    [
+     "R",
+     "And a contact number?"
+    ],
+    [
+     "H",
+     "My mobile is 07723 516904."
+    ],
+    [
+     "R",
+     "07723 516904. Great. Can I ask how you heard about us? Was it our website?"
+    ],
+    [
+     "H",
+     "No, actually a colleague told me about you. She's been a member for years."
+    ],
+    [
+     "R",
+     "Lovely. Now, all new members need to come to an induction session before they use the gym. A trainer shows you how to use the machines safely. It takes about forty-five minutes."
+    ],
+    [
+     "H",
+     "When are they?"
+    ],
+    [
+     "R",
+     "There's one on Tuesday evening at seven, and one on Saturday morning at ten."
+    ],
+    [
+     "H",
+     "I have a Spanish class on Tuesdays, so Saturday, please."
+    ],
+    [
+     "R",
+     "I'll put you down for that. And when you come, please bring a recent photo, because we need one for your membership card."
+    ],
+    [
+     "H",
+     "OK. Are classes included in the price?"
+    ],
+    [
+     "R",
+     "Most of them are, yes. Yoga, circuit training and so on are all free for members. The only exception is the climbing wall. That costs extra, because an instructor always has to be there."
+    ],
+    [
+     "H",
+     "How much is it?"
+    ],
+    [
+     "R",
+     "It's four pounds a session."
+    ],
+    [
+     "H",
+     "That's not bad. Oh, and is there parking?"
+    ],
+    [
+     "R",
+     "Yes, and it's free for members. You just need to register your number plate at reception, so the cameras don't give you a fine."
+    ],
+    [
+     "H",
+     "Brilliant. Thanks for your help."
+    ]
+   ],
+   "i1p2": [
+    [
+     "G",
+     "Good morning, everyone, and welcome to Willowbank Wetland Centre. Thank you all for offering to volunteer with us this summer. I'm going to start with some practical information and then show you where everything is on the map."
+    ],
+    [
+     "G",
+     "First of all, the hours. We ask volunteers to give at least one morning a week, from nine until one. Some of you have asked about weekends. Weekend shifts are very popular, so we give priority to people who can also do one weekday shift a month."
+    ],
+    [
+     "G",
+     "As for clothing, the centre will give you a green fleece with our logo, so visitors can recognise you. You'll need your own waterproof boots, though, because many paths are wet even in summer. Please don't wear bright colours, as they can frighten the birds."
+    ],
+    [
+     "G",
+     "Most of you will be helping visitors and leading short walks, but we also need people to help with the bird count every Thursday. You don't need to be an expert. The most important thing for that job is patience, because you may sit for an hour without seeing anything special."
+    ],
+    [
+     "G",
+     "And one more thing: we provide lunch for volunteers on the last Friday of every month, as a small thank you. On other days, there's a fridge in the staff room for your own food."
+    ],
+    [
+     "G",
+     "OK, now if you look at the map, you can see we're in the visitor centre, at the bottom, just above the main entrance. When you walk out of the visitor centre and straight up the main path, the first thing you come to, right on the southern shore of the lake, is the children's pond. That's where school groups do pond dipping."
+    ],
+    [
+     "G",
+     "If you turn right instead when you leave the visitor centre, and follow the path to the bottom right-hand corner of the reserve, you'll find the picnic area. It's got plenty of tables and it's next to the stream."
+    ],
+    [
+     "G",
+     "Now, going back to the lake. The path goes all the way round it. On the western side, about halfway along, there's a small wooden building. That's the tool shed, where we keep the equipment for clearing paths. You'll each get a key."
+    ],
+    [
+     "G",
+     "Continue north from the tool shed and you'll reach the bird hide. It's on the north-west side of the lake, hidden among the tall reeds, so the birds can't see you. It's the best place to watch the herons."
+    ],
+    [
+     "G",
+     "On the eastern side of the lake, right next to the little bridge, is the first-aid point. There's always a phone there, and a list of emergency numbers."
+    ],
+    [
+     "G",
+     "The area in the north-east corner is closed this summer because birds are nesting there, so please keep visitors out. Finally, if you follow the path past the lake right to the top of the map, you'll reach the viewing tower. It's the highest point in the reserve, and on a clear day you can see the sea."
+    ]
+   ],
+   "i1p3": [
+    [
+     "E",
+     "Come in, Jack, Mia. So, how is your project on community gardens going?"
+    ],
+    [
+     "M",
+     "Pretty well, I think. We've visited five gardens in the city and interviewed about forty people."
+    ],
+    [
+     "E",
+     "Good. And what did they say were the main benefits of the gardens?"
+    ],
+    [
+     "J",
+     "Well, we expected people to talk mostly about saving money on food, but hardly anyone mentioned that."
+    ],
+    [
+     "M",
+     "No. What came up again and again was meeting neighbours. A lot of people said they'd lived in the same street for years without talking to anyone, until they joined a garden."
+    ],
+    [
+     "J",
+     "And the other big one was mental health. Several people said that working outside helped them deal with stress, especially after the pandemic."
+    ],
+    [
+     "E",
+     "Interesting. Did anyone mention learning about food or the environment?"
+    ],
+    [
+     "M",
+     "A few parents did, but it wasn't a major theme."
+    ],
+    [
+     "E",
+     "OK. Now, you said you visited five gardens. How did you choose them?"
+    ],
+    [
+     "J",
+     "At first we wanted to choose them at random, but some of the gardens didn't reply to our emails. So in the end we chose gardens in different parts of the city, so that we'd have rich and poor areas."
+    ],
+    [
+     "E",
+     "That's sensible. And how did you record the interviews?"
+    ],
+    [
+     "M",
+     "We were going to film them, but most people felt uncomfortable with a camera. So we just made audio recordings and took notes."
+    ],
+    [
+     "E",
+     "Fine. What was the biggest difficulty?"
+    ],
+    [
+     "J",
+     "Honestly, it was the weather. We planned all the visits for April, and it rained almost every day, so a lot of gardeners stayed at home. We had to go back in May."
+    ],
+    [
+     "E",
+     "Well, that happens. Now let's talk about the sources you've used for the literature review. What did you think of the government report on urban green space?"
+    ],
+    [
+     "M",
+     "It was really useful for the background statistics, but it's from 2009, so a lot of the numbers are out of date now."
+    ],
+    [
+     "E",
+     "Yes, I'd agree. What about the book by Harriet Shaw?"
+    ],
+    [
+     "J",
+     "I loved it. She writes really clearly, and her case studies are perfect for our project. I think it will be our main source."
+    ],
+    [
+     "E",
+     "Good. And the article by Patel and Green?"
+    ],
+    [
+     "M",
+     "Hmm. It's very recent, but it's full of statistics and models. To be honest, I found it hard to follow. It's too technical for what we need."
+    ],
+    [
+     "E",
+     "Fair enough. And the website of the National Garden Network?"
+    ],
+    [
+     "J",
+     "It's got lots of nice stories, but they're written to get donations, so I'm not sure how objective it is. I think we should be careful how we use it."
+    ],
+    [
+     "E",
+     "Good point. That's a mature way to look at a source. OK, so next week..."
+    ]
+   ],
+   "i1p4": [
+    [
+     "L",
+     "Good afternoon. Today we're going to look at a material we use every day but rarely think about: glass."
+    ],
+    [
+     "L",
+     "Glass is made mainly from sand, or more precisely, silica. When sand is heated to around seventeen hundred degrees, it melts, and when it cools quickly, it doesn't form crystals. Instead, the atoms stay in a disordered state, which is why glass is transparent. To make melting easier, glassmakers add soda, which lowers the temperature needed, and lime, which makes the glass stronger and stops it from dissolving in water."
+    ],
+    [
+     "L",
+     "The earliest glass objects we know of were beads, made in Mesopotamia about four and a half thousand years ago. For many centuries glass was a luxury, because it was slow to make. The big breakthrough came in the first century BC, probably in Syria, with the invention of glassblowing. A worker blew air through a long metal tube into a ball of hot glass, and could quickly shape it into a bottle or a cup. Suddenly glass became cheap enough for ordinary people, and the Romans used it all over their empire."
+    ],
+    [
+     "L",
+     "In the Middle Ages, the most famous centre of glassmaking was Venice. In 1291, the city's government moved all the glassmakers to the island of Murano. The official reason was the danger of fire, because the furnaces could easily burn down the wooden houses of the city. But it also helped Venice keep its techniques secret, and glassmakers were not allowed to leave the island."
+    ],
+    [
+     "L",
+     "Window glass remained expensive for a long time. Early methods produced small panes that were uneven and slightly green. The modern solution, called float glass, was invented in the 1950s by Alastair Pilkington. Molten glass is poured onto a bath of liquid tin. Because the tin is perfectly flat, the glass spreads out and becomes completely smooth on both sides. Today, almost all the window glass in the world is made this way."
+    ],
+    [
+     "L",
+     "Finally, let's think about the future. Glass is one of the easiest materials to recycle: it can be melted down again and again without losing quality. Using recycled glass also saves energy, because broken glass melts at a lower temperature than raw materials. Researchers are also developing so-called smart glass, which can change from clear to dark when an electric current is applied. In buildings, this could reduce the need for air conditioning, which would cut energy use considerably."
+    ]
+   ]
+  }
+ },
+ "reading": {
+  "min": 60,
+  "passages": [
+   {
+    "title": "The return of the saiga",
+    "text": "The saiga is a strange-looking antelope with a large, flexible nose that hangs over its mouth. It lives on the dry grasslands of Central Asia, and the largest populations are found in Kazakhstan. The nose is not just a curiosity: it warms cold air in winter and filters out dust during the hot, dry summers, two of the harshest conditions any large mammal faces on the steppe.\nFor thousands of years, saigas moved across the steppe in enormous herds, travelling hundreds of kilometres between their summer and winter pastures. In the early twentieth century they were hunted almost to extinction, but strict protection allowed numbers to recover, and by the 1970s there were well over a million animals in Kazakhstan alone.\nThe collapse of the Soviet Union in 1991 brought a second disaster. With the economy in crisis and little money for wildlife protection, poaching increased dramatically. Male saigas were the main target, because their horns are used in traditional medicine in parts of East Asia and could be sold for high prices. By 2003, the total population had fallen by about 95 per cent. Because so many males had been killed, there were not enough left to breed with the females, which made the situation even worse.\nThen, in May 2015, scientists working in central Kazakhstan watched in horror as more than 200,000 saigas died in just a few weeks, around 60 per cent of the global population at the time. The animals were found to have been killed by a bacterium that normally lives harmlessly in their bodies. Researchers later linked the deaths to unusually warm and humid weather, which seems to have allowed the bacterium to multiply and enter the bloodstream. Similar, smaller die-offs had been recorded in 1981 and 1988, which suggests that a changing climate may make such events more frequent.\nMany experts feared the species would not survive. Yet the saiga has one important advantage: it breeds very quickly. Females can give birth when they are only a year old, and twins are common. If conditions are good, a population can double in a few years. This biological strength was combined with a determined conservation effort. The Kazakh government increased penalties for poaching and created new protected areas, and rangers were given better equipment, including vehicles and drones. International organisations worked with local communities, many of which had lost jobs when collective farms closed, offering employment as rangers and running school programmes that presented the saiga as a national symbol rather than a resource.\nThe results surprised even the optimists. Aerial surveys showed the population growing every year, and by 2022 Kazakhstan's saigas numbered more than 800,000. In 2023, the International Union for Conservation of Nature moved the species from \"Critically Endangered\" to \"Near Threatened\", a rare success story in modern conservation.\nThe recovery, however, has created new tensions. Large herds now graze on farmland and compete with sheep and cattle for grass, and some farmers complain that saigas damage their crops and fences. In 2024 the government allowed a limited reduction in numbers in some regions, a decision that divided scientists. Supporters argued that it would reduce conflict with farmers; critics warned that the population had collapsed suddenly twice before, and that it was too early to treat the saiga as safe. What is clear is that the saiga's future will depend not only on biology, but on finding a way for wildlife and people to share the steppe.",
+    "groups": [
+     {
+      "type": "tfng",
+      "rubric": "Do the following statements agree with the information given in Reading Passage 1? Choose TRUE, FALSE or NOT GIVEN.",
+      "items": [
+       {
+        "n": 1,
+        "q": "The saiga's nose helps the animal cope with both cold and dusty conditions.",
+        "a": "TRUE"
+       },
+       {
+        "n": 2,
+        "q": "Drones were first used to protect saigas after the 2015 deaths.",
+        "a": "NOT GIVEN"
+       },
+       {
+        "n": 3,
+        "q": "Poachers mainly hunted female saigas after 1991.",
+        "a": "FALSE"
+       },
+       {
+        "n": 4,
+        "q": "The 2015 deaths were caused by a disease brought by animals from another country.",
+        "a": "FALSE"
+       },
+       {
+        "n": 5,
+        "q": "Mass deaths of saigas had happened before 2015.",
+        "a": "TRUE"
+       },
+       {
+        "n": 6,
+        "q": "Female saigas usually give birth to their first young at the age of three.",
+        "a": "FALSE"
+       },
+       {
+        "n": 7,
+        "q": "All scientists supported the government's decision in 2024.",
+        "a": "FALSE"
+       }
+      ]
+     },
+     {
+      "type": "gap",
+      "rubric": "Complete the notes below. Choose NO MORE THAN TWO WORDS from the passage for each answer.",
+      "title": "The recovery of the saiga",
+      "lines": [
+       "After 1991: little money for protection; horns sold for use in traditional {8}",
+       "Too few males left to {9} with the females",
+       "2015: weather that was unusually warm and {10} allowed a bacterium to multiply",
+       "Conservation: higher {11} for poaching; rangers given vehicles and drones",
+       "Local people offered work as rangers; school programmes presented the saiga as a national {12}",
+       "2023: status changed to \"{13}\""
+      ],
+      "limit": "NO MORE THAN TWO WORDS"
+     }
+    ]
+   },
+   {
+    "title": "Why do we put things off?",
+    "text": "A Most people know the feeling: an important task is waiting, the deadline is getting closer, and yet we find ourselves tidying the desk, checking messages or watching one more video. Surveys suggest that around one in five adults regards themselves as a chronic procrastinator, and among students the figure is far higher. For a long time, procrastination was seen simply as a problem of time management, and the standard advice was to make better plans and to-do lists. Recent research suggests that this view misses the point.\nB According to the psychologist Tim Pychyl, procrastination is not primarily about time at all, but about emotion. We delay tasks that make us feel bad, whether because they are boring, difficult or connected with a fear of failure. Putting the task off brings immediate relief, and this short-term reward is exactly what makes the habit so hard to break. In this sense, procrastination is a strategy for managing mood, even though it is a poor one, since the task, and the stress it causes, remain.\nC Neuroscience offers some support for this idea. Brain-imaging studies have found that people who procrastinate more tend to have a larger amygdala, the part of the brain that processes threats and emotions, and weaker connections between this area and regions involved in planning and self-control. The psychologist Hal Hershfield has added another piece to the puzzle. In his experiments, when people thought about themselves ten years in the future, their brain activity looked surprisingly similar to when they thought about a stranger. If our future self feels like someone else, it is easier to leave the difficult work to \"them\".\nD Not all delay is harmful, however. The organisational psychologist Adam Grant has argued that a moderate amount of procrastination can encourage creativity. When we put off a task, the problem stays active in the back of our minds, and unusual ideas have time to develop. In one study, participants who were made to play a computer game for a few minutes before working on a business proposal came up with more original ideas than those who started immediately. Grant stresses, though, that this works only when the delay is short and the person has already begun to think about the task; complete avoidance does not produce the same benefits.\nE The costs of chronic procrastination, on the other hand, are well documented. Fuschia Sirois, who has studied the topic for two decades, found that habitual procrastinators report higher levels of stress and more health problems, partly because they also delay visits to the doctor and healthy behaviours such as exercise. In a large study of Swedish university students, those with the highest procrastination scores at the start of the year were more likely to suffer from anxiety, poor sleep and loneliness months later.\nF If procrastination is an emotional problem, then the solutions should be emotional too. One surprisingly effective approach is self-forgiveness. In a study of students preparing for exams, those who forgave themselves for procrastinating before the first exam procrastinated less before the next one, apparently because they felt less guilt about the subject and could approach it again more easily. Another strategy is to make the first step so small that it does not feel threatening, for example by promising to write just one sentence or to work for only five minutes. Once people have started, continuing is usually much easier than they expected.",
+    "paras": true,
+    "groups": [
+     {
+      "type": "head",
+      "rubric": "Reading Passage 2 has six paragraphs, A–F. Choose the correct heading for paragraphs B–F from the list of headings below.",
+      "opts": [
+       "The health effects of habitual delay",
+       "A traditional explanation questioned",
+       "Feeling better now, paying later",
+       "Why practical planning always works",
+       "Kinder ways to break the habit",
+       "When waiting can be useful",
+       "What brain studies reveal",
+       "The history of the to-do list"
+      ],
+      "items": [
+       {
+        "n": 14,
+        "q": "Paragraph B",
+        "a": 2
+       },
+       {
+        "n": 15,
+        "q": "Paragraph C",
+        "a": 6
+       },
+       {
+        "n": 16,
+        "q": "Paragraph D",
+        "a": 5
+       },
+       {
+        "n": 17,
+        "q": "Paragraph E",
+        "a": 0
+       },
+       {
+        "n": 18,
+        "q": "Paragraph F",
+        "a": 4
+       }
+      ],
+      "example": [
+       "Paragraph A",
+       1
+      ]
+     },
+     {
+      "type": "match",
+      "rubric": "Match each finding with the correct researcher, A–E. You may use any letter more than once.",
+      "opts": [
+       "Tim Pychyl",
+       "Hal Hershfield",
+       "Adam Grant",
+       "Fuschia Sirois",
+       "the brain-imaging studies"
+      ],
+      "items": [
+       {
+        "n": 19,
+        "q": "We may treat our future selves as if they were other people.",
+        "a": 1
+       },
+       {
+        "n": 20,
+        "q": "A short delay can lead to more original thinking.",
+        "a": 2
+       },
+       {
+        "n": 21,
+        "q": "Procrastinators often put off looking after their health.",
+        "a": 3
+       },
+       {
+        "n": 22,
+        "q": "Avoiding a task gives us a quick emotional reward.",
+        "a": 0
+       }
+      ]
+     },
+     {
+      "type": "bank",
+      "rubric": "Complete the summary using the list of words, A–I, below.",
+      "title": "Overcoming procrastination",
+      "text": "Since procrastination is mainly an {23} problem, solutions need to address feelings. Students who showed {24} towards themselves after delaying their revision delayed less later, because they felt less {25}. Another method is to make the first {26} very small, so that starting does not seem frightening.",
+      "opts": [
+       "emotional",
+       "guilt",
+       "step",
+       "self-forgiveness",
+       "practical",
+       "deadline",
+       "anger",
+       "reward",
+       "plan"
+      ],
+      "a": {
+       "23": 0,
+       "24": 3,
+       "25": 1,
+       "26": 2
+      }
+     }
+    ]
+   },
+   {
+    "title": "Can happiness be designed?",
+    "text": "Ask people to describe a happy city and their answers are remarkably similar: green spaces, safe streets, friendly neighbours and short journeys to work. Yet for much of the twentieth century, cities were designed according to very different priorities. Planners concentrated on moving cars quickly, separating homes from offices and factories, and building at a scale that impressed visitors rather than serving residents. In recent years, a growing movement of architects, economists and psychologists has argued that wellbeing should become a central goal of urban design. The question is whether happiness can really be planned.\nThe evidence that environment affects mood is now substantial. Studies using smartphone apps, which ask people at random moments how they feel and record where they are, consistently find that people are happier near water and in green spaces, even after controlling for what they are doing and who they are with. Long commutes, by contrast, are one of the most reliably unpleasant parts of daily life. The economists Bruno Frey and Alois Stutzer famously found that people with long journeys to work were less satisfied with their lives, and that higher salaries did not fully compensate them for the time lost.\nSocial connection appears to matter even more. The Canadian journalist Charles Montgomery has argued that the dispersed suburbs of North America, where every trip requires a car, have made people lonelier by removing the casual, unplanned encounters that build trust between neighbours. His argument draws on research showing that people who know more of their neighbours report greater life satisfaction, and that trust in others is among the strongest predictors of national happiness. If this is true, then the details of design, such as benches, wide pavements and small shops at street level, may be as important as large parks or impressive buildings.\nNot everyone accepts these conclusions. Critics point out that much of the research shows correlation rather than causation. People who are already sociable may choose to live in walkable neighbourhoods, and wealthier people can afford homes near parks; it is difficult to separate the effect of the place from the characteristics of the people who live there. There is also the danger that \"happy city\" projects become a form of marketing. When an area is redesigned with cafés, cycle lanes and attractive public squares, property values often rise, and the original residents, often those on low incomes, may be forced to move out. In such cases, the city as a whole may not be happier at all; the unhappy have simply been moved elsewhere.\nA further problem is that happiness itself is hard to define and measure. Surveys usually ask people to rate their life satisfaction on a scale from zero to ten, but cultures differ in how readily people give high scores, and the same person's answer can be influenced by the weather on the day of the survey. Some researchers therefore prefer to measure more concrete outcomes, such as levels of physical activity, the number of people who report having no close friends, or the time children spend playing outdoors.\nDespite these doubts, several cities have begun to put wellbeing at the centre of their policies. Copenhagen, often near the top of international happiness rankings, has spent decades making cycling safer than driving, and today a majority of residents travel to work or school by bicycle. Bogotá, under mayor Enrique Peñalosa, closed major roads to cars every Sunday so that residents could walk, run and cycle, an idea since copied by hundreds of cities. Such examples suggest that the most effective changes may not be expensive new buildings but small, practical steps that give people more time, more contact with others and more control over their surroundings.\nPerhaps the most important lesson is that residents should be involved in decisions from the start. When people help to design a space, they tend to use it more and to look after it. A happy city, in other words, may be less a product that experts deliver than a process that citizens share.",
+    "groups": [
+     {
+      "type": "ynng",
+      "rubric": "Do the following statements agree with the claims of the writer in Reading Passage 3? Choose YES, NO or NOT GIVEN.",
+      "items": [
+       {
+        "n": 27,
+        "q": "Twentieth-century planners gave priority to the needs of drivers.",
+        "a": "YES"
+       },
+       {
+        "n": 28,
+        "q": "A higher salary can completely make up for a long commute.",
+        "a": "NO"
+       },
+       {
+        "n": 29,
+        "q": "Charles Montgomery has designed several suburbs in Canada.",
+        "a": "NOT GIVEN"
+       },
+       {
+        "n": 30,
+        "q": "Small design details may matter as much as large projects.",
+        "a": "YES"
+       },
+       {
+        "n": 31,
+        "q": "Life-satisfaction surveys give a completely reliable measure of happiness.",
+        "a": "NO"
+       }
+      ]
+     },
+     {
+      "type": "mc",
+      "rubric": "Choose the correct letter, A, B, C or D.",
+      "items": [
+       {
+        "n": 32,
+        "q": "What do smartphone studies show, according to the writer?",
+        "o": [
+         "People are happier at work than at home.",
+         "Being near nature improves mood regardless of activity.",
+         "People who use smartphones less are happier.",
+         "Mood depends mainly on the company people keep."
+        ],
+        "a": 1
+       },
+       {
+        "n": 33,
+        "q": "Critics argue that research on walkable neighbourhoods",
+        "o": [
+         "has been carried out in too few countries.",
+         "may confuse the effects of places and of people.",
+         "ignores the needs of children.",
+         "was paid for by property developers."
+        ],
+        "a": 1
+       },
+       {
+        "n": 34,
+        "q": "What risk of \"happy city\" projects does the writer mention?",
+        "o": [
+         "They may make the city more crowded.",
+         "Poorer residents may have to leave the area.",
+         "They often run out of money.",
+         "Residents may stop using cars."
+        ],
+        "a": 1
+       },
+       {
+        "n": 35,
+        "q": "Why do some researchers prefer concrete outcomes?",
+        "o": [
+         "They are cheaper to collect.",
+         "They are less affected by culture and mood.",
+         "Governments require them.",
+         "They show higher levels of happiness."
+        ],
+        "a": 1
+       }
+      ]
+     },
+     {
+      "type": "ends",
+      "rubric": "Complete each sentence with the correct ending, A–G.",
+      "opts": [
+       "has encouraged other cities to close roads to cars.",
+       "makes cycling a safer choice than driving.",
+       "is mainly a matter of expensive buildings.",
+       "tend to use it more and take better care of it.",
+       "are less satisfied with their lives.",
+       "is one of the best predictors of national happiness.",
+       "has no effect on how people feel."
+      ],
+      "items": [
+       {
+        "n": 36,
+        "q": "Trust in other people",
+        "a": 5
+       },
+       {
+        "n": 37,
+        "q": "Copenhagen's long-term policy",
+        "a": 1
+       },
+       {
+        "n": 38,
+        "q": "The Sunday scheme in Bogotá",
+        "a": 0
+       },
+       {
+        "n": 39,
+        "q": "People who help to design a public space",
+        "a": 3
+       },
+       {
+        "n": 40,
+        "q": "People with long journeys to work",
+        "a": 4
+       }
+      ]
+     }
+    ]
+   }
+  ],
+  "answers": {
+   "8": [
+    "medicine"
+   ],
+   "9": [
+    "breed"
+   ],
+   "10": [
+    "humid"
+   ],
+   "11": [
+    "penalties"
+   ],
+   "12": [
+    "symbol"
+   ],
+   "13": [
+    "near threatened"
+   ]
+  }
+ },
+ "writing": {
+  "min": 60,
+  "t1": {
+   "min": 20,
+   "words": 150,
+   "chart": {
+    "type": "bar",
+    "title": "How people travelled to work in Riverton, 1990–2020 (%)",
+    "unit": "%",
+    "cats": [
+     "Car",
+     "Bus",
+     "Train",
+     "Bicycle",
+     "Walking"
+    ],
+    "series": [
+     [
+      "1990",
+      [
+       38,
+       30,
+       12,
+       5,
+       15
+      ]
+     ],
+     [
+      "2005",
+      [
+       52,
+       22,
+       11,
+       4,
+       11
+      ]
+     ],
+     [
+      "2020",
+      [
+       41,
+       15,
+       18,
+       14,
+       12
+      ]
+     ]
+    ]
+   },
+   "task": "The chart below shows how people in the city of Riverton travelled to work in 1990, 2005 and 2020. Summarise the information by selecting and reporting the main features, and make comparisons where relevant.",
+   "model": "The bar chart compares the proportions of commuters in Riverton who used five different ways of getting to work in 1990, 2005 and 2020.\n\nOverall, the car was the most popular choice in all three years, although its share fell after 2005. The most striking changes were the steady decline of the bus and the sharp rise in cycling in the final period.\n\nIn 1990, 38% of workers drove, while 30% took the bus. By 2005, car use had risen to just over half of all journeys (52%), but by 2020 it had dropped back to 41%. Bus travel, by contrast, fell continuously, halving from 30% to 15% over the thirty years.\n\nThe figures for the train and the bicycle followed a similar pattern: both changed little between 1990 and 2005, at around 11–12% and 4–5% respectively, before increasing considerably. By 2020, 18% of people commuted by train and 14% by bicycle, almost three times the 1990 figure. The share of people who walked to work remained relatively stable, between 11% and 15%."
+  },
+  "t2": {
+   "min": 40,
+   "words": 250,
+   "task": "Some people believe that the main purpose of a university education is to prepare students for employment. Others think that universities should give students knowledge for its own sake, whether or not it is useful for a job. Discuss both these views and give your own opinion.",
+   "model": "University education is expensive for both students and governments, so it is not surprising that people disagree about what it should achieve. While some argue that degrees should lead directly to jobs, others believe that knowledge is valuable in itself. In my view, the best universities combine both aims.\n\nThose who see universities mainly as preparation for work have strong arguments. Many students borrow large sums of money to study, and they reasonably expect a degree to improve their chances of finding a well-paid job. Employers also complain that graduates often lack practical skills, such as teamwork or the ability to use specialist software. From this perspective, courses that include work placements and close links with industry offer better value to both students and society.\n\nOn the other hand, a purely job-focused approach has serious limitations. The labour market changes rapidly, and many of today's students will do jobs that do not yet exist. What they will need most is the ability to think critically, to learn independently and to understand complex problems, and these abilities are developed through deep study of subjects such as history, philosophy or pure mathematics, which may have no obvious practical use. Moreover, many of the most important scientific discoveries began as research driven by curiosity rather than by commercial goals.\n\nIn conclusion, I believe that it is a false choice to set employment against knowledge. Universities should help students to gain practical skills, but they should also protect the kind of open-ended learning that produces flexible thinkers and, in the long run, benefits the economy as well."
+  }
+ },
+ "speaking": {
+  "examiner": "X",
+  "p1": {
+   "intro": "In this first part, I'd like to ask you some questions about yourself.",
+   "topics": [
+    [
+     "Let's talk about where you live.",
+     [
+      "Do you live in a house or a flat?",
+      "What do you like most about the area where you live?",
+      "Is there anything you would like to change about it?"
+     ]
+    ],
+    [
+     "Now let's talk about reading.",
+     [
+      "Do you enjoy reading? Why or why not?",
+      "What kinds of things do you usually read?",
+      "Did you read a lot when you were a child?"
+     ]
+    ]
+   ]
+  },
+  "p2": {
+   "intro": "Now I'm going to give you a topic, and I'd like you to talk about it for one to two minutes. Before you talk, you'll have one minute to think about what you're going to say. You can make some notes if you wish.",
+   "card": "Describe a skill that you learned and that you think is very useful.",
+   "points": [
+    "what the skill is",
+    "when and how you learned it",
+    "how difficult it was to learn"
+   ],
+   "end": "and explain why you think this skill is useful.",
+   "follow": "Do you think other people should learn this skill?"
+  },
+  "p3": {
+   "intro": "We've been talking about a useful skill you learned. I'd like to discuss with you one or two more general questions related to this.",
+   "qs": [
+    "Which skills do you think are most important for young people to learn today?",
+    "Some people say schools should teach practical skills, like cooking or managing money. Do you agree?",
+    "Do you think it is easier to learn new skills as a child or as an adult? Why?",
+    "How might technology change the skills that people need in the future?"
+   ]
+  }
+ }
+}

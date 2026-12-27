@@ -1,0 +1,924 @@
+{
+ "v": 1,
+ "id": "toefl-1",
+ "exam": "toefl",
+ "title": "Mock Test 1",
+ "name": "TOEFL iBT (2026 format)",
+ "voices": {
+  "N": "en-US-AvaNeural",
+  "M": "en-US-AndrewNeural",
+  "W": "en-US-EmmaNeural",
+  "P": "en-US-BrianNeural",
+  "Q": "en-US-AriaNeural",
+  "S": "en-US-GuyNeural",
+  "T": "en-US-JennyNeural"
+ },
+ "reading": {
+  "min": 30,
+  "modules": [
+   {
+    "title": "Module 1",
+    "tasks": [
+     {
+      "type": "ctw",
+      "text": "Coffee is one of the most widely traded products in the world. It gr{ows} best in a nar{row} band of land ne{ar} the equator, wh{ere} the climate i{s} warm and ra{in} falls regularly. Mo{st} coffee is gro{wn} on small fa{rms}, and many fami{lies} depend on it for their income. Prices can change quickly when the weather is bad in a major producing country."
+     },
+     {
+      "type": "daily",
+      "kind": "notice",
+      "title": "Riverside Public Library",
+      "body": "Starting March 3, the second floor will be closed for about six weeks while we replace the lighting and carpets. Study rooms will move to the ground floor next to the café and can still be booked online. The children's section is not affected. We apologise for any inconvenience during the work.",
+      "qs": [
+       {
+        "q": "What is the main purpose of the notice?",
+        "o": [
+         "To announce a change in opening hours",
+         "To inform visitors about building work",
+         "To advertise a new café",
+         "To ask for help with a children's event"
+        ],
+        "a": 1
+       },
+       {
+        "q": "What is true about the study rooms?",
+        "o": [
+         "They will be closed for six weeks.",
+         "They can only be booked in person.",
+         "They will be in a different location.",
+         "They will be used by the children's section."
+        ],
+        "a": 2
+       }
+      ]
+     },
+     {
+      "type": "daily",
+      "kind": "post",
+      "title": "Daniyar Seitkali",
+      "body": "Just finished my first month as a volunteer at the city animal shelter, and honestly it's been the best part of my week. I mostly walk the dogs and clean the cages, which is harder work than it sounds! The staff gave us a full day of training before we started, so I never felt lost. If you have a free Saturday morning, they always need extra hands. You don't need any experience, just patience and comfortable shoes.",
+      "qs": [
+       {
+        "q": "What does Daniyar mainly do at the shelter?",
+        "o": [
+         "He trains new volunteers.",
+         "He looks after the animals' daily needs.",
+         "He works in the office.",
+         "He finds new homes for the dogs."
+        ],
+        "a": 1
+       },
+       {
+        "q": "What does Daniyar say about the training?",
+        "o": [
+         "It was too short.",
+         "It was only for staff.",
+         "It prepared him well.",
+         "It took place on a Saturday."
+        ],
+        "a": 2
+       },
+       {
+        "q": "What can be inferred about the shelter?",
+        "o": [
+         "It is looking for more volunteers.",
+         "It is closing soon.",
+         "It only accepts experienced people.",
+         "It pays its volunteers."
+        ],
+        "a": 0,
+        "k": "inference"
+       }
+      ]
+     },
+     {
+      "type": "acad",
+      "title": "Urban Heat Islands",
+      "body": "Cities are often several degrees warmer than the countryside around them, an effect known as the urban heat island. The main cause is the materials that cities are built from. Asphalt roads and dark roofs absorb sunlight during the day and slowly release the stored heat at night, so city temperatures stay high long after sunset. In addition, cities have fewer trees and less open water, which normally cool the air as moisture evaporates. Heat from cars, air conditioners and factories adds to the problem. The consequences are not only uncomfortable: hotter nights increase energy use and can be dangerous for elderly people. For this reason, some cities now paint roofs white or plant trees along streets to reduce the effect.",
+      "qs": [
+       {
+        "q": "What is the passage mainly about?",
+        "o": [
+         "Why cities are warmer than surrounding areas",
+         "How air conditioners work",
+         "The history of city planning",
+         "Why elderly people prefer the countryside"
+        ],
+        "a": 0,
+        "k": "main"
+       },
+       {
+        "q": "The word \"release\" in the passage is closest in meaning to",
+        "o": [
+         "hide",
+         "give off",
+         "reduce",
+         "measure"
+        ],
+        "a": 1,
+        "k": "vocab"
+       },
+       {
+        "q": "According to the passage, why do city temperatures stay high at night?",
+        "o": [
+         "Because traffic is heavier at night",
+         "Because materials let out heat they stored during the day",
+         "Because the wind is weaker in cities",
+         "Because people turn off air conditioners"
+        ],
+        "a": 1,
+        "k": "detail"
+       },
+       {
+        "q": "All of the following are mentioned as causes of the effect EXCEPT",
+        "o": [
+         "dark building materials",
+         "a lack of trees",
+         "heat from machines",
+         "high buildings that block the wind"
+        ],
+        "a": 3,
+        "k": "negative"
+       },
+       {
+        "q": "Why does the author mention white roofs?",
+        "o": [
+         "To give an example of a way to reduce the problem",
+         "To describe a typical city building",
+         "To show that the effect is not serious",
+         "To explain why roofs absorb sunlight"
+        ],
+        "a": 0,
+        "k": "purpose"
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "title": "Module 2",
+    "tasks": [
+     {
+      "type": "ctw",
+      "text": "Sleep plays an important role in learning. During sleep, the brain repl{ays} information from the d{ay} and moves it in{to} long-term memory. Stud{ies} show that students w{ho} sleep well after stu{dying} remember more th{an} those who stay up la{te}. Even a short n{ap} can help. For th{is} reason, many experts advise against studying all night before an exam."
+     },
+     {
+      "type": "daily",
+      "kind": "email",
+      "title": "To: all residents | From: Greenhill Apartments Management | Subject: Water shut-off on Thursday",
+      "body": "Dear residents,\nPlumbers will repair the main pipe in Building B this Thursday. Water will be turned off in all apartments from 9:00 a.m. until about 1:00 p.m. Please store some water the night before if you need it. The laundry room will also be closed that morning. If the work finishes early, we will send a text message. Thank you for your understanding.\nGreenhill Management",
+      "qs": [
+       {
+        "q": "Why is the water being turned off?",
+        "o": [
+         "To clean the laundry room",
+         "To repair a pipe",
+         "To install new meters",
+         "To test the water quality"
+        ],
+        "a": 1
+       },
+       {
+        "q": "What are residents asked to do?",
+        "o": [
+         "Leave their apartments in the morning",
+         "Call the plumbers",
+         "Keep some water ready",
+         "Pay for the repair"
+        ],
+        "a": 2
+       },
+       {
+        "q": "How will residents know if the work ends early?",
+        "o": [
+         "By email",
+         "From a notice in the laundry room",
+         "By text message",
+         "From the plumbers"
+        ],
+        "a": 2
+       }
+      ]
+     },
+     {
+      "type": "acad",
+      "title": "The Spread of Paper",
+      "body": "Paper was invented in China around two thousand years ago. Early paper was made from plant fibres, old cloth and fishing nets, which were soaked, beaten into a pulp and dried on screens. For centuries the technique remained a closely guarded secret. It reached the Islamic world in the eighth century, and cities such as Baghdad soon had large paper mills. Paper was cheaper and lighter than parchment, which was made from animal skin, so it encouraged the copying of books and the growth of libraries. From there, papermaking spread to Europe, where it later made the printing press practical. Without a cheap writing surface, printed books could not have become widely available.",
+      "qs": [
+       {
+        "q": "What is the main idea of the passage?",
+        "o": [
+         "Paper was first made in Baghdad.",
+         "The spread of paper changed how knowledge was shared.",
+         "Parchment was better than paper.",
+         "Fishing nets were used to make clothes."
+        ],
+        "a": 1,
+        "k": "main"
+       },
+       {
+        "q": "The word \"guarded\" in the passage is closest in meaning to",
+        "o": [
+         "protected",
+         "forgotten",
+         "improved",
+         "shared"
+        ],
+        "a": 0,
+        "k": "vocab"
+       },
+       {
+        "q": "According to the passage, why did paper replace parchment?",
+        "o": [
+         "It lasted longer.",
+         "It was easier to print on by hand.",
+         "It cost less and weighed less.",
+         "It was made from animal skin."
+        ],
+        "a": 2,
+        "k": "detail"
+       },
+       {
+        "q": "What can be inferred about the printing press?",
+        "o": [
+         "It was invented in China.",
+         "It depended on the availability of cheap paper.",
+         "It was used before paper existed.",
+         "It made parchment cheaper."
+        ],
+        "a": 1,
+        "k": "inference"
+       },
+       {
+        "q": "Why does the author mention libraries?",
+        "o": [
+         "To show one result of cheaper paper",
+         "To describe where paper was invented",
+         "To compare Baghdad and Europe",
+         "To explain how pulp is made"
+        ],
+        "a": 0,
+        "k": "purpose"
+       }
+      ]
+     }
+    ]
+   }
+  ]
+ },
+ "listening": {
+  "min": 29,
+  "modules": [
+   {
+    "title": "Module 1",
+    "tasks": [
+     {
+      "type": "resp",
+      "id": "t1r1",
+      "s": [
+       [
+        "W",
+        "Do you know if the bookstore is still open?"
+       ]
+      ],
+      "o": [
+       "I think it closes at six.",
+       "Yes, I bought two books.",
+       "It's on the second shelf.",
+       "No, I didn't open it."
+      ],
+      "a": 0
+     },
+     {
+      "type": "resp",
+      "id": "t1r2",
+      "s": [
+       [
+        "M",
+        "Would you mind sending me the notes from today's lecture?"
+       ]
+      ],
+      "o": [
+       "The lecture was about chemistry.",
+       "Sure, I'll email them tonight.",
+       "No, I don't mind the noise.",
+       "I sent it last week."
+      ],
+      "a": 1
+     },
+     {
+      "type": "resp",
+      "id": "t1r3",
+      "s": [
+       [
+        "W",
+        "Why don't we study in the library instead of here?"
+       ]
+      ],
+      "o": [
+       "Because I left my keys there.",
+       "It's quieter there, so that's a good idea.",
+       "We studied for three hours.",
+       "The library is a big building."
+      ],
+      "a": 1
+     },
+     {
+      "type": "resp",
+      "id": "t1r4",
+      "s": [
+       [
+        "M",
+        "I can't believe the bus is late again."
+       ]
+      ],
+      "o": [
+       "I know, it's the third time this week.",
+       "Yes, I believe you.",
+       "The bus stop is over there.",
+       "I'll take the late shift."
+      ],
+      "a": 0
+     },
+     {
+      "type": "resp",
+      "id": "t1r5",
+      "s": [
+       [
+        "W",
+        "Have you decided which course you're taking next semester?"
+       ]
+      ],
+      "o": [
+       "The course was very hard.",
+       "I took it last year.",
+       "Not yet. I'm choosing between biology and history.",
+       "Next semester starts in January."
+      ],
+      "a": 2
+     },
+     {
+      "type": "resp",
+      "id": "t1r6",
+      "s": [
+       [
+        "M",
+        "Excuse me, is this seat taken?"
+       ]
+      ],
+      "o": [
+       "No, go ahead.",
+       "I took it home.",
+       "It's a comfortable chair.",
+       "Yes, I'm sitting."
+      ],
+      "a": 0
+     },
+     {
+      "type": "resp",
+      "id": "t1r7",
+      "s": [
+       [
+        "W",
+        "The professor moved the deadline to Friday."
+       ]
+      ],
+      "o": [
+       "Great, that gives us two more days.",
+       "She moved to a new office.",
+       "I finished it on Friday last year.",
+       "The deadline is a long line."
+      ],
+      "a": 0
+     },
+     {
+      "type": "resp",
+      "id": "t1r8",
+      "s": [
+       [
+        "M",
+        "How was the job interview?"
+       ]
+      ],
+      "o": [
+       "It's at ten tomorrow.",
+       "Better than I expected, actually.",
+       "I interviewed him.",
+       "The office is downtown."
+      ],
+      "a": 1
+     },
+     {
+      "type": "conv",
+      "id": "t1c1",
+      "title": "Listen to a conversation between two students.",
+      "s": [
+       [
+        "T",
+        "Hey, Mark. Are you going to the career fair on Thursday?"
+       ],
+       [
+        "S",
+        "I wasn't planning to. I'm only in my second year, so I thought it was mainly for students who are about to graduate."
+       ],
+       [
+        "T",
+        "That's what I thought too, but my adviser said a lot of companies offer summer internships for second-year students. And it's a good chance to practise talking to employers."
+       ],
+       [
+        "S",
+        "Hmm, that makes sense. Do I need to bring anything?"
+       ],
+       [
+        "T",
+        "A few copies of your résumé. The career centre will check it for you if you go before Wednesday."
+       ],
+       [
+        "S",
+        "OK, I'll drop by tomorrow then. Thanks for telling me."
+       ]
+      ],
+      "qs": [
+       {
+        "q": "Why did the man not plan to go to the career fair?",
+        "o": [
+         "He has a class on Thursday.",
+         "He thought it was for students who are graduating.",
+         "He already has an internship.",
+         "He does not like large events."
+        ],
+        "a": 1
+       },
+       {
+        "q": "What will the man probably do tomorrow?",
+        "o": [
+         "Go to the career centre",
+         "Call a company",
+         "Meet his adviser",
+         "Apply for a summer course"
+        ],
+        "a": 0
+       }
+      ]
+     },
+     {
+      "type": "ann",
+      "id": "t1a1",
+      "title": "Listen to an announcement in a university class.",
+      "s": [
+       [
+        "Q",
+        "Before we start, a quick announcement about the field trip next Tuesday. The bus will leave from the north entrance of the science building at eight o'clock sharp, not eight thirty as it says in the course guide. Please wear boots, because the path to the lake can be muddy, and bring your own lunch. We'll be back on campus by four. If you can't come, you'll need to complete an extra written assignment instead, so let me know by Friday."
+       ]
+      ],
+      "qs": [
+       {
+        "q": "What change does the professor mention?",
+        "o": [
+         "The trip has a new destination.",
+         "The bus leaves earlier than planned.",
+         "The trip is on a different day.",
+         "Lunch will be provided."
+        ],
+        "a": 1
+       },
+       {
+        "q": "What must students who cannot go on the trip do?",
+        "o": [
+         "Watch a video",
+         "Visit the lake alone",
+         "Write an extra assignment",
+         "Talk to the bus driver"
+        ],
+        "a": 2
+       }
+      ]
+     },
+     {
+      "type": "talk",
+      "id": "t1t1",
+      "title": "Listen to part of a talk in a biology class.",
+      "s": [
+       [
+        "P",
+        "Today I want to talk about how some animals survive very cold winters. We usually think of hibernation, where an animal like a bear sleeps for months. But hibernation is actually more extreme than sleep. A hibernating animal lowers its body temperature, and its heart rate can drop from around a hundred beats a minute to fewer than ten. This saves an enormous amount of energy, because the animal doesn't need to keep its body warm. Now, the wood frog takes this even further. In winter, up to two-thirds of the water in its body can freeze. Its heart stops completely. How does it survive? Before freezing, the frog fills its cells with sugar, which acts a bit like antifreeze in a car. It stops ice from forming inside the cells, where it would cause damage. In spring, the frog simply thaws and hops away. Scientists who study organ transplants are very interested in this, because if we could protect human organs in the same way, we could store them much longer."
+       ]
+      ],
+      "qs": [
+       {
+        "q": "What is the talk mainly about?",
+        "o": [
+         "Why bears sleep in winter",
+         "Ways animals survive extreme cold",
+         "How car antifreeze works",
+         "The diet of the wood frog"
+        ],
+        "a": 1
+       },
+       {
+        "q": "According to the professor, how does hibernation save energy?",
+        "o": [
+         "The animal eats more before winter.",
+         "The animal does not need to keep its body warm.",
+         "The animal moves to a warmer place.",
+         "The animal's heart rate increases."
+        ],
+        "a": 1
+       },
+       {
+        "q": "What is the role of sugar in the wood frog's cells?",
+        "o": [
+         "It gives the frog energy to hop.",
+         "It prevents ice from forming inside the cells.",
+         "It makes the frog's heart beat faster.",
+         "It helps the frog find food in spring."
+        ],
+        "a": 1
+       },
+       {
+        "q": "Why does the professor mention organ transplants?",
+        "o": [
+         "To show a possible practical use of the research",
+         "To compare frogs and humans",
+         "To explain why frogs are endangered",
+         "To introduce the next lecture"
+        ],
+        "a": 0
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "title": "Module 2",
+    "tasks": [
+     {
+      "type": "resp",
+      "id": "t1r9",
+      "s": [
+       [
+        "M",
+        "Could you tell me where the registration office is?"
+       ]
+      ],
+      "o": [
+       "It's in the main building, next to the café.",
+       "I registered last month.",
+       "The office is very busy.",
+       "Yes, I could."
+      ],
+      "a": 0
+     },
+     {
+      "type": "resp",
+      "id": "t1r10",
+      "s": [
+       [
+        "W",
+        "I'm thinking of dropping my statistics class."
+       ]
+      ],
+      "o": [
+       "I dropped my phone too.",
+       "Really? Have you talked to the professor first?",
+       "Statistics is a kind of maths.",
+       "The class starts at nine."
+      ],
+      "a": 1
+     },
+     {
+      "type": "resp",
+      "id": "t1r11",
+      "s": [
+       [
+        "M",
+        "Didn't you say you'd already read this book?"
+       ]
+      ],
+      "o": [
+       "I said I wanted to, but I haven't had time.",
+       "It's a long book.",
+       "Yes, I'll read it tomorrow.",
+       "No, I didn't say it in the book."
+      ],
+      "a": 0
+     },
+     {
+      "type": "resp",
+      "id": "t1r12",
+      "s": [
+       [
+        "W",
+        "Let's grab something to eat after the seminar."
+       ]
+      ],
+      "o": [
+       "The seminar was interesting.",
+       "Sounds good. How about the new noodle place?",
+       "I ate it yesterday.",
+       "Grab the handle on the left."
+      ],
+      "a": 1
+     },
+     {
+      "type": "resp",
+      "id": "t1r13",
+      "s": [
+       [
+        "M",
+        "My laptop crashed and I lost half my essay."
+       ]
+      ],
+      "o": [
+       "Oh no! Did you save a copy anywhere?",
+       "My laptop is new too.",
+       "The essay is due next month.",
+       "Half of it is enough."
+      ],
+      "a": 0
+     },
+     {
+      "type": "resp",
+      "id": "t1r14",
+      "s": [
+       [
+        "W",
+        "Is it OK if I hand in the report a day late?"
+       ]
+      ],
+      "o": [
+       "The report was very good.",
+       "I'll be late for class.",
+       "Only if you have a good reason.",
+       "Yes, I handed it to her."
+      ],
+      "a": 2
+     },
+     {
+      "type": "conv",
+      "id": "t1c2",
+      "title": "Listen to a conversation between a student and a housing officer.",
+      "s": [
+       [
+        "S",
+        "Hi, I'm in Room 214 in Oak Hall, and the heating hasn't worked since Monday."
+       ],
+       [
+        "W",
+        "I'm sorry to hear that. Have you filled in a repair request online?"
+       ],
+       [
+        "S",
+        "Yes, on Monday evening, but nobody has come yet."
+       ],
+       [
+        "W",
+        "Let me check... I see it here. It looks like the request was sent to the wrong building. I'll send it again as urgent, and someone should come this afternoon. In the meantime, you can borrow an electric heater from the front desk."
+       ],
+       [
+        "S",
+        "That would be great. Thanks."
+       ]
+      ],
+      "qs": [
+       {
+        "q": "What is the student's problem?",
+        "o": [
+         "His room is too noisy.",
+         "His heating does not work.",
+         "He lost his room key.",
+         "He wants to change rooms."
+        ],
+        "a": 1
+       },
+       {
+        "q": "Why has nobody come to fix the problem?",
+        "o": [
+         "The repair workers are on holiday.",
+         "The student did not make a request.",
+         "The request went to the wrong building.",
+         "The front desk was closed."
+        ],
+        "a": 2
+       }
+      ]
+     },
+     {
+      "type": "ann",
+      "id": "t1a2",
+      "title": "Listen to an announcement on campus.",
+      "s": [
+       [
+        "N",
+        "Attention, students. Because of the snowstorm expected this evening, all classes after five p.m. today are cancelled. The library will close at six instead of midnight, but online library services will remain available. Campus buses will run on a reduced schedule until tomorrow at noon. Please check the university website for updates before you travel tomorrow morning."
+       ]
+      ],
+      "qs": [
+       {
+        "q": "Why are evening classes cancelled?",
+        "o": [
+         "Because of a power cut",
+         "Because of bad weather",
+         "Because of a holiday",
+         "Because of a bus strike"
+        ],
+        "a": 1
+       },
+       {
+        "q": "What are students advised to do tomorrow morning?",
+        "o": [
+         "Go to the library early",
+         "Take the first bus",
+         "Check the website before travelling",
+         "Stay at home all day"
+        ],
+        "a": 2
+       }
+      ]
+     },
+     {
+      "type": "talk",
+      "id": "t1t2",
+      "title": "Listen to part of a talk in an economics class.",
+      "s": [
+       [
+        "Q",
+        "Let's look at a concept called the sharing economy. The idea is simple: instead of owning something, people pay to use it for a short time, often through an app. Think of renting a stranger's car for an afternoon, or a spare room for a weekend. Supporters say this uses resources more efficiently. After all, the average private car is parked for more than ninety percent of the day. But critics point to problems. In some popular cities, so many flats are rented to tourists that there are fewer homes for local people, and rents go up. There are also questions about workers. Drivers and delivery riders who work through apps are usually not employees, so they may not get sick pay or holidays. So, as you can see, the sharing economy brings real benefits, but governments are still deciding how to regulate it."
+       ]
+      ],
+      "qs": [
+       {
+        "q": "What is the main topic of the talk?",
+        "o": [
+         "How to start a delivery business",
+         "The advantages and problems of the sharing economy",
+         "Why people prefer to own cars",
+         "The history of renting homes"
+        ],
+        "a": 1
+       },
+       {
+        "q": "Why does the professor mention that cars are parked most of the day?",
+        "o": [
+         "To support the idea that sharing uses resources better",
+         "To show that people drive too much",
+         "To explain why parking is expensive",
+         "To criticise car companies"
+        ],
+        "a": 0
+       },
+       {
+        "q": "According to the professor, what problem can tourist rentals cause?",
+        "o": [
+         "Tourists stop visiting the city.",
+         "Local people find it harder to find homes.",
+         "Hotels become cheaper.",
+         "Apps stop working."
+        ],
+        "a": 1
+       },
+       {
+        "q": "What does the professor imply about the future?",
+        "o": [
+         "The sharing economy will disappear.",
+         "Rules for the sharing economy are still being developed.",
+         "All app workers will become employees.",
+         "Rents will fall in every city."
+        ],
+        "a": 1
+       }
+      ]
+     }
+    ]
+   }
+  ]
+ },
+ "writing": {
+  "min": 23,
+  "bs": [
+   {
+    "lead": "What did you think of the new science museum?",
+    "t": "[The exhibition] [about space] [was] [the most interesting] part.",
+    "x": [
+     "were"
+    ]
+   },
+   {
+    "lead": "I heard Aliya is moving to Canada.",
+    "t": "Do you [know] [when] [she] [is planning] [to leave]?",
+    "x": [
+     "does"
+    ]
+   },
+   {
+    "lead": "Why were you late this morning?",
+    "t": "[The train] [I] [usually take] [was] [cancelled] because of the snow.",
+    "x": []
+   },
+   {
+    "lead": "Can you recommend a good place to study?",
+    "t": "[The library] [on the third floor] [is] [quiet] [enough] to concentrate.",
+    "x": [
+     "enough quiet"
+    ]
+   },
+   {
+    "lead": "Did you finish the group project?",
+    "t": "Not yet. [We] [are] [waiting for] [one member] [to send] his part.",
+    "x": [
+     "sending"
+    ]
+   },
+   {
+    "lead": "What did the professor say about the exam?",
+    "t": "She told us [that] [it] [would] [include] [questions] from every chapter.",
+    "x": [
+     "will"
+    ]
+   },
+   {
+    "lead": "Is the new café any good?",
+    "t": "[I] [have] [never] [been] [there], so I can't say.",
+    "x": [
+     "went"
+    ]
+   },
+   {
+    "lead": "How long have you been learning English?",
+    "t": "[I] [have been] [studying] [it] [for] about four years.",
+    "x": [
+     "since"
+    ]
+   },
+   {
+    "lead": "Could you help me with my application?",
+    "t": "Of course. [Can] [you] [tell me] [what] [the deadline] [is]?",
+    "x": []
+   },
+   {
+    "lead": "Why did you choose this university?",
+    "t": "[It] [has] [one of] [the best] [engineering programmes] in the country.",
+    "x": [
+     "better"
+    ]
+   }
+  ],
+  "email": {
+   "min": 7,
+   "situation": "You joined a university hiking club last month. On the club's last trip, the bus left two hours late, and you missed an important meeting in the evening. The club leader has asked members for feedback.",
+   "bullets": [
+    "Say what you enjoy about the club.",
+    "Describe the problem with the last trip.",
+    "Suggest a way to avoid this problem in future."
+   ],
+   "to": "leader@hikingclub.edu",
+   "subject": "Feedback on the last trip",
+   "model": "Dear Ms Park,\n\nThank you for asking for feedback. I have really enjoyed my first month in the club. The routes are beautiful, and it is a great way to meet students from other departments.\n\nHowever, there was a problem on our last trip. The bus left two hours later than planned because some members arrived late. As a result, we got back to campus at nine, and I missed an important meeting with my project group.\n\nIn future, perhaps the club could set a clear rule that the bus leaves on time, and members who are late can join by train at their own cost. It would also help to send a reminder message the evening before.\n\nBest regards,\nAruzhan"
+  },
+  "disc": {
+   "min": 10,
+   "words": 100,
+   "course": "education",
+   "prof": [
+    "Dr. Lewis",
+    "Many universities now record every lecture and put the videos online. Some people believe this helps students learn, because they can watch difficult parts again. Others think students stop coming to class and learn less. What is your opinion? Should universities record all lectures and make them available online? Why or why not?"
+   ],
+   "students": [
+    [
+     "Claire",
+     "I think recording lectures is a great idea. I often miss details when the professor speaks quickly, and being able to pause and replay helps me take better notes. It's also fair to students who are ill or who have jobs."
+    ],
+    [
+     "Ahmed",
+     "I disagree. When lectures are online, many students plan to watch them later and never do. Being in the room makes you concentrate, and you can ask questions. I think recordings make students lazy."
+    ]
+   ],
+   "model": "I understand Ahmed's concern, but I believe universities should record lectures, as long as attendance is still encouraged. For many students, a recording is a safety net rather than a replacement for class. For example, in my first year I had a chemistry professor who spoke very fast, and I relied on the recordings to check the steps of each calculation. My marks improved a lot. Recordings also support students who cannot always attend, such as those who work part-time to pay their fees. To prevent the problem Ahmed describes, professors could include short activities or quizzes in class that count towards the final grade. That way, students still have a reason to come, but nobody is left behind because they missed an explanation."
+  }
+ },
+ "speaking": {
+  "min": 8,
+  "repeatVoice": "W",
+  "askVoice": "M",
+  "repeat": {
+   "context": "You are training to work at the information desk of a city museum. Listen to your manager and repeat what she says. Repeat only once.",
+   "items": [
+    "Welcome to the City Museum.",
+    "The ticket office is on your left.",
+    "Bags must be left in the lockers downstairs.",
+    "Photography is allowed, but please do not use a flash.",
+    "The guided tour starts every hour from the main hall.",
+    "Our café on the top floor serves hot meals until three o'clock.",
+    "If you need any help, please ask a member of staff wearing a blue jacket."
+   ]
+  },
+  "interview": {
+   "context": "You have agreed to take part in a research study about how students use technology. A researcher will ask you some questions.",
+   "items": [
+    "Thank you for joining us. First, how much time do you usually spend on your phone each day, and what do you mostly use it for?",
+    "Some students say technology helps them study, while others say it distracts them. What has your experience been? Please explain.",
+    "Many schools have started to ban phones in classrooms. Do you think this is a good idea? Why or why not?",
+    "Finally, think about the future. How do you think technology will change the way people learn in the next twenty years?"
+   ]
+  }
+ }
+}

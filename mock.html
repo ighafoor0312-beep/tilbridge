@@ -1,0 +1,329 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Mock test · TilBridge</title>
+<link rel="icon" href="icons/favicon.png">
+<meta name="theme-color" content="#1c2f55">
+<link rel="stylesheet" href="fonts/fonts.css">
+<style>
+:root{color-scheme:light;--navy:#1c2f55;--navy2:#142443;--gold:#d4a72c;--ink:#1e293b;--mute:#55607a;--line:#cfd7e3;--bg:#eef1f6;--pap:#fff;--ok:#0c6b45;--okbg:#e2f6ec;--bad:#b0241d;--badbg:#fde8e6;--sel:#fff4cf}
+*{box-sizing:border-box}
+html,body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif}
+button,input,textarea,select{font:inherit;color:inherit}
+button{cursor:pointer}
+a{color:var(--navy)}
+.top{position:sticky;top:0;z-index:5;background:var(--navy);color:#fff;display:flex;align-items:center;gap:12px;padding:8px 14px;flex-wrap:wrap}
+.top a{color:#fff;font-size:14px}
+.top b{font-size:15px}
+.top .sp{flex:1}
+.timer{font:700 19px/1 ui-monospace,Menlo,monospace;background:#fff;color:var(--ink);border-radius:6px;padding:7px 10px;min-width:82px;text-align:center}
+.timer.low{background:var(--badbg);color:var(--bad)}
+.timer:empty{display:none}
+.wrap{max-width:900px;margin:0 auto;padding:18px 12px 90px}
+.wide{max-width:1280px}
+.sheet{background:var(--pap);border-radius:10px;box-shadow:0 1px 3px #0f1b3322;padding:22px 24px;margin:0 0 16px}
+@media(max-width:600px){.sheet{padding:16px 13px}}
+h1{font-size:26px;margin:0 0 4px}h2{font-size:20px;margin:0 0 10px}h3{font-size:17px;margin:14px 0 6px}
+.note{font-size:13px;color:var(--mute)}
+.kk{color:var(--mute);font-size:14px;border-left:3px solid var(--gold);padding-left:9px;margin:8px 0}
+.btn{background:var(--navy);color:#fff;border:0;border-radius:8px;padding:10px 18px;min-height:44px;font-weight:700}
+.btn.ghost{background:#fff;color:var(--navy);border:1px solid var(--navy)}
+.btn.gold{background:var(--gold);color:#1b1b1b}
+.btn:disabled{opacity:.45;cursor:not-allowed}
+.row{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.secs{display:grid;gap:10px;margin-top:16px}
+.sec{border:1px solid var(--line);border-radius:10px;padding:12px 14px;display:flex;gap:12px;align-items:center;flex-wrap:wrap}
+.sec .st{flex:1;min-width:200px}
+.sec h3{margin:0}
+.score{font-weight:800;font-size:22px;color:var(--navy)}
+.big{font-size:44px;font-weight:800;color:var(--navy);line-height:1}
+.rub{font-weight:700;margin:12px 0 6px}
+.q{margin:10px 0 14px}
+.q .qn{display:inline-block;min-width:30px;font-weight:800;color:var(--navy)}
+.opts{display:grid;gap:6px;margin:6px 0 0 30px}
+.opt{display:flex;gap:9px;align-items:flex-start;border:1px solid var(--line);border-radius:8px;padding:8px 10px;cursor:pointer;background:#fff;text-align:left;width:100%}
+.opt input{margin-top:4px}
+.opt.on{background:var(--sel);border-color:var(--gold)}
+.opt.good{background:var(--okbg);border-color:var(--ok)}
+.opt.wrong{background:var(--badbg);border-color:var(--bad)}
+input.gap{border:0;border-bottom:2px solid var(--navy);background:#f6f8fc;padding:2px 6px;min-width:120px;width:150px}
+input.gap.good{background:var(--okbg);border-color:var(--ok)}input.gap.wrong{background:var(--badbg);border-color:var(--bad)}
+input.ctw{border:0;border-bottom:2px solid var(--navy);background:#f6f8fc;font:inherit;padding:0 2px;letter-spacing:.12em}
+select{border:1px solid var(--line);border-radius:6px;padding:5px;min-height:36px;background:#fff;max-width:100%}
+.lines div{padding:3px 0}
+.box{border:1px solid var(--line);border-radius:8px;padding:12px 14px;margin:8px 0;background:#fbfcfe}
+.doc{border:1px solid var(--line);border-radius:10px;padding:14px 16px;background:#fbfcfe;white-space:pre-wrap}
+.doc .dt{font-weight:800;margin-bottom:6px;white-space:normal}
+.split{display:grid;grid-template-columns:1fr 1fr;gap:14px;align-items:start}
+.split>.pass{position:sticky;top:64px;max-height:calc(100vh - 80px);overflow:auto}
+@media(max-width:900px){.split{grid-template-columns:1fr}.split>.pass{position:static;max-height:none}}
+.pass p{margin:0 0 12px}
+.tabs{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:10px}
+.tabs button{border:1px solid var(--line);background:#fff;border-radius:999px;padding:6px 14px;min-height:38px}
+.tabs button.on{background:var(--navy);color:#fff;border-color:var(--navy)}
+.qnav{position:fixed;bottom:0;left:0;right:0;background:#fff;border-top:1px solid var(--line);padding:6px 10px;display:flex;gap:4px;flex-wrap:wrap;justify-content:center;z-index:4}
+body:has(.qnav){padding-bottom:64px}
+@media(max-width:700px){.qnav{flex-wrap:nowrap;overflow-x:auto;justify-content:flex-start;scrollbar-width:thin}.qnav button{flex:none}}
+.qnav button{width:32px;height:32px;border:1px solid var(--line);border-radius:6px;background:#fff;font-size:13px;padding:0}
+.qnav button.done{background:var(--navy);color:#fff}
+textarea{width:100%;min-height:260px;border:1px solid var(--line);border-radius:8px;padding:10px;line-height:1.6;resize:vertical}
+.wc{font-size:13px;color:var(--mute);text-align:right}
+.slots{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin:10px 0}
+.slot{min-width:70px;min-height:38px;border:2px dashed var(--line);border-radius:8px;padding:5px 9px;background:#fff}
+.slot.full{border-style:solid;border-color:var(--navy)}
+.chip{border:1px solid var(--navy);background:#fff;border-radius:8px;padding:6px 11px;min-height:38px}
+.chip:disabled{opacity:.3}
+.rec{display:flex;gap:10px;align-items:center;margin:10px 0}
+.dot{width:14px;height:14px;border-radius:50%;background:#bbb}.dot.on{background:#e2473a;animation:p 1s infinite}
+@keyframes p{50%{opacity:.35}}
+.said{min-height:70px}
+.res td,.res th{padding:6px 8px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}
+.res{border-collapse:collapse;width:100%;font-size:14px}
+.good-t{color:var(--ok);font-weight:700}.bad-t{color:var(--bad);font-weight:700}
+.card{border:2px solid var(--navy);border-radius:10px;padding:14px 16px;background:#fff}
+.prog{height:6px;background:#e3e8f0;border-radius:4px;overflow:hidden;margin:8px 0}.prog i{display:block;height:100%;background:var(--gold);width:0}
+details summary{cursor:pointer;font-weight:700;margin:6px 0}
+.tr p{margin:4px 0}
+.hide{display:none!important}
+svg text{font-family:Inter,sans-serif}
+</style>
+</head>
+<body>
+<header class="top"><a href="index.html#mocks" id="back">← TilBridge</a><b id="ttl">Mock test</b><span class="sp"></span><span class="timer" id="tm" role="timer" aria-live="off"></span></header>
+<main class="wrap" id="m"><p>Loading…</p></main>
+<script>
+'use strict';
+const $=s=>document.querySelector(s),Q=new URLSearchParams(location.search),X=Q.get('x')==='toefl'?'toefl':'ielts',FAST=Q.has('fast'),FASTMS=+Q.get('ms')||3000;
+const API=(()=>{try{return localStorage.getItem('lingora-api')||''}catch(e){return ''}})()||'https://lingora.ighafoor0312.workers.dev';
+const E=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const norm=s=>String(s||'').toLowerCase().replace(/[^a-z0-9]/g,'');
+const half=x=>Math.round(x*2)/2,L='ABCDEFGHIJ';
+const words=s=>(String(s).match(/[A-Za-z]+(?:'[a-z]+)?/g)||[]).length;
+function devId(){try{let d=localStorage.getItem('lg-dev');if(!d){d=crypto.randomUUID?crypto.randomUUID():Date.now().toString(36)+'-'+Math.random().toString(36).slice(2,14);localStorage.setItem('lg-dev',d)}return d}catch(e){return 'mock-'+Date.now()}}
+let D,AU={},tmr=null,AUD=null;
+/* ---------- saved attempts: localStorage tb-mock = { ielts: { cur: {res:{l,r,w,s}, t}, past: [...] }, toefl: ... } ---------- */
+const ST=(()=>{try{return JSON.parse(localStorage.getItem('tb-mock'))||{}}catch(e){return {}}})();
+ST[X]=ST[X]||{cur:{res:{},t:Date.now()},past:[]};
+const CUR=()=>ST[X].cur,save=()=>{try{localStorage.setItem('tb-mock',JSON.stringify(ST))}catch(e){}};
+const NAMES=X==='ielts'?{l:'Listening',r:'Reading',w:'Writing',s:'Speaking'}:{r:'Reading',l:'Listening',w:'Writing',s:'Speaking'};
+const KKN={l:'Тыңдалым',r:'Оқылым',w:'Жазылым',s:'Айтылым'};
+/* ---------- timer ---------- */
+function timer(min,onEnd){clearInterval(tmr);let end=Date.now()+(FAST?FASTMS:min*60000);const el=$('#tm');
+ const tick=()=>{const s=Math.max(0,Math.round((end-Date.now())/1000));el.textContent=`${Math.floor(s/60)}:${String(s%60).padStart(2,'0')}`;el.classList.toggle('low',s<120);if(!s){clearInterval(tmr);onEnd&&onEnd()}};tick();tmr=setInterval(tick,500)}
+const stopTimer=()=>{clearInterval(tmr);$('#tm').textContent=''};
+/* ---------- audio: plays once; resolves at the end (or at once when it cannot play) ---------- */
+function play(id){return new Promise(res=>{if(AUD){AUD.pause();AUD=null}if(FAST)return setTimeout(res,50);const a=new Audio(`exams/${X}/audio/${id}.mp3`);AUD=a;let done=false;const f=()=>{if(!done){done=true;res()}};a.onended=f;a.onerror=f;a.play().catch(()=>{const b=document.createElement('button');b.className='btn gold';b.textContent='▶ Play the recording';b.onclick=()=>{b.remove();a.play().catch(f)};($('#playhere')||$('#m')).prepend(b)})})}
+/* ---------- speech: browser speech recognition, typed fallback ---------- */
+const SRc=window.SpeechRecognition||window.webkitSpeechRecognition;
+function recBox(sec,onDone,{label='Your answer'}={}){const w=document.createElement('div');
+ w.innerHTML=`<div class="rec"><span class="dot"></span><b>${SRc?'Speak now':'Type what you would say'}</b><span class="note">${SRc?'(speech recognition: check the text, correct it if needed)':'(this browser has no speech recognition: the answer is marked "typed")'}</span></div><textarea class="said" aria-label="${E(label)}"></textarea><div class="row"><button class="btn" type="button">Done</button><span class="note cd"></span></div>`;
+ const ta=w.querySelector('textarea'),dot=w.querySelector('.dot'),cd=w.querySelector('.cd');let r=null,base='',fin=false,spoken=false,t0=Date.now();
+ const stop=()=>{if(r){try{r.stop()}catch(e){}r=null}dot.classList.remove('on')};
+ const done=()=>{if(fin)return;fin=true;stop();clearInterval(iv);onDone({text:ta.value.trim(),spoken})};
+ w.querySelector('button').onclick=done;
+ const iv=setInterval(()=>{const left=Math.max(0,Math.round(sec-(Date.now()-t0)/1000));cd.textContent=`${left} s`;if(!left&&!FAST)done()},300);
+ if(SRc&&!FAST){try{r=new SRc();r.lang=X==='ielts'?'en-GB':'en-US';r.continuous=true;r.interimResults=true;
+  r.onresult=e=>{let s='';for(let i=e.resultIndex;i<e.results.length;i++){const x=e.results[i];if(x.isFinal){base+=x[0].transcript+' ';spoken=true}else s+=x[0].transcript}ta.value=(base+s).trim()};
+  r.onend=()=>{if(!fin&&r){try{r.start()}catch(e){}}};r.start();dot.classList.add('on')}catch(e){}}
+ setTimeout(()=>ta.focus(),50);return w}
+/* ---------- AI rating ---------- */
+async function rateAI(task,prompt,answer){if(['w1','w2','email','disc'].includes(task)&&words(answer)<3)return X==='ielts'?{band:0,bands:{[task==='w1'?'TA':'TR']:0,CC:0,LR:0,GRA:0},improve:['You did not write an answer.'],kk:'Жауап жазылмады.'}:{scores:[0],improve:['You did not write an answer.'],kk:'Жауап жазылмады.'};try{const r=await fetch(API+'/exam/rate',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({exam:X,task,prompt,answer,dev:devId()})});const j=await r.json().catch(()=>({}));if(!r.ok)throw new Error(j.error||('HTTP '+r.status));return j}catch(e){return {error:e.message||'offline'}}}
+const fbHTML=j=>j.error?`<p class="bad-t">The AI rating is not available: ${E(j.error)}. Compare your answer with the model answer below.</p>`:`${j.good?`<p><b>Good:</b> ${E(j.good)}</p>`:''}${(j.improve||[]).length?`<p><b>To improve:</b></p><ul>${j.improve.map(x=>`<li>${E(x)}</li>`).join('')}</ul>`:''}${j.kk?`<p class="kk" lang="kk">${E(j.kk)}</p>`:''}`;
+/* ---------- band tables ---------- */
+const IB={l:[[39,9],[37,8.5],[35,8],[32,7.5],[30,7],[26,6.5],[23,6],[18,5.5],[16,5],[13,4.5],[10,4],[8,3.5],[6,3],[4,2.5],[2,2],[1,1],[0,0]],r:[[39,9],[37,8.5],[35,8],[33,7.5],[30,7],[27,6.5],[23,6],[19,5.5],[15,5],[13,4.5],[10,4],[8,3.5],[6,3],[4,2.5],[2,2],[1,1],[0,0]]};
+const ieltsBand=(k,raw)=>IB[k].find(([m])=>raw>=m)[1];
+const TB=[[95,6],[85,5.5],[75,5],[65,4.5],[55,4],[45,3.5],[35,3],[25,2.5],[15,2],[8,1.5],[0,1]];
+const toeflBand=(raw,max)=>TB.find(([m])=>100*raw/max>=m)[1];
+const CEFR=b=>X==='toefl'?(b>=6?'C2':b>=5?'C1':b>=4?'B2':b>=3?'B1':b>=2?'A2':'A1'):(b>=8.5?'C2':b>=7?'C1':b>=5.5?'B2':b>=4?'B1':'A2');
+/* ---------- cover ---------- */
+function cover(){FLOW++;stopTimer();if(AUD)AUD.pause();const C=CUR().res,keys=Object.keys(NAMES),bands=keys.map(k=>C[k]&&C[k].band);
+ const all=bands.every(b=>typeof b==='number'),ov=all?half(bands.reduce((a,b)=>a+b,0)/4):null;
+ const SEC=X==='ielts'?{l:'4 parts · 40 questions · about 30 min',r:'3 passages · 40 questions · 60 min',w:'Task 1 (chart, 150+ words) · Task 2 (essay, 250+ words) · 60 min',s:'Part 1 interview · Part 2 long turn · Part 3 discussion · 11–14 min'}
+  :{r:'Complete the Words · Read in Daily Life · Read an Academic Passage · 38 questions · 30 min',l:'Choose a Response · Conversations · Announcements · Academic Talks · 30 questions · 29 min',w:'Build a Sentence · Write an Email · Academic Discussion · 23 min',s:'Listen and Repeat · Take an Interview · 8 min'};
+ $('#m').innerHTML=`<section class="sheet"><p class="note">${X==='ielts'?'IELTS Academic format':'TOEFL iBT format (from January 2026)'} · ${E(D.title)}</p><h1>${X==='ielts'?'IELTS Academic':'TOEFL iBT'} – mock test</h1>
+ <p class="kk" lang="kk">${X==='ielts'?'Нағыз IELTS Academic емтиханының форматы: 4 бөлім, уақыт, сұрақ түрлері ресми ielts.org сайтындағыдай. Мәтіндер мен сұрақтар – TilBridge-тің өз материалы.':'Нағыз TOEFL iBT (2026) форматы: 4 бөлім, тапсырма түрлері мен уақыт ресми ets.org сайтындағыдай. Мәтіндер мен сұрақтар – TilBridge-тің өз материалы.'}</p>
+ ${all?`<div class="box"><div class="row"><span class="big" id="overall">${ov}</span><div><b>Overall ${X==='ielts'?'band':'score (1–6)'}</b><br><span class="note">about CEFR ${CEFR(ov)} · estimate, not an official score</span></div></div></div>`:''}
+ <div class="secs">${keys.map(k=>`<div class="sec"><div class="st"><h3>${NAMES[k]} <span class="note" lang="kk">· ${KKN[k]}</span></h3><div class="note">${SEC[k]}</div></div>${C[k]?`<span class="score" data-sc="${k}">${C[k].band}</span><button class="btn ghost" data-rev="${k}">Review</button>`:''}<button class="btn" data-go="${k}">${C[k]?'Again':'Start'}</button></div>`).join('')}</div>
+ <div class="row" style="margin-top:14px">${Object.keys(C).length?'<button class="btn ghost" id="newatt">Start a new attempt</button>':''}<a class="btn ghost" href="index.html#xwords" style="text-decoration:none;display:inline-flex;align-items:center">${X==='ielts'?'IELTS':'TOEFL'} words</a></div>
+ ${ST[X].past.length?`<h3>Earlier attempts</h3><table class="res"><tr><th>Date</th>${keys.map(k=>`<th>${NAMES[k]}</th>`).join('')}<th>Overall</th></tr>${ST[X].past.slice(-5).reverse().map(p=>`<tr><td>${new Date(p.t).toLocaleDateString()}</td>${keys.map(k=>`<td>${p.res[k]?p.res[k].band:'–'}</td>`).join('')}<td>${p.ov??'–'}</td></tr>`).join('')}</table>`:''}
+ <p class="note" style="margin-top:16px">${X==='ielts'?'IELTS is a registered trademark of the British Council, IDP IELTS and Cambridge University Press &amp; Assessment.':'TOEFL and TOEFL iBT are registered trademarks of ETS.'} This practice test is not made, checked or endorsed by them. Scores are estimates: ${X==='ielts'?'Listening and Reading use raw-score tables based on the averages published on ielts.org; Writing and Speaking are rated by AI with the public band descriptors (Speaking without pronunciation)':'ETS publishes no conversion for practice tests, so Reading, Listening and Writing bands are estimated from your percentage; Writing and Speaking tasks are rated by AI with the ETS scoring guides'}.</p></section>`;
+ document.querySelectorAll('[data-go]').forEach(b=>b.onclick=()=>run(b.dataset.go));
+ document.querySelectorAll('[data-rev]').forEach(b=>b.onclick=()=>review(b.dataset.rev));
+ const na=$('#newatt');if(na)na.onclick=()=>{ST[X].past.push({t:CUR().t,res:CUR().res,ov});ST[X].past=ST[X].past.slice(-20);ST[X].cur={res:{},t:Date.now()};save();cover()};
+ $('#ttl').textContent=X==='ielts'?'IELTS Academic · mock':'TOEFL iBT · mock';window.scrollTo(0,0)}
+let FLOW=0;
+function run(k){FLOW++;if(AUD)AUD.pause();window.scrollTo(0,0);(X==='ielts'?{l:iListen,r:iRead,w:iWrite,s:iSpeak}:{r:tRead,l:tListen,w:tWrite,s:tSpeak})[k]()}
+function finish(k,res){FLOW++;res.t=Date.now();CUR().res[k]=res;save();stopTimer();if(AUD)AUD.pause();review(k)}
+/* ---------- shared question widgets ---------- */
+function mcHTML(n,q,o,name){return `<div class="q" data-q="${n}"><span class="qn">${n}</span>${E(q)}<div class="opts" role="radiogroup">${o.map((t,i)=>`<label class="opt"><input type="radio" name="${name}" value="${i}"><span><b>${L[i]}</b>&nbsp; ${E(t)}</span></label>`).join('')}</div></div>`}
+function wire(root,onAny){root.querySelectorAll('.opt input').forEach(i=>i.addEventListener('change',()=>{root.querySelectorAll(`input[name="${i.name}"]`).forEach(x=>x.closest('.opt').classList.toggle('on',x.checked));onAny&&onAny()}));root.querySelectorAll('input.gap,select,input.ctw').forEach(i=>i.addEventListener('input',()=>onAny&&onAny()))}
+const radio=(root,name)=>{const c=root.querySelector(`input[name="${name}"]:checked`);return c?+c.value:null};
+/* ===================== IELTS ===================== */
+function gapLine(s){return E(s).replace(/\{(\d+)\}/g,(m,n)=>`<b class="qn">${n}</b> <input class="gap" data-n="${n}" aria-label="Question ${n}" autocomplete="off" spellcheck="false">`)}
+function groupHTML(g,pre){
+ if(g.type==='gap')return `<p class="rub">${E(g.rubric)}</p><div class="box"><b>${E(g.title)}</b><div class="lines">${g.lines.map(l=>`<div>${gapLine(l)}</div>`).join('')}</div></div>`;
+ if(g.type==='mc')return `<p class="rub">${E(g.rubric)}</p>${g.items.map(i=>mcHTML(i.n,i.q,i.o,pre+i.n)).join('')}`;
+ if(g.type==='mc2')return `<p class="rub">${E(g.rubric)}</p><div class="q" data-q="${g.n[0]}"><span class="qn">${g.n.join('–')}</span>${E(g.q)}<div class="opts">${g.o.map((t,i)=>`<label class="opt"><input type="checkbox" name="${pre}${g.n[0]}" value="${i}"><span><b>${L[i]}</b>&nbsp; ${E(t)}</span></label>`).join('')}</div></div>`;
+ if(['match','head','ends'].includes(g.type)){const opts=g.type==='head'?g.opts.map((o,i)=>[['i','ii','iii','iv','v','vi','vii','viii','ix','x'][i],o]):g.opts.map((o,i)=>[L[i],o]);
+  return `<p class="rub">${E(g.rubric)}</p><div class="box">${g.type==='head'?'<b>List of headings</b>':''}${opts.map(([k,o])=>`<div><b>${k}</b>&nbsp; ${E(o)}</div>`).join('')}</div>${g.example?`<div class="q note"><i>Example: ${E(g.example[0])} – ${opts[g.example[1]][0]}</i></div>`:''}${g.items.map(i=>`<div class="q" data-q="${i.n}"><span class="qn">${i.n}</span>${E(i.q)} <select data-n="${i.n}" aria-label="Question ${i.n}"><option value="">–</option>${opts.map(([k],j)=>g.example&&j===g.example[1]?'':`<option value="${j}">${k}</option>`).join('')}</select></div>`).join('')}`}
+ if(g.type==='tfng'||g.type==='ynng'){const O=g.type==='tfng'?['TRUE','FALSE','NOT GIVEN']:['YES','NO','NOT GIVEN'];return `<p class="rub">${E(g.rubric)}</p>${g.items.map(i=>`<div class="q" data-q="${i.n}"><span class="qn">${i.n}</span>${E(i.q)}<div class="row" style="margin:6px 0 0 30px">${O.map(o=>`<label class="opt" style="width:auto"><input type="radio" name="${pre}${i.n}" value="${o}"><span>${o}</span></label>`).join('')}</div></div>`).join('')}`}
+ if(g.type==='bank')return `<p class="rub">${E(g.rubric)}</p><div class="box"><b>${E(g.title)}</b><p>${E(g.text).replace(/\{(\d+)\}/g,(m,n)=>`<b class="qn">${n}</b> <select data-n="${n}" aria-label="Question ${n}"><option value="">–</option>${g.opts.map((o,j)=>`<option value="${j}">${L[j]}</option>`).join('')}</select>`)}</p>${g.opts.map((o,j)=>`<span style="display:inline-block;margin-right:14px"><b>${L[j]}</b> ${E(o)}</span>`).join('')}</div>`;
+ if(g.type==='map')return `<p class="rub">${E(g.rubric)}</p><div class="box"><b>${E(g.title)}</b>${mapSVG(g.map)}</div>${g.items.map(i=>`<div class="q" data-q="${i.n}"><span class="qn">${i.n}</span>${E(i.q)} <select data-n="${i.n}" aria-label="Question ${i.n}"><option value="">–</option>${Object.keys(g.map.letters).map(k=>`<option>${k}</option>`).join('')}</select></div>`).join('')}`;
+ return ''}
+function mapSVG(m){const t=m.labels.map(([s,x,y])=>`<text x="${x}" y="${y}" text-anchor="middle" font-size="11" fill="#1e293b">${E(s)}</text>`).join('');
+ return `<svg viewBox="0 0 ${m.w} ${m.h}" role="img" aria-label="Map of the wetland centre with places A to H" style="width:100%;max-width:520px;display:block;margin:8px auto"><rect x="4" y="4" width="${m.w-8}" height="${m.h-8}" rx="10" fill="#eef6e9" stroke="#9db58f"/>
+ <ellipse cx="200" cy="146" rx="105" ry="50" fill="#bfdcf2" stroke="#7aa9cf"/><ellipse cx="200" cy="146" rx="128" ry="72" fill="none" stroke="#b49a72" stroke-width="5" stroke-dasharray="1 0"/>
+ <path d="M200 274 V218 M200 244 H330 V262 M200 74 V30" stroke="#b49a72" stroke-width="5" fill="none"/><path d="M328 146 h18" stroke="#7a5b3a" stroke-width="7"/><path d="M372 30 C350 120 380 200 356 290" stroke="#7aa9cf" stroke-width="5" fill="none"/>
+ <rect x="160" y="246" width="80" height="20" rx="4" fill="#fff" stroke="#55607a"/><path d="M190 286 h20" stroke="#1c2f55" stroke-width="4"/>
+ ${Object.entries(m.letters).map(([k,[x,y]])=>`<circle cx="${x}" cy="${y}" r="12" fill="#1c2f55"/><text x="${x}" y="${y+4}" text-anchor="middle" font-size="12" font-weight="700" fill="#fff">${k}</text>`).join('')}${t}</svg>`}
+function chartSVG(c){const W=560,H=300,p={l:40,r:10,t:16,b:56},n=c.cats.length,S=c.series.length,mx=Math.ceil(Math.max(...c.series.flatMap(s=>s[1]))/10)*10,gw=(W-p.l-p.r)/n,bw=gw*.7/S,col=['#1c2f55','#d4a72c','#6b8fc7'];
+ const y=v=>H-p.b-(H-p.t-p.b)*v/mx;let g='';for(let v=0;v<=mx;v+=10)g+=`<line x1="${p.l}" x2="${W-p.r}" y1="${y(v)}" y2="${y(v)}" stroke="#e3e8f0"/><text x="${p.l-6}" y="${y(v)+4}" font-size="11" text-anchor="end" fill="#55607a">${v}</text>`;
+ c.cats.forEach((k,i)=>{c.series.forEach(([nm,vals],j)=>{const x=p.l+gw*i+gw*.15+bw*j;g+=`<rect x="${x}" y="${y(vals[i])}" width="${bw-2}" height="${H-p.b-y(vals[i])}" fill="${col[j]}"><title>${nm} ${k}: ${vals[i]}%</title></rect>`});g+=`<text x="${p.l+gw*i+gw/2}" y="${H-p.b+16}" font-size="12" text-anchor="middle">${E(k)}</text>`});
+ const lg=c.series.map(([nm],j)=>`<rect x="${p.l+j*80}" y="${H-22}" width="12" height="12" fill="${col[j]}"/><text x="${p.l+j*80+16}" y="${H-12}" font-size="12">${nm}</text>`).join('');
+ return `<figure style="margin:8px 0"><figcaption><b>${E(c.title)}</b></figcaption><svg viewBox="0 0 ${W} ${H}" role="img" aria-label="${E(c.title)}" style="width:100%;max-width:620px">${g}${lg}</svg><table class="res" style="max-width:620px"><tr><th>%</th>${c.cats.map(k=>`<th>${E(k)}</th>`).join('')}</tr>${c.series.map(([nm,v])=>`<tr><th>${nm}</th>${v.map(x=>`<td>${x}</td>`).join('')}</tr>`).join('')}</table></figure>`}
+/* collect & score IELTS answers from a root (groups list); returns {raw, ans:{n:{you,ok,right}}} */
+function ieltsScore(root,groups,AN,pre){const ans={};let raw=0;const put=(n,you,ok,right)=>{ans[n]={you,ok,right};if(ok)raw++};
+ for(const g of groups){
+  if(g.type==='gap')for(const m of g.lines.join(' ').matchAll(/\{(\d+)\}/g)){const n=m[1],v=(root.querySelector(`input.gap[data-n="${n}"]`)||{}).value||'';put(n,v,AN[n].some(a=>norm(a)===norm(v)),AN[n][0])}
+  else if(g.type==='mc')g.items.forEach(i=>{const v=radio(root,pre+i.n);put(i.n,v==null?'':L[v],v===i.a,L[i.a])});
+  else if(g.type==='mc2'){const v=[...root.querySelectorAll(`input[name="${pre}${g.n[0]}"]:checked`)].map(x=>+x.value);const hits=v.filter(x=>g.a.includes(x)).slice(0,2),ok=v.length<=2;g.n.forEach((n,j)=>put(n,v.map(x=>L[x]).join(', '),ok&&hits.length>j,g.a.map(x=>L[x]).join(', ')))}
+  else if(['match','head','ends','bank','map'].includes(g.type)){const items=g.type==='bank'?Object.entries(g.a).map(([n,a])=>({n,a})):g.items;const lab=j=>g.type==='head'?['i','ii','iii','iv','v','vi','vii','viii','ix','x'][j]:g.type==='map'?j:L[j];
+   items.forEach(i=>{const s=root.querySelector(`select[data-n="${i.n}"]`),v=s?s.value:'';put(i.n,v===''?'':lab(g.type==='map'?v:+v),g.type==='map'?v===i.a:v!==''&&+v===i.a,lab(i.a))})}
+  else if(g.type==='tfng'||g.type==='ynng')g.items.forEach(i=>{const c=root.querySelector(`input[name="${pre}${i.n}"]:checked`);put(i.n,c?c.value:'',c&&c.value===i.a,i.a)});
+ }return {raw,ans}}
+function qnav(root,max=40){const nav=document.createElement('nav');nav.className='qnav';nav.setAttribute('aria-label','Questions');
+ for(let n=1;n<=max;n++){const b=document.createElement('button');b.type='button';b.textContent=n;b.dataset.n=n;b.onclick=()=>{const t=root.querySelector(`[data-q="${n}"],[data-n="${n}"]`);if(t){const p=t.closest('[data-pass]');if(p&&p.classList.contains('hide')){const tb=document.querySelector(`.tabs [data-p="${p.dataset.pass}"]`);tb&&tb.click()}t.scrollIntoView({block:'center'})}};nav.append(b)}
+ const upd=()=>{nav.querySelectorAll('button').forEach(b=>{const n=b.dataset.n;const i=root.querySelector(`input.gap[data-n="${n}"],select[data-n="${n}"]`);let d=i?!!i.value:!!root.querySelector(`[data-q="${n}"] input:checked`);
+  if(!i&&!d){const q=[...root.querySelectorAll('[data-q]')].find(q=>q.querySelector('.qn')&&q.querySelector('.qn').textContent.split('–').includes(n));d=!!(q&&q.querySelector('input:checked'))}b.classList.toggle('done',d)})};
+ document.body.append(nav);return upd}
+function iListen(){const P=D.listening.parts;let i=0;const root=document.createElement('div');
+ $('#m').innerHTML='';$('#m').append(root);
+ root.innerHTML=`<section class="sheet"><h2>Listening</h2><p>You will hear four recordings. You will hear each recording <b>ONCE only</b>. Answer the questions as you listen. At the end you have two minutes to check your answers.</p><p class="kk" lang="kk">Әр жазбаны тек БІР рет естисің. Тыңдап отырып жауап бер. Соңында тексеруге 2 минут бар.</p>
+  ${P.map((p,j)=>`<div data-part="${j}" class="${j?'hide':''}"><h3>Part ${p.n}</h3><p class="note">${E(p.intro)}</p><div id="playhere${j}"></div>${p.groups.map(g=>groupHTML(g,'l')).join('')}</div>`).join('')}
+  <div class="row"><button class="btn" id="nx" disabled>Next part</button><span class="note" id="st"></span></div></section>`;
+ const upd=qnav(root);wire(root,upd);
+ const st=$('#st'),nx=$('#nx');
+ async function part(j){root.querySelectorAll('[data-part]').forEach(d=>d.classList.toggle('hide',+d.dataset.part!==j));nx.disabled=true;window.scrollTo(0,0);
+  let s=FAST?0:30;st.textContent=`Read the questions: ${s} s`;await new Promise(r=>{const iv=setInterval(()=>{s--;st.textContent=`Read the questions: ${s} s`;if(s<=0){clearInterval(iv);r()}},FAST?1:1000)});
+  st.textContent='▶ The recording is playing…';const ph=root.querySelector('#playhere'+j);ph.id='playhere';const f=FLOW;await play(P[j].id);if(f!==FLOW)return;ph.id='playhere'+j;
+  st.textContent=j<P.length-1?'The recording has ended.':'The recording has ended. You have two minutes to check your answers.';nx.disabled=false;nx.textContent=j<P.length-1?'Next part':'Finish Listening';
+  if(j===P.length-1)timer(2,end)}
+ let ended=false;function end(){if(ended)return;ended=true;const r=ieltsScore(root,P.flatMap(p=>p.groups),D.listening.answers,'l');document.querySelector('.qnav')?.remove();finish('l',{raw:r.raw,max:40,band:ieltsBand('l',r.raw),ans:r.ans})}
+ nx.onclick=()=>{if(i<P.length-1)part(++i);else end()};stopTimer();part(0)}
+function iRead(){const P=D.reading.passages,root=document.createElement('div');$('#m').innerHTML='';$('#m').classList.add('wide');$('#m').append(root);
+ const paras=p=>p.text.split('\n').map(t=>p.paras?`<p><b>${t[0]}</b>&nbsp; ${E(t.slice(2))}</p>`:`<p>${E(t)}</p>`).join('');
+ root.innerHTML=`<section class="sheet"><div class="row"><h2 style="margin:0">Reading</h2><div class="tabs" style="margin:0">${P.map((p,j)=>`<button data-p="${j}" class="${j?'':'on'}">Passage ${j+1}</button>`).join('')}</div><span class="sp" style="flex:1"></span><button class="btn" id="fin">Finish Reading</button></div><p class="kk" lang="kk">60 минут, 3 мәтін, 40 сұрақ. Мәтін сол жақта, сұрақтар оң жақта. Төмендегі нөмірлермен сұраққа өт.</p></section>
+ ${P.map((p,j)=>`<div data-pass="${j}" class="split ${j?'hide':''}"><article class="sheet pass"><p class="note">Reading Passage ${j+1}</p><h2>${E(p.title)}</h2>${paras(p)}</article><div class="sheet">${p.groups.map(g=>groupHTML(g,'r')).join('')}</div></div>`).join('')}`;
+ root.querySelectorAll('.tabs [data-p]').forEach(b=>b.onclick=()=>{root.querySelectorAll('.tabs button').forEach(x=>x.classList.toggle('on',x===b));root.querySelectorAll('[data-pass]').forEach(d=>d.classList.toggle('hide',d.dataset.pass!==b.dataset.p));window.scrollTo(0,0)});
+ const upd=qnav(root);wire(root,upd);
+ let ended=false;const end=()=>{if(ended)return;ended=true;const r=ieltsScore(root,P.flatMap(p=>p.groups),D.reading.answers,'r');document.querySelector('.qnav')?.remove();$('#m').classList.remove('wide');finish('r',{raw:r.raw,max:40,band:ieltsBand('r',r.raw),ans:r.ans})};
+ $('#fin').onclick=end;timer(D.reading.min,end)}
+function iWrite(){const W=D.writing,root=document.createElement('div');$('#m').innerHTML='';$('#m').append(root);
+ root.innerHTML=`<section class="sheet"><div class="row"><h2 style="margin:0">Writing</h2><div class="tabs" style="margin:0"><button data-p="0" class="on">Task 1</button><button data-p="1">Task 2</button></div><span style="flex:1"></span><button class="btn" id="fin">Finish Writing</button></div><p class="kk" lang="kk">60 минут. 1-тапсырмаға шамамен 20 минут (кемінде 150 сөз), 2-тапсырмаға 40 минут (кемінде 250 сөз). 2-тапсырма екі есе маңызды. Тізім (bullet points) жазба – толық сөйлемдер.</p></section>
+ ${[W.t1,W.t2].map((t,j)=>`<section class="sheet ${j?'hide':''}" data-pass="${j}"><h3>Writing Task ${j+1}</h3><p>You should spend about ${t.min} minutes on this task.</p><div class="box"><p>${E(t.task)}</p>${t.chart?chartSVG(t.chart):''}</div><p>Write at least ${t.words} words.</p><textarea data-t="${j}" aria-label="Task ${j+1} answer" spellcheck="false"></textarea><div class="wc" data-wc="${j}">0 words</div></section>`).join('')}`;
+ root.querySelectorAll('.tabs [data-p]').forEach(b=>b.onclick=()=>{root.querySelectorAll('.tabs button').forEach(x=>x.classList.toggle('on',x===b));root.querySelectorAll('section[data-pass]').forEach(d=>d.classList.toggle('hide',d.dataset.pass!==b.dataset.p))});
+ root.querySelectorAll('textarea').forEach(t=>t.oninput=()=>{root.querySelector(`[data-wc="${t.dataset.t}"]`).textContent=words(t.value)+' words'});
+ let ended=false;const end=async()=>{if(ended)return;ended=true;stopTimer();const a=[0,1].map(j=>root.querySelector(`textarea[data-t="${j}"]`).value.trim());
+  $('#m').innerHTML='<section class="sheet"><h2>Writing</h2><p>The AI examiner is reading your answers…</p><div class="prog"><i style="width:60%"></i></div></section>';
+  const [r1,r2]=await Promise.all([rateAI('w1',W.t1.task+'\nData: '+JSON.stringify(W.t1.chart),a[0]),rateAI('w2',W.t2.task,a[1])]);
+  const b=(!r1.error&&!r2.error)?half((r1.band+2*r2.band)/3):null;finish('w',{band:b??'–',tasks:[{text:a[0],r:r1},{text:a[1],r:r2}]})};
+ $('#fin').onclick=end;timer(W.min||60,end)}
+function iSpeak(){const S=D.speaking,steps=[];steps.push({au:'s1intro',show:'<h3>Part 1</h3><p>The examiner asks you some questions about yourself.</p>',noRec:true});
+ S.p1.topics.forEach(([lead,qs],ti)=>qs.forEach((q,qi)=>steps.push({au:`s1_${ti+1}_${qi+1}`,part:1,q:(qi?'':lead+' ')+q,sec:30})));
+ steps.push({au:'s2intro',part:2,card:true,prep:60,sec:120,q:S.p2.card+' You should say: '+S.p2.points.join('; ')+'; '+S.p2.end});
+ steps.push({au:'s2follow',part:2,q:S.p2.follow,sec:20});steps.push({au:'s3intro',show:'<h3>Part 3</h3>',noRec:true});
+ S.p3.qs.forEach((q,i)=>steps.push({au:`s3_${i+1}`,part:3,q,sec:60}));
+ const out=[];let i=0;
+ const card=`<div class="card"><p><b>${E(S.p2.card)}</b></p><p>You should say:</p><ul>${S.p2.points.map(p=>`<li>${E(p)}</li>`).join('')}</ul><p>${E(S.p2.end)}</p></div>`;
+ async function step(){if(i>=steps.length)return end();const s=steps[i];stopTimer();
+  $('#m').innerHTML=`<section class="sheet"><p class="note">Speaking · step ${i+1} of ${steps.length}</p><div id="playhere"></div>${s.show||''}${s.card?card:''}${s.q&&!s.card?`<p class="note">The examiner asks:</p><p><b>${E(s.q)}</b></p>`:''}<p class="kk" lang="kk">${s.card?'1 минут дайындал (жазба жасауға болады), сосын 2 минутқа дейін сөйле.':'Емтихан алушыны тыңда, сосын ағылшынша жауап бер. Толық, мысалмен жауап бер.'}</p><div id="slot"></div></section>`;
+  const f=FLOW;await play(s.au);if(f!==FLOW)return;if(s.noRec){i++;return step()}
+  const slot=$('#slot');
+  if(s.prep){slot.innerHTML=`<p><b>Preparation: 1 minute</b></p><textarea style="min-height:110px" aria-label="Notes"></textarea><button class="btn" id="go">Start speaking</button>`;const go=()=>{clearTimeout(pt);talk()};const pt=setTimeout(go,FAST?10:s.prep*1000);$('#go').onclick=go;timer(1,()=>{})}else talk();
+  function talk(){stopTimer();slot.innerHTML='';slot.append(recBox(s.sec,r=>{out.push({part:s.part,q:s.q,...r});i++;step()}))}}
+ async function end(){$('#m').innerHTML='<section class="sheet"><h2>Speaking</h2><p>The AI examiner is reading the transcript…</p><div class="prog"><i style="width:60%"></i></div></section>';
+  const text=out.map(o=>`Part ${o.part}. Examiner: ${o.q}\nCandidate: ${o.text||'(no answer)'}`).join('\n\n');const r=await rateAI('sp','IELTS Speaking test, Parts 1–3',text);
+  finish('s',{band:r.error?'–':r.band,r,answers:out,typed:out.filter(o=>!o.spoken).length})}
+ step()}
+/* ===================== TOEFL ===================== */
+function ctwHTML(t,base){let k=0;return E(t).replace(/([A-Za-z]*)\{([^}]+)\}/g,(m,pre,miss)=>{k++;return `${pre}<input class="ctw" data-n="${base+k}" data-a="${E(miss)}" data-w="${E(pre)}" maxlength="${miss.length}" size="${miss.length+1}" aria-label="Missing letters ${k}" autocomplete="off" spellcheck="false" style="width:${miss.length*0.85+0.8}em">`})}
+function tTask(t,n0,pre){
+ if(t.type==='ctw')return {html:`<p class="rub">Fill in the missing letters in the paragraph. (Questions ${n0}–${n0+9})</p><div class="doc" style="white-space:normal;line-height:2.1">${ctwHTML(t.text,n0-1)}</div>`,n:10};
+ const head=t.type==='daily'?`<p class="rub">Read ${t.kind==='email'?'an email':t.kind==='post'?'a social media post':'a notice'}.</p><div class="doc"><div class="dt">${E(t.title)}</div>${E(t.body)}</div>`:`<p class="rub">Read an academic passage.</p><div class="doc"><div class="dt">${E(t.title)}</div>${E(t.body)}</div>`;
+ return {html:head+t.qs.map((q,j)=>mcHTML(n0+j,q.q,q.o,pre+(n0+j))).join(''),n:t.qs.length}}
+function tScore(root,task,n0,pre,ans){let raw=0;
+ if(task.type==='ctw'){root.querySelectorAll('input.ctw').forEach(i=>{const ok=norm(i.value)===norm(i.dataset.a);ans[i.dataset.n]={you:i.value?i.dataset.w+i.value:'',ok,right:i.dataset.w+i.dataset.a,q:'Complete the Words'};if(ok)raw++});return raw}
+ const qs=task.type==='resp'?[{q:'',o:task.o,a:task.a}]:task.qs;qs.forEach((q,j)=>{const v=radio(root,pre+(n0+j)),ok=v===q.a;ans[n0+j]={you:v==null?'':L[v],ok,right:L[q.a],q:q.q||'(response)'};if(ok)raw++});return raw}
+function tRead(){const M=D.reading.modules,screens=[];let n=1;M.forEach((m,mi)=>m.tasks.forEach(t=>{const h=tTask(t,n,'r');screens.push({mi,t,n0:n,...h});n+=h.n}));
+ const total=n-1,ans={};let raw=0,i=0;const box=document.createElement('div');$('#m').innerHTML='';$('#m').append(box);
+ box.innerHTML=screens.map((s,j)=>`<section class="sheet ${j?'hide':''}" data-s="${j}"><p class="note">Reading · ${E(M[s.mi].title)} · questions ${s.n0}–${s.n0+s.n-1} of ${total}</p>${s.html}</section>`).join('')+`<div class="row"><button class="btn ghost" id="bk">Back</button><button class="btn" id="nx">Next</button><span class="note" id="hint"></span></div>`;
+ wire(box);const show=()=>{box.querySelectorAll('[data-s]').forEach(d=>d.classList.toggle('hide',+d.dataset.s!==i));const s=screens[i],last=i===screens.length-1,endMod=last||screens[i+1].mi!==s.mi;
+  $('#bk').disabled=!i||screens[i-1].mi!==s.mi;$('#nx').textContent=last?'Finish Reading':endMod?'Go to Module 2':'Next';$('#hint').textContent=endMod&&!last?'You cannot return to Module 1 after this.':'';window.scrollTo(0,0)};
+ let ended=false;const end=()=>{if(ended)return;ended=true;screens.forEach(s=>{raw+=tScore(box.querySelector(`[data-s="${screens.indexOf(s)}"]`),s.t,s.n0,'r',ans)});finish('r',{raw,max:total,band:toeflBand(raw,total),ans})};
+ $('#bk').onclick=()=>{i--;show()};$('#nx').onclick=()=>{if(i===screens.length-1)return end();i++;show()};show();timer(D.reading.min,end)}
+function tListen(){const M=D.listening.modules,items=[];let n=1;M.forEach((m,mi)=>m.tasks.forEach(t=>{const k=t.type==='resp'?1:t.qs.length;items.push({mi,t,n0:n,k});n+=k}));
+ const total=n-1,ans={};let raw=0,i=0;stopTimer();
+ async function next(){if(i>=items.length)return finish('l',{raw,max:total,band:toeflBand(raw,total),ans});const it=items[i],t=it.t;
+  const lab={resp:'Listen and choose the best response.',conv:t.title,ann:t.title,talk:t.title}[t.type];
+  $('#m').innerHTML=`<section class="sheet"><p class="note">Listening · ${E(M[it.mi].title)} · question${it.k>1?'s':''} ${it.n0}${it.k>1?'–'+(it.n0+it.k-1):''} of ${total}</p><h3>${E(lab)}</h3><div id="playhere"></div><p id="st">▶ Listen…</p><div id="qs"></div><p class="kk" lang="kk">Жазба бір рет қана ойнайды. Сұрақтар жазба біткен соң шығады. Артқа қайтуға болмайды.</p></section>`;
+  const f=FLOW;await play(t.id);if(f!==FLOW)return;$('#st').textContent=t.type==='resp'?'Choose the best response.':'Answer the questions.';const q=$('#qs');
+  q.innerHTML=(t.type==='resp'?mcHTML(it.n0,'',t.o,'l'+it.n0):t.qs.map((x,j)=>mcHTML(it.n0+j,x.q,x.o,'l'+(it.n0+j))).join(''))+'<button class="btn" id="nx">Next</button>';wire(q);
+  $('#nx').onclick=e=>{e.target.disabled=true;FLOW++;raw+=tScore(q,t,it.n0,'l',ans);i++;next()}}
+ timer(D.listening.min,()=>{i=items.length;next()});next()}
+function bsParse(t){const parts=[];t.replace(/\[([^\]]+)\]|([^\[]+)/g,(m,c,f)=>{parts.push(c?{c}:{f})});return parts}
+function tWrite(){const W=D.writing,res={bs:[],email:'',disc:''};let i=0;
+ function bs(){if(i>=W.bs.length){i=0;return email()}const it=W.bs[i],parts=bsParse(it.t),chunks=parts.filter(p=>p.c).map(p=>p.c),bank=[...chunks,...it.x].map((c,k)=>({c,k})).sort(()=>Math.random()-.5),fill=Array(chunks.length).fill(null);
+  $('#m').innerHTML=`<section class="sheet"><p class="note">Writing · Build a Sentence · ${i+1} of ${W.bs.length}</p><p class="rub">Make an appropriate sentence.</p><p class="note">Click the words in the right order. Click a placed word to remove it.</p><p><b>A:</b> ${E(it.lead)}</p><p><b>B:</b></p><div class="slots" id="sl"></div><div class="row" id="bank"></div><p class="kk" lang="kk">Сөздерді дұрыс ретпен қой. Бір сөз (немесе тіркес) артық болуы мүмкін.</p><button class="btn" id="nx">Next</button></section>`;
+  const draw=()=>{let k=0;$('#sl').innerHTML=parts.map(p=>p.f?`<span>${E(p.f)}</span>`:`<button type="button" class="slot ${fill[k]!=null?'full':''}" data-k="${k}">${fill[k++]!=null?E(bank[fill[k-1]].c):'&nbsp;'}</button>`).join('');
+   $('#bank').innerHTML=bank.map((b,j)=>`<button type="button" class="chip" data-j="${j}" ${fill.includes(j)?'disabled':''}>${E(b.c)}</button>`).join('');
+   $('#sl').querySelectorAll('.slot').forEach(s=>s.onclick=()=>{fill[+s.dataset.k]=null;draw()});$('#bank').querySelectorAll('.chip').forEach(c=>c.onclick=()=>{const e=fill.indexOf(null);if(e>=0){fill[e]=+c.dataset.j;draw()}})};draw();
+  $('#nx').onclick=()=>{const you=fill.map(j=>j==null?'':bank[j].c);res.bs.push({you,right:chunks,ok:you.join('|')===chunks.join('|')});i++;bs()}}
+ function email(){const T=W.email;$('#m').innerHTML=`<section class="sheet"><p class="note">Writing · Write an Email · ${T.min} minutes</p><p>${E(T.situation)}</p><p>Write an email to the club leader. In your email, do the following:</p><ul>${T.bullets.map(b=>`<li>${E(b)}</li>`).join('')}</ul><p>Write as much as you can and in complete sentences.</p><div class="box"><div><b>To:</b> ${E(T.to)}</div><div><b>Subject:</b> ${E(T.subject)}</div></div><textarea id="tx" aria-label="Your email" spellcheck="false"></textarea><div class="wc" id="wc">0 words</div><p class="kk" lang="kk">Сыпайы хат жаз: амандас, үш тармақтың бәріне жауап бер, қоштас.</p><button class="btn" id="nx">Next</button></section>`;
+  $('#tx').oninput=()=>$('#wc').textContent=words($('#tx').value)+' words';const go=()=>{res.email=$('#tx').value.trim();disc()};$('#nx').onclick=go;timer(T.min,go)}
+ function disc(){const T=W.disc;$('#m').innerHTML=`<section class="sheet"><p class="note">Writing · Write for an Academic Discussion · ${T.min} minutes</p><p>Your professor is teaching a class on ${E(T.course)}. Write a post responding to the professor's question. In your response, you should do the following:</p><ul><li>Express and support your opinion.</li><li>Make a contribution to the discussion in your own words.</li></ul><p>An effective response will contain at least ${T.words} words.</p>
+  <div class="box"><p><b>${E(T.prof[0])}</b></p><p>${E(T.prof[1])}</p></div>${T.students.map(([nm,tx])=>`<div class="box"><p><b>${E(nm)}</b></p><p>${E(tx)}</p></div>`).join('')}<textarea id="tx" aria-label="Your post" spellcheck="false"></textarea><div class="wc" id="wc">0 words</div><p class="kk" lang="kk">Өз пікіріңді айт, себеп пен мысал келтір, студенттердің ойына сілтеме жаса. Кемінде 100 сөз.</p><button class="btn" id="nx">Finish Writing</button></section>`;
+  $('#tx').oninput=()=>$('#wc').textContent=words($('#tx').value)+' words';const go=()=>{res.disc=$('#tx').value.trim();end()};$('#nx').onclick=go;timer(T.min,go)}
+ async function end(){stopTimer();$('#m').innerHTML='<section class="sheet"><h2>Writing</h2><p>The AI examiner is reading your answers…</p><div class="prog"><i style="width:60%"></i></div></section>';
+  const T=W.email,U=W.disc,[re,rd]=await Promise.all([rateAI('email',T.situation+'\nTasks: '+T.bullets.join(' / '),res.email),rateAI('disc',U.prof[1]+'\n'+U.students.map(s=>s[0]+': '+s[1]).join('\n'),res.disc)]);
+  const bsRaw=res.bs.filter(x=>x.ok).length,ai=(re.error||rd.error)?null:re.scores[0]+rd.scores[0];
+  finish('w',{raw:ai==null?null:bsRaw+ai,max:20,bsRaw,band:ai==null?'–':toeflBand(bsRaw+ai,20),res,re,rd})}
+ timer(6,()=>{});bs()}
+function repeatScore(target,said){const t=norm(target)?target.toLowerCase().replace(/[^a-z' ]/g,'').split(/\s+/).filter(Boolean):[],s=said.toLowerCase().replace(/[^a-z' ]/g,'').split(/\s+/).filter(Boolean);if(!s.length)return 0;
+ const d=Array.from({length:t.length+1},(_,i)=>[i,...Array(s.length).fill(0)]);for(let j=1;j<=s.length;j++)d[0][j]=j;for(let i=1;i<=t.length;i++)for(let j=1;j<=s.length;j++)d[i][j]=Math.min(d[i-1][j]+1,d[i][j-1]+1,d[i-1][j-1]+(t[i-1]===s[j-1]?0:1));
+ const e=d[t.length][s.length]/t.length;return e===0?5:e<=.15?4:e<=.35?3:e<=.65?2:1}
+function tSpeak(){const S=D.speaking,rep=[],intv=[];let i=0;stopTimer();
+ async function r1(){if(i>=S.repeat.items.length){i=0;return r2()}const target=S.repeat.items[i];
+  $('#m').innerHTML=`<section class="sheet"><p class="note">Speaking · Listen and Repeat · ${i+1} of ${S.repeat.items.length}</p>${i?'':`<p>${E(S.repeat.context)}</p>`}<div id="playhere"></div><p id="st">▶ Listen…</p><div id="slot"></div><p class="kk" lang="kk">Сөйлемді тыңда да, дәл солай қайтала. Дайындалуға уақыт жоқ.</p></section>`;
+  const f=FLOW;await play('rep'+(i+1));if(f!==FLOW)return;$('#st').textContent='Now repeat what you heard.';$('#slot').append(recBox(Math.max(8,Math.round(words(target)*0.9)+4),r=>{rep.push({target,...r,score:repeatScore(target,r.text)});i++;r1()}))}
+ async function r2(){if(i>=S.interview.items.length)return end();const q=S.interview.items[i];
+  $('#m').innerHTML=`<section class="sheet"><p class="note">Speaking · Take an Interview · ${i+1} of ${S.interview.items.length}</p>${i?'':`<p>${E(S.interview.context)}</p>`}<div id="playhere"></div><p id="st">▶ Listen to the interviewer…</p><div id="slot"></div><p class="kk" lang="kk">Сұрақты тыңда, 45 секунд ішінде толық жауап бер: ойың, себебі, мысал.</p></section>`;
+  const f=FLOW;await play('int'+(i+1));if(f!==FLOW)return;$('#st').innerHTML=`<b>${E(q)}</b>`;$('#slot').append(recBox(45,r=>{intv.push({q,...r});i++;r2()}))}
+ async function end(){$('#m').innerHTML='<section class="sheet"><h2>Speaking</h2><p>The AI examiner is reading the transcript…</p><div class="prog"><i style="width:60%"></i></div></section>';
+  const r=await rateAI('int',S.interview.context,intv.map((o,k)=>`Question ${k+1}: ${o.q}\nAnswer ${k+1}: ${o.text||'(no answer)'}`).join('\n\n'));
+  const rr=rep.reduce((a,x)=>a+x.score,0),raw=r.error?null:rr+r.scores.reduce((a,b)=>a+b,0);
+  finish('s',{raw,max:55,repRaw:rr,band:raw==null?'–':toeflBand(raw,55),rep,intv,r,typed:[...rep,...intv].filter(o=>!o.spoken).length})}
+ r1()}
+/* ===================== review ===================== */
+function ansTable(ans,lab){const ks=Object.keys(ans).sort((a,b)=>a-b);return `<table class="res"><tr><th>#</th>${lab?'<th>Question</th>':''}<th>Your answer</th><th>Correct</th></tr>${ks.map(n=>{const a=ans[n];return `<tr><td>${n}</td>${lab?`<td>${E(a.q||'')}</td>`:''}<td class="${a.ok?'good-t':'bad-t'}">${E(a.you||'–')} ${a.ok?'✓':'✗'}</td><td>${E(a.right)}</td></tr>`}).join('')}</table>`}
+function script(lines,V){return `<div class="tr">${lines.map(([v,t])=>`<p><b>${E(V[v]||v)}:</b> ${E(t)}</p>`).join('')}</div>`}
+function review(k){stopTimer();const R=CUR().res[k];if(!R)return cover();let h='';
+ const head=`<section class="sheet"><p class="note">${X==='ielts'?'IELTS Academic':'TOEFL iBT'} · ${NAMES[k]}</p><div class="row"><span class="big">${R.band}</span><div><b>${X==='ielts'?'Band':'Score (1–6)'}</b>${typeof R.raw==='number'?`<br><span class="note">${R.raw} / ${R.max} ${X==='ielts'?'correct':'points'}</span>`:''}${typeof R.band==='number'?`<br><span class="note">about CEFR ${CEFR(R.band)} · estimate</span>`:''}</div></div>`;
+ const SPK=X==='ielts'?{R:'Receptionist',H:'Hannah',G:'Guide',J:'Jack',M:'Mia',E:'Tutor',L:'Lecturer',X:'Narrator'}:{N:'Announcer',M:'Man',W:'Woman',P:'Professor',Q:'Professor',S:'Student',T:'Student'};
+ if(k==='l'||k==='r'){h+=ansTable(R.ans,X==='toefl');
+  if(k==='l')h+=`<details><summary>Transcripts</summary>${X==='ielts'?D.listening.parts.map(p=>`<h3>Part ${p.n}</h3>`+script(D.listening.scripts[p.id],SPK)).join(''):D.listening.modules.flatMap(m=>m.tasks).map(t=>script(t.s,SPK)+'<hr>').join('')}</details>`}
+ if(k==='w'&&X==='ielts'){R.tasks.forEach((t,j)=>{const r=t.r,T=j?D.writing.t2:D.writing.t1;h+=`<h3>Task ${j+1} ${r.error?'':`– band ${r.band}`}</h3>${r.bands?`<p class="note">${Object.entries(r.bands).map(([c,v])=>`${{TA:'Task Achievement',TR:'Task Response',CC:'Coherence and Cohesion',LR:'Lexical Resource',GRA:'Grammatical Range and Accuracy'}[c]} ${v}`).join(' · ')}</p>`:''}<p class="note">${words(t.text)} words${words(t.text)<T.words?` (fewer than ${T.words}: this lowers the band)`:''}</p>${fbHTML(r)}<details><summary>Your answer</summary><div class="doc">${E(t.text||'(empty)')}</div></details><details><summary>Model answer</summary><div class="doc">${E(T.model)}</div></details>`});h+='<p class="note">Writing band = (Task 1 + 2 × Task 2) / 3, rounded to a half band.</p>'}
+ if(k==='w'&&X==='toefl'){h+=`<h3>Build a Sentence: ${R.bsRaw} / 10</h3><table class="res">${R.res.bs.map((b,j)=>`<tr><td>${j+1}</td><td class="${b.ok?'good-t':'bad-t'}">${E(b.you.join(' ')||'–')} ${b.ok?'✓':'✗'}</td><td>${E(b.right.join(' '))}</td></tr>`).join('')}</table>
+  <h3>Write an Email ${R.re.error?'':`– ${R.re.scores[0]} / 5`}</h3>${fbHTML(R.re)}<details><summary>Your email</summary><div class="doc">${E(R.res.email||'(empty)')}</div></details><details><summary>Model answer</summary><div class="doc">${E(D.writing.email.model)}</div></details>
+  <h3>Academic Discussion ${R.rd.error?'':`– ${R.rd.scores[0]} / 5`}</h3>${fbHTML(R.rd)}<details><summary>Your post</summary><div class="doc">${E(R.res.disc||'(empty)')}</div></details><details><summary>Model answer</summary><div class="doc">${E(D.writing.disc.model)}</div></details>`}
+ if(k==='s'&&X==='ielts'){const r=R.r;h+=`${r.bands?`<p class="note">Fluency and Coherence ${r.bands.FC} · Lexical Resource ${r.bands.LR} · Grammatical Range and Accuracy ${r.bands.GRA} · Pronunciation: not rated (the AI only sees text)</p>`:''}${R.typed?`<p class="note">${R.typed} answer(s) were typed, not spoken.</p>`:''}${fbHTML(r)}<details><summary>Your answers</summary>${R.answers.map(o=>`<p><b>${E(o.q)}</b><br>${E(o.text||'(no answer)')}</p>`).join('')}</details>`}
+ if(k==='s'&&X==='toefl'){h+=`<h3>Listen and Repeat: ${R.repRaw} / 35</h3><table class="res"><tr><th>Sentence</th><th>You said</th><th>Score</th></tr>${R.rep.map(o=>`<tr><td>${E(o.target)}</td><td>${E(o.text||'–')}${o.spoken?'':' <span class="note">(typed)</span>'}</td><td>${o.score} / 5</td></tr>`).join('')}</table>
+  <h3>Take an Interview ${R.r.error?'':`– ${R.r.scores.reduce((a,b)=>a+b,0)} / 20`}</h3>${fbHTML(R.r)}<details><summary>Your answers</summary>${R.intv.map((o,j)=>`<p><b>${E(o.q)}</b><br>${E(o.text||'(no answer)')}${R.r.scores?` <span class="note">(${R.r.scores[j]} / 5)</span>`:''}</p>`).join('')}</details>`}
+ $('#m').innerHTML=head+h+`<div class="row" style="margin-top:16px"><button class="btn" id="cv">Back to the test overview</button></div></section>`;$('#cv').onclick=cover;window.scrollTo(0,0)}
+/* ---------- start ---------- */
+Promise.all([fetch(`exams/${X}/set1.json`).then(r=>r.json()),fetch(`exams/${X}/audio.json`).then(r=>r.ok?r.json():{}).catch(()=>({}))]).then(([d,a])=>{D=d;AU=a;cover()}).catch(()=>{$('#m').innerHTML='<section class="sheet"><p>The test could not be loaded. Check your connection and try again.</p></section>'});
+window.__mock={get D(){return D},ST,repeatScore,toeflBand,ieltsBand,half};
+</script>
+</body>
+</html>
