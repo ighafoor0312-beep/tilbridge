@@ -598,7 +598,7 @@ html.thx,html.thx *{transition:background-color .35s ease,border-color .35s ease
 <footer><div class="wrap" style="padding-block:22px">Мәтіндер мен жаттығулар осы курс үшін жазылған. Аудио компьютер дауысымен жасалған.</div></footer>
 <div class="toast" id="toast" role="status"></div>
 <script>window.NW={ch:{},add(d){this.ch[d.n]=d}};</script>
-<script>NW.books=[{"id":"en-a1","level":"A1","title":"English","src":"books/en-a1/data/lessons.js?v=07e8ec300d"},{"id":"en-a2","level":"A2","title":"English","src":"books/en-a2/data/lessons.js?v=dbd30a23ea"},{"id":"en-b1","level":"B1","title":"English","src":"books/en-b1/data/lessons.js?v=74654bb8d3"},{"id":"en-b2","level":"B2","title":"English","src":"books/en-b2/data/lessons.js?v=f536417b77"}];(()=>{let id=null;try{id=new URLSearchParams(location.search).get('b');if(id)localStorage.setItem('tb-book',id);else id=localStorage.getItem('tb-book')}catch(e){}const b=NW.books.find(x=>x.id===id)||NW.books[0];document.write('<script src="'+b.src+'"><\/script>')})();</script>
+<script>NW.books=[{"id":"en-a1","level":"A1","title":"English","src":"books/en-a1/data/lessons.js?v=07e8ec300d"},{"id":"en-a2","level":"A2","title":"English","src":"books/en-a2/data/lessons.js?v=30f1222bd8"},{"id":"en-b1","level":"B1","title":"English","src":"books/en-b1/data/lessons.js?v=1d2eaecd82"},{"id":"en-b2","level":"B2","title":"English","src":"books/en-b2/data/lessons.js?v=f536417b77"}];(()=>{let id=null;try{id=new URLSearchParams(location.search).get('b');if(id)localStorage.setItem('tb-book',id);else id=localStorage.getItem('tb-book')}catch(e){}const b=NW.books.find(x=>x.id===id)||NW.books[0];document.write('<script src="'+b.src+'"><\/script>')})();</script>
 <script>
 {
 /* Generated once by port_engine.py from the Lernbegleiter engine; edit here from now on. */
@@ -786,9 +786,9 @@ function diff(a,b){const n=a.length,m=b.length;const d=Array.from({length:n+1},(
 
 
 // Certificate drawing, shared: build.py puts it into the app page and copies it to cert.js for verify.html.
-// The approved design per level (img/cert-a1.jpg, img/cert-b2.jpg: sample details erased) with the real details on top.
+// The approved design per level (img/cert-a1.jpg, cert-a2, cert-b1, cert-b2: sample details erased) with the real details on top.
 // The seal (drawn here, the TilBridge logo in the middle) covers the picture's old medal. Colour by score: silver < 80 %, gold 80–94 %, navy ≥ 95 %.
-const LGCERT=(()=>{const E=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c])),PIC={'en-b2':'img/cert-b2.jpg'},LVL=b=>/^en-(a1|a2|b1|b2)$/.test(b||'')?b.slice(3).toUpperCase():'A1';
+const LGCERT=(()=>{const E=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c])),PIC={'en-a2':'img/cert-a2.jpg','en-b1':'img/cert-b1.jpg','en-b2':'img/cert-b2.jpg'},LVL=b=>/^en-(a1|a2|b1|b2)$/.test(b||'')?b.slice(3).toUpperCase():'A1';
 // seal: scalloped metal edge, two rings, curved text, the logo in the middle
 function seal(kind){const P={gold:['#f1dc9c','#b98a3b','#dcbc6c','#fbf7ea','#a27a32','img/logo-light.png'],silver:['#f4f5f7','#9aa1aa','#d3d7dc','#f6f7f8','#7d858f','img/logo-light.png'],navy:['#f1dc9c','#b98a3b','#dcbc6c','#14294a','#e2c57c','img/logo-dark.png']}[kind],id='lcs'+kind,pts=[];
  for(let i=0;i<=360;i++){const t=i*Math.PI/180,r=95+2.6*Math.cos(40*t);pts.push((100+r*Math.sin(t)).toFixed(2)+','+(100-r*Math.cos(t)).toFixed(2))}
