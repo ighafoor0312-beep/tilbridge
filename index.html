@@ -986,7 +986,7 @@ function vWords(el){const c=CH(S.ch);
  $('#vq').oninput=e=>{vQ=e.target.value;draw()};$('#vprac').onclick=()=>{S.deck=vCat==='all'||vCat==='*new'?'due':vCat==='*star'?'star':vCat;save();fq=[];fcur=null;go('cards')};draw()}
 
 /* ---------- IELTS · TOEFL: mock tests (mock.html) and exam words per level (exams/words/<lvl>.json) ---------- */
-const XWL=['a1','a2','b1','b2'],XWD={},XWO={};let xwQ='',xwN=120;
+const XWL=['a1','a2','b1','b2','c1'],XWD={},XWO={};let xwQ='',xwN=120;
 const mockSaved=()=>{try{return JSON.parse(localStorage.getItem('tb-mock'))||{}}catch(e){return {}}};
 function vMocks(el){const M=mockSaved();
  const card=(x,name,kk,secs,src)=>{const m=M[x]||{},r=(m.cur||{}).res||{},ks=x==='ielts'?['l','r','w','s']:['r','l','w','s'],bs=ks.map(k=>r[k]&&r[k].band),all=bs.every(b=>typeof b==='number');
@@ -1006,20 +1006,20 @@ function xwSay(lv,w){const o=(XWO[lv+'-'+ACC()]||{})[w];clearTimeout(segT);if(cu
  const u=`exams/words/${lv}-${ACC()}.mp3`,a=AU[u]||(AU[u]=new Audio(u));curA=a;
  const go=()=>{a.currentTime=o[0];a.playbackRate=1;a.play().then(()=>{segT=setTimeout(()=>a.pause(),(o[1]+.15)*1000)}).catch(()=>tts(w))};
  if(a.readyState<1){a.addEventListener('loadedmetadata',go,{once:true});a.addEventListener('error',()=>tts(w),{once:true});a.load()}else go()}
-function vXwords(el){S.xw=S.xw||{};const X=S.xw.x||'ielts',lv=XWL.includes(S.xw.lv)?S.xw.lv:(XWL.includes(B.level.toLowerCase())?B.level.toLowerCase():'a1'),f=S.xw.f||'all';
+function vXwords(el){S.xw=S.xw||{};const X=S.xw.x||'ielts',lv=XWL.includes(S.xw.lv)?S.xw.lv:(XWL.includes(B.level.toLowerCase())?B.level.toLowerCase():'a1'),f=S.xw.f&&S.xw.f!=='c1'?S.xw.f:'all';
  el.innerHTML=band(head('Емтихан сөздері',`${X==='ielts'?'IELTS':'TOEFL'} мәтіндерінде жиі кездесетін сөздер, деңгей бойынша. Сөздер ресми ${X==='ielts'?'IELTS (ielts.org)':'TOEFL (ets.org)'} үлгі материалдарынан және академиялық сөздер тізімінен (Academic Word List, AWL) жиналды.`,'<a class="btn pri" href="#mocks">Сынама тест</a>')+
  `<div class="seg" id="xwx" style="margin-bottom:14px">${[['ielts','IELTS'],['toefl','TOEFL']].map(x=>`<button class="${X===x[0]?'on':''}" data-x="${x[0]}">${x[1]}</button>`).join('')}</div>
- <div class="chips" id="xwl">${XWL.map(l=>`<button class="chip ${lv===l?'on':''}" data-l="${l}">${l==='b2'?'B2 + C1':l.toUpperCase()}</button>`).join('')}</div>
- <div class="chips"><input type="search" id="xwq" placeholder="Сөз іздеу…" aria-label="Сөз іздеу" value="${esc(xwQ)}" style="flex:1 1 220px"><select id="xwf" aria-label="Сүзгі">${[['all','Барлық сөз'],['new','Курста жоқ сөздер'],['taught','Курста үйретілген'],['awl','Тек AWL сөздері'],...(lv==='b2'?[['c1','Тек C1 сөздері']]:[])].map(o=>`<option value="${o[0]}" ${f===o[0]?'selected':''}>${o[1]}</option>`).join('')}</select></div>
+ <div class="chips" id="xwl">${XWL.map(l=>`<button class="chip ${lv===l?'on':''}" data-l="${l}">${l.toUpperCase()}</button>`).join('')}</div>
+ <div class="chips"><input type="search" id="xwq" placeholder="Сөз іздеу…" aria-label="Сөз іздеу" value="${esc(xwQ)}" style="flex:1 1 220px"><select id="xwf" aria-label="Сүзгі">${[['all','Барлық сөз'],['new','Курста жоқ сөздер'],['taught','Курста үйретілген'],['awl','Тек AWL сөздері']].map(o=>`<option value="${o[0]}" ${f===o[0]?'selected':''}>${o[1]}</option>`).join('')}</select></div>
  <p class="mute small" id="xwc">Жүктелуде…</p><div class="vgrid" id="xwg"></div><div style="text-align:center;margin-top:16px"><button class="btn hide" id="xwm">Тағы көрсету</button></div>`);
  const set=o=>{Object.assign(S.xw,o);save();xwN=120;vXwords(el)};
- $$('#xwx button').forEach(b=>b.onclick=()=>set({x:b.dataset.x}));$$('#xwl button').forEach(b=>b.onclick=()=>set({lv:b.dataset.l,f:S.xw.f==='c1'?'all':S.xw.f}));$('#xwf').onchange=e=>set({f:e.target.value});
+ $$('#xwx button').forEach(b=>b.onclick=()=>set({x:b.dataset.x}));$$('#xwl button').forEach(b=>b.onclick=()=>set({lv:b.dataset.l}));$('#xwf').onchange=e=>set({f:e.target.value});
  xwLoad(lv).then(E=>{if(R!=='xwords')return;const fl=X==='ielts'?'i':'t';
-  const draw=()=>{const q=xwQ.trim().toLowerCase(),L=E.filter(e=>e[7].includes(fl)&&(f==='all'||(f==='new'?!e[8]:f==='taught'?!!e[8]:f==='awl'?/a\d/.test(e[7]):e[9]==='C1'))&&(!q||(e[0]+' '+e[3]+' '+e[4]).toLowerCase().includes(q)));
+  const draw=()=>{const q=xwQ.trim().toLowerCase(),L=E.filter(e=>e[7].includes(fl)&&(f==='all'||(f==='new'?!e[8]:f==='taught'?!!e[8]:/a\d/.test(e[7])))&&(!q||(e[0]+' '+e[3]+' '+e[4]).toLowerCase().includes(q)));
    $('#xwc').textContent=`${L.length} сөз${L.length>xwN?` · алғашқы ${xwN} көрсетілді`:''}`;
    $('#xwg').innerHTML=L.slice(0,xwN).map(e=>{const[bk,n]=(e[8]||'').split(':'),aw=(e[7].match(/a(\d+)/)||[])[1];
     return `<div class="vc"><div class="w"><b lang="en">${esc(e[0])}</b><button class="ic" data-xs="${esc(e[0])}" aria-label="Тыңдау">${SPK}</button></div><div class="f">${esc(e[1])}${e[2]?` · /${esc(e[2])}/`:''}</div>
-    <div class="small" style="margin:4px 0">${e[9]==='C1'?'<span class="pill">C1</span> ':''}${aw?`<span class="pill" title="Academic Word List, ${aw}-топ">AWL ${aw}</span> `:''}${bk?(bk===B.id?`<a href="#words" data-ln="${n}">📘 ${n}-сабақта үйретілген</a>`:`<span class="mute">📘 ${bk.slice(3).toUpperCase()} кітабы, ${n}-сабақ</span>`):''}</div>
+    <div class="small" style="margin:4px 0">${aw?`<span class="pill" title="Academic Word List, ${aw}-топ">AWL ${aw}</span> `:''}${bk?(bk===B.id?`<a href="#words" data-ln="${n}">📘 ${n}-сабақта үйретілген</a>`:`<span class="mute">📘 ${bk.slice(3).toUpperCase()} кітабы, ${n}-сабақ</span>`):''}</div>
     ${e[4]?`<div class="def" lang="en">${esc(e[4])}</div>`:''}<div class="tr"><b>${tr(e[3])}</b></div>${e[5]?`<div class="ex"><div><span lang="en">${esc(e[5])}</span><small>${tr(e[6])}</small></div></div>`:''}</div>`}).join('')||'<p class="mute">Ештеңе табылмады.</p>';
    $('#xwm').classList.toggle('hide',L.length<=xwN);
    $$('[data-xs]').forEach(b=>b.onclick=()=>xwSay(lv,b.dataset.xs));$$('[data-ln]',$('#xwg')).forEach(a=>a.onclick=ev=>{ev.preventDefault();go('words',+a.dataset.ln)})};
