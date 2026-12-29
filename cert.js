@@ -3,7 +3,7 @@
 // The seal (drawn here, the TilBridge logo in the middle) covers the picture's old medal. Colour by score: silver < 80 %, gold 80–94 %, navy ≥ 95 %.
 const LGCERT=(()=>{const E=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c])),PIC={'en-a2':'img/cert-a2.jpg','en-b1':'img/cert-b1.jpg','en-b2':'img/cert-b2.jpg'},LVL=b=>/^en-(a1|a2|b1|b2)$/.test(b||'')?b.slice(3).toUpperCase():'A1';
 // seal: scalloped metal edge, two rings, curved text, the logo in the middle
-function seal(kind){const P={gold:['#f1dc9c','#b98a3b','#dcbc6c','#fbf7ea','#a27a32','img/logo-light.png'],silver:['#f4f5f7','#9aa1aa','#d3d7dc','#f6f7f8','#7d858f','img/logo-light.png'],navy:['#f1dc9c','#b98a3b','#dcbc6c','#14294a','#e2c57c','img/logo-dark.png']}[kind],id='lcs'+kind,pts=[];
+function seal(kind,sfx){const P={gold:['#f1dc9c','#b98a3b','#dcbc6c','#fbf7ea','#a27a32','img/logo-light.png'],silver:['#f4f5f7','#9aa1aa','#d3d7dc','#f6f7f8','#7d858f','img/logo-light.png'],navy:['#f1dc9c','#b98a3b','#dcbc6c','#14294a','#e2c57c','img/logo-dark.png']}[kind],id='lcs'+kind+(sfx||''),pts=[];
  for(let i=0;i<=360;i++){const t=i*Math.PI/180,r=95+2.6*Math.cos(40*t);pts.push((100+r*Math.sin(t)).toFixed(2)+','+(100-r*Math.cos(t)).toFixed(2))}
  return `<svg class="lcmedal" viewBox="0 0 200 200" role="img" aria-label="${kind} seal"><defs><linearGradient id="${id}g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="${P[0]}"/><stop offset=".55" stop-color="${P[1]}"/><stop offset="1" stop-color="${P[2]}"/></linearGradient>`
  +`<path id="${id}t" d="M100,100 m-66,0 a66,66 0 1,1 132,0 a66,66 0 1,1 -132,0"/><path id="${id}b" d="M100,100 m-74,0 a74,74 0 0,0 148,0"/></defs>`
@@ -27,6 +27,7 @@ const CSS=`/* certificate: the approved picture (1176 × 832) with the learner's
 @media print{#print.cert .lc{box-shadow:none;border-radius:0;width:297mm;height:210mm;aspect-ratio:auto}}
 .czw{container-type:inline-size;width:100%;max-width:760px;margin:12px auto}
 .lcrev{left:0;right:0;top:38%;font:700 7cqw/1 Inter,sans-serif;letter-spacing:.6cqw;color:#c0392b55;transform:rotate(-14deg);pointer-events:none}
+.lcsmp{color:#1c2f5526;font-size:8.5cqw}
 `;let added=false;
 function doc(c,v,qr){if(!added&&document.head){const s=document.createElement('style');s.textContent=CSS;document.head.append(s);added=true}
  const cyr=/[\u0400-\u04FF]/.test(c.name);
@@ -37,5 +38,5 @@ function doc(c,v,qr){if(!added&&document.head){const s=document.createElement('s
  ${seal({Completed:'silver',Excellence:'navy'}[c.level]||'gold')}
  <div class="lcqr">${qr||'<div class="ph"></div>'}</div>
  <div class="lcnote">TilBridge қолданбасында оқығанын растайды. Ресми тіл сертификаты емес (CEFR, IELTS).</div>
- ${c.status==='revoked'?'<div class="lcrev" lang="en">REVOKED</div>':''}</div></div>`}
+ ${c.status==='revoked'?'<div class="lcrev" lang="en">REVOKED</div>':''}${c.status==='sample'?'<div class="lcrev lcsmp" aria-hidden="true">ҮЛГІ · SAMPLE</div>':''}</div></div>`}
 return{doc,seal,level:LVL}})();
