@@ -3,7 +3,7 @@
 // Lessons (…/data/*.js?v=<hash>) and fonts never change under the same address: saved copy first ("ek-data", filled by the app).
 // Everything else (exam pages, teacher, exam sets …): network first, but a slow network falls back to the saved copy after 4 s.
 // Audio is only cached when the learner saves it in Баптаулар › Офлайн (mobile data!); then it is served from the cache.
-const V = "33cbb3ae6b";
+const V = "f17923e675";
 const SHELL = "ek-shell-" + V, DATA = "ek-data";
 const PRE = ["books/en-a1/data/lessons.js?v=07e8ec300d", "books/en-a2/data/lessons.js?v=30f1222bd8", "books/en-b1/data/lessons.js?v=1d2eaecd82", "books/en-b2/data/lessons.js?v=f536417b77", "books/en-c1/data/lessons.js?v=a5f4089d97", "books/en-c2/data/lessons.js?v=f620f8331a", "index.html", "manifest.webmanifest", "icons/icon-192.png", "img/logo-light.png", "img/logo-dark.png", "img/word-light.png", "img/word-dark.png", "icons/favicon.png", "fonts/inter-cyrillic-ext.woff2", "fonts/inter-cyrillic.woff2", "fonts/inter-latin-ext.woff2", "fonts/inter-latin.woff2", "fonts/nunito-cyrillic-ext.woff2", "fonts/nunito-cyrillic.woff2", "fonts/nunito-latin-ext.woff2", "fonts/nunito-latin.woff2"];
 self.addEventListener("install", e => e.waitUntil(caches.open(SHELL).then(c => c.addAll(PRE.map(u => new Request(u, { cache: "no-cache" })))).then(() => self.skipWaiting())));

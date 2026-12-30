@@ -619,6 +619,58 @@ html.thx,html.thx *{transition:background-color .35s ease,border-color .35s ease
 .mdtip{margin:10px 0 0;font-weight:700;color:var(--gink)}
 @media(max-width:520px){.mdl{gap:8px}.md{padding:14px 4px 10px}.md b{font-size:13px}}
 @media(prefers-reduced-motion:reduce){.md{transition:none}}
+/* grammar: learning path + six-step topic */
+.glab{display:block;font-size:12px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:var(--mute);margin-bottom:6px}
+.gtop{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.4fr);gap:16px;margin-bottom:22px}
+.gprog .gpc{display:block;font-family:var(--disp);font-size:44px;line-height:1.1;margin-bottom:8px}
+.gprog .bar{margin-bottom:8px}
+.glv{margin:4px 0 8px}
+.glist{display:grid;gap:22px}
+.ggrp{display:grid;gap:10px;scroll-margin-top:120px}
+.ggrp h3{font-size:18px;display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.ggrp h3>span:first-child{color:var(--mute);font-weight:700}
+.gtrow{display:flex;align-items:center;gap:14px;text-align:left;width:100%;padding:14px 18px;cursor:pointer;color:var(--ink);font:inherit;transition:border-color .15s,transform .12s}
+.gtrow:hover{border-color:var(--line2);transform:translateY(-1px)}
+.ggrp.cur .gtrow{border-color:var(--acc)}
+.gnum{flex:none;width:36px;height:36px;border-radius:50%;display:grid;place-items:center;font-weight:800;background:var(--sea2);color:var(--hi)}
+.gnum.ok{background:var(--okbg);color:var(--ok)}
+.gtt{flex:1;min-width:0;display:flex;flex-direction:column;gap:2px}
+.gtt small{color:var(--mute);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.gst{flex:none;font-size:13px;font-weight:800;border-radius:99px;padding:5px 12px;background:var(--sea2);color:var(--hi)}
+.gst.ok{background:var(--okbg);color:var(--ok)}
+.gst.go{background:var(--gold);color:var(--onGold)}
+.gtophd{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:12px}
+.gh{margin:0 0 16px}
+.gsteps{margin-bottom:16px}
+.gsthd{display:flex;justify-content:space-between;align-items:baseline;margin-bottom:8px}
+.gsteps .bar{margin-bottom:14px}
+.gstep{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:6px}
+.gstep button{width:100%;border:0;background:none;color:var(--mute);font:inherit;font-size:12px;font-weight:700;display:flex;flex-direction:column;align-items:center;gap:4px;padding:4px 2px;cursor:pointer;border-radius:10px}
+.gstep button span{width:30px;height:30px;border-radius:50%;display:grid;place-items:center;border:1.5px solid var(--line2);font-size:14px}
+.gstep button.past span{background:var(--okbg);border-color:var(--ok);color:var(--ok)}
+.gstep button.on{color:var(--ink)}
+.gstep button.on span{background:var(--acc);border-color:var(--acc);color:var(--on-acc)}
+.gpane{display:grid;gap:14px}
+.gpane h3{font-size:22px;display:flex;align-items:center;gap:10px;margin:0}
+.gxn{flex:none;width:28px;height:28px;border-radius:50%;display:inline-grid;place-items:center;font-size:14px;font-weight:800;background:var(--sea2);color:var(--hi)}
+.glead{font-size:19px;line-height:1.6;margin:0}
+.gxs{display:grid;gap:10px}
+.gx{display:flex;gap:12px;align-items:flex-start;background:var(--sand);border-radius:14px;padding:12px 14px}
+.gx p{margin:0;line-height:1.6}
+.gformula{font-size:20px;font-weight:700;background:var(--sand);border-radius:14px;padding:16px;margin:0;text-align:center}
+.gtab td:first-child{font-weight:700}
+.gpr{display:grid;gap:8px}
+.gprow{display:flex;align-items:center;gap:10px;text-align:left;border:1px solid var(--line);background:var(--card);color:var(--ink);font:inherit;border-radius:14px;padding:12px 14px;cursor:pointer}
+.gprow:hover{border-color:var(--acc)}
+.gprow b{flex:1}
+.gkeys{margin:0;padding-left:20px;display:grid;gap:6px;line-height:1.5}
+.gend{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin-top:8px}
+.gnav{display:flex;justify-content:space-between;gap:10px;margin-top:16px}
+.gnav .btn[disabled]{opacity:.45;cursor:default}
+@media (max-width:700px){.gtop{grid-template-columns:1fr}.gstep button{font-size:0;gap:0}.gstep button span{font-size:14px}.gtrow{padding:12px 14px}.gst{font-size:12px;padding:4px 9px}.glead{font-size:17px}}
+.gxb{display:grid;gap:6px;min-width:0}
+.gexl{margin:0 0 4px;padding:0;list-style:none;display:grid;gap:4px}
+.gexl li{border-left:3px solid var(--acc);padding:2px 0 2px 10px;font-style:italic;color:var(--ink)}
 
 .cht{color:inherit}
 </style>
@@ -1048,12 +1100,61 @@ function showCard(){const fc=$('#fc');if(!fc)return;const n=[0,0,0,0,0,0];voc(S.
  $$('#fctl [data-r]').forEach(b=>b.onclick=()=>{const r=+b.dataset.r;rateCard(v,r,S.mode==='flip');if(r===1){fq.splice(Math.min(3,fq.length),0,v);fstat.no++}else fstat.ok++;nextCard()})}
 document.addEventListener('keydown',e=>{if(R!=='cards'||e.target.matches('input,textarea,select,button')||!fcur)return;if(e.code==='Space'&&S.mode==='flip'){e.preventDefault();fflip=!fflip;showCard()}else if(['1','2','3'].includes(e.key)){const b=$(`#fctl [data-r="${e.key}"]`);if(b)b.click()}});
 
-/* ---------- grammar ---------- */
-function vGram(el){const c=CH(S.ch);let gi=0;S.gv=S.gv||{};S.gv[c.n]=1;save();
- el.innerHTML=band(head('Грамматика','Қысқа түсіндірме, мысалдар, содан кейін жаттығу.')+`<div style="display:grid;gap:20px">${c.grammar.map(g=>{const t=g.table,n=c.exercises.concat(c.ab).filter(e=>e.tag===g.tag).length;return `<div class="card" data-gtag="${g.tag}" style="scroll-margin-top:120px"><h3 style="font-size:24px">${esc(g.title)}</h3><div class="gcols"><div>${g.en?`<p lang="en">${mark(g.en).replace(/\n/g,'<br>')}</p>${g.kk?`<details class="kkd"><summary>Қазақша түсіндірме</summary><p>${mark(g.kk).replace(/\n/g,'<br>')}</p></details>`:''}`:`<p>${mark(g.kk).replace(/\n/g,'<br>')}</p>`}${t?`<div class="scroll"><table><tr>${t.head.map(h=>`<th>${esc(h)}</th>`).join('')}</tr>${t.rows.map(r=>`<tr>${r.map(x=>`<td>${mark(x)}</td>`).join('')}</tr>`).join('')}</table></div>`:''}<p class="kbox"${g.en?' lang="en"':''}><b>${g.en?'Tip':'Кеңес'}:</b> ${mark(g.tip)}</p>${n?`<button class="btn sea" data-gt="${g.tag}">Жаттығу: ${n}</button>`:''}</div><div class="exs">${g.examples.map(x=>{const k=gi++;return `<div>${spk(`${c.n}|g|${k}`,x[0].replace(/\*/g,''))}<div><span lang="en">${mark(x[0])}</span><small>${tr(x[1])}</small></div></div>`}).join('')}</div></div></div>`}).join('')}
- <div class="card"><h3 style="font-size:24px">${esc(c.ctT||'Ағылшынша мен қазақша')}</h3><p class="mute">${esc(c.ctS||'Сөйлемнің құрылысын салыстыр.')}</p>${c.contrast.map(x=>`<div class="cmp"><div><span class="lg">EN</span><b lang="en">${mark(x.en)}</b>${spk('t|0|0',x.en.replace(/\*/g,''))}</div><div><span class="lg">ҚАЗ</span><span>${mark(x.kk)}</span><span></span></div></div><p class="small">${esc(x.note)}</p>`).join('')}</div>
- <div class="card"><h3 style="font-size:24px">Пайдалы тіркестер</h3><div class="rm">${c.phrases.map(r=>`<div><b>${esc(r.t)}</b><ul>${r.items.map(i=>`<li><span lang="en">${esc(i[0])}</span> <span class="mute">– ${esc(i[1])}</span></li>`).join('')}</ul></div>`).join('')}</div></div></div>`);
- $$('[data-gt]').forEach(b=>b.onclick=()=>openEx(c.n,c.exercises.concat(c.ab).find(e=>e.tag===b.dataset.gt)))}
+/* ---------- grammar: a learning path (every topic of the level) and one topic in six short steps ---------- */
+let gOpen=null;  // "lesson:tag" of the open topic; null = the list of topics
+const GSTEP=['Кіріспе','Түсіндірме','Құрылым','Мысалдар','Жаттығу','Қорытынды'];
+const gKey=(n,g)=>n+':'+g.tag;
+const gParas=g=>String(g.en||g.kk||'').split('\n').map(s=>s.trim()).filter(Boolean);
+// one paragraph -> short rule lines, each followed by its example sentences (*…* with 3+ words that ends like a sentence)
+function gChunk(p,lang){const out=[];let txt='',last=0;const flush=()=>{const t=txt.replace(/\s+/g,' ').replace(/\s+([:;,.])/g,'$1').trim();if(t&&!/^[:;,.()\s–-]*$/.test(t))out.push(`<p${lang}>${mark(t)}</p>`);txt=''};
+ let exs=[];const fx=()=>{if(exs.length)out.push(`<ul class="gexl">${exs.map(e=>`<li lang="en">${esc(e)}</li>`).join('')}</ul>`);exs=[]};
+ for(const m of p.matchAll(/\*([^*]+)\*/g)){const w=m[1].trim(),isEx=w.split(/\s+/).length>=3&&/[.!?…"”)]$/.test(w);if(!isEx)continue;
+  const before=p.slice(last,m.index);if(before.replace(/[\s,.;:()]/g,'')){fx();txt+=before;flush()}exs.push(w);last=m.index+m[0].length}
+ const rest=p.slice(last);if(rest.replace(/[\s,.;:()]/g,'')){fx();txt+=rest;flush()}fx();return out.join('')}
+const gChs=()=>Object.values(NW.ch).filter(c=>c&&c.grammar).sort((a,b)=>a.n-b.n);
+function vGram(el){S.gd=S.gd||{};S.gs=S.gs||{};S.gv=S.gv||{};
+ if(gWant){const c=CH(S.ch),g=c.grammar.find(x=>x.tag===gWant)||c.grammar[0];gWant=null;gOpen=gKey(c.n,g)}
+ if(gOpen){const i=gOpen.indexOf(':'),n=+gOpen.slice(0,i),tag=gOpen.slice(i+1),c=CH(n),g=c&&c.grammar.find(x=>x.tag===tag);
+  if(g&&n===S.ch)return gTopic(el,c,g);gOpen=null}
+ gList(el)}
+function gStatus(k){return S.gd[k]?['ok','Өтті ✓']:S.gs[k]?['go','Жалғастыру']:['new','Бастау']}
+function gList(el){const cs=gChs(),all=cs.flatMap(c=>c.grammar.map(g=>gKey(c.n,g))),done=all.filter(k=>S.gd[k]).length,pc=all.length?Math.round(done*100/all.length):0,c=CH(S.ch);
+ el.innerHTML=band(head('Грамматика','Тақырыпты таңда: әр тақырып алты қысқа қадамнан тұрады.')+`
+ <div class="gtop"><div class="card gprog"><span class="glab">Грамматика барысы</span><b class="gpc">${pc}%</b><div class="bar"><i style="width:${pc}%"></i></div><span class="mute small">${done} / ${all.length} тақырып өтті</span></div>
+ <div class="card"><span class="glab">Деңгейлер</span><div class="chips glv">${NW.books.map(b=>`<button class="chip ${b.id===B.id?'on':''}" data-bk="${b.id}" aria-pressed="${b.id===B.id}">${esc(b.level)}</button>`).join('')}</div><span class="mute small">${all.length} тақырып · ${cs.length} сабақ</span></div></div>
+ <div class="glist">${cs.map(ch=>`<section class="ggrp${ch.n===c.n?' cur':''}" data-gch="${ch.n}"><h3><span>${ch.n}-сабақ</span> ${esc(ch.title)}${ch.n===c.n?' <span class="pill">Қазіргі сабақ</span>':''}</h3>${ch.grammar.map((g,i)=>{const k=gKey(ch.n,g),[st,lab]=gStatus(k);return `<button class="card gtrow" data-gk="${esc(k)}" data-gtag="${g.tag}"><span class="gnum ${st}">${S.gd[k]?'✓':i+1}</span><span class="gtt"><b>${esc(g.title)}</b><small lang="en">${esc(TAGN[g.tag]||'')}</small></span><span class="gst ${st}">${lab}</span></button>`}).join('')}</section>`).join('')}</div>
+ <div class="card" style="margin-top:20px"><h3 style="font-size:22px">${esc(c.ctT||'Ағылшынша мен қазақша')} · ${c.n}-сабақ</h3><p class="mute">${esc(c.ctS||'Сөйлемнің құрылысын салыстыр.')}</p>${c.contrast.map(x=>`<div class="cmp"><div><span class="lg">EN</span><b lang="en">${mark(x.en)}</b>${spk('t|0|0',x.en.replace(/\*/g,''))}</div><div><span class="lg">ҚАЗ</span><span>${mark(x.kk)}</span><span></span></div></div><p class="small">${esc(x.note)}</p>`).join('')}</div>
+ <div class="card" style="margin-top:20px"><h3 style="font-size:22px">Пайдалы тіркестер</h3><div class="rm">${c.phrases.map(r=>`<div><b>${esc(r.t)}</b><ul>${r.items.map(i=>`<li><span lang="en">${esc(i[0])}</span> <span class="mute">– ${esc(i[1])}</span></li>`).join('')}</ul></div>`).join('')}</div></div>`);
+ $$('[data-bk]').forEach(b=>b.onclick=()=>setBook(b.dataset.bk));
+ $$('[data-gk]').forEach(b=>b.onclick=()=>{const k=b.dataset.gk,n=+k.slice(0,k.indexOf(':'));gOpen=k;if(n!==S.ch)setCh(n);S.gv[n]=1;save();vGram(el);window.scrollTo(0,0)});
+ if(c.n>1){const s=$(`.ggrp[data-gch="${c.n}"]`);if(s)setTimeout(()=>s.scrollIntoView({block:'start'}),30)}}
+function gTopic(el,c,g){const k=gKey(c.n,g),gi=c.grammar.indexOf(g),off=c.grammar.slice(0,gi).reduce((a,x)=>a+x.examples.length,0),P=gParas(g),t=g.table,
+  exs=c.exercises.concat(c.ab).filter(e=>e.tag===g.tag),nx=c.grammar[gi+1];
+ S.gv[c.n]=1;let s=Math.min(S.gs[k]||0,5);S.gs[k]=s;save();
+ const ex1=g.examples[0],exRow=(x,j)=>`<div>${spk(`${c.n}|g|${off+j}`,x[0].replace(/\*/g,''))}<div><span lang="en">${mark(x[0])}</span><small>${tr(x[1])}</small></div></div>`,
+  lang=g.en?' lang="en"':'',
+  table=t?`<div class="scroll"><table class="gtab"><tr>${t.head.map(h=>`<th>${esc(h)}</th>`).join('')}</tr>${t.rows.map(r=>`<tr>${r.map(x=>`<td>${mark(x)}</td>`).join('')}</tr>`).join('')}</table></div>`:'',
+  keys=t?t.rows.map(r=>r[r.length-1]):g.examples.map(x=>x[0]),
+  panes=[
+  `<p class="glead"${lang}>${mark(P[0]||'')}</p>${ex1?`<div class="exs gone">${exRow(ex1,0)}</div>`:''}${TAGN[g.tag]?`<p class="mute small">Бұл тақырыпта: <b lang="en">${esc(TAGN[g.tag])}</b></p>`:''}`,
+  `<div class="gxs">${(P.length>1?P.slice(1):P).map((p,j)=>`<div class="gx"><span class="gxn">${j+1}</span><div class="gxb">${gChunk(p,lang)}</div></div>`).join('')}</div>${g.en&&g.kk?`<details class="kkd"><summary>Қазақша түсіндірме</summary><p>${mark(g.kk).replace(/\n/g,'<br>')}</p></details>`:''}`,
+  table?`<p class="mute">Ереже бір кестеде: сол жақта – түрі, оң жақта – мысал.</p>${table}`:`<p class="gformula" lang="en">${esc(TAGN[g.tag]||g.title)}</p>`,
+  `<p class="mute">Тыңда, қайтала, аудармасын салыстыр.</p><div class="exs">${g.examples.map(exRow).join('')}</div>`,
+  exs.length?`<p class="mute">Бұл тақырып бойынша ${exs.length} жаттығу бар.</p><div class="gpr">${exs.map(e=>`<button class="gprow" data-ge="${e.id}"><span class="pill">${esc(e.ub)}</span><b>${esc(e.t)}</b><span class="mute small">${esc(e.sec)}</span></button>`).join('')}</div>`:`<p class="mute">Бұл тақырыпқа бөлек жаттығу жоқ: «Жаттығулар» бөліміндегі аралас тапсырмаларды орында.</p>`,
+  `<p class="kbox gtip"${lang}><b>${g.en?'Tip':'Кеңес'}:</b> ${mark(g.tip)}</p><p class="glab" style="margin-top:16px">Есте сақта</p><ul class="gkeys">${keys.map(x=>`<li${lang}>${mark(x)}</li>`).join('')}</ul>
+   <div class="gend">${S.gd[k]?`<span class="gst ok">Тақырып өтті ✓</span>`:`<button class="btn pri" id="gdone">Тақырыпты аяқтау ✓</button>`}${nx?`<button class="btn ghost" data-gk="${esc(gKey(c.n,nx))}">Келесі тақырып: ${esc(nx.title)} →</button>`:`<button class="btn ghost" id="gall">Барлық тақырыптар</button>`}</div>`];
+ el.innerHTML=band(`<div class="gtophd"><button class="btn ghost" id="gback">← Тақырыптар</button><span class="pill">${c.n}-сабақ · ${gi+1} / ${c.grammar.length} тақырып</span></div><h2 class="gh">${esc(g.title)}</h2>
+ <div class="card gsteps" data-gtag="${g.tag}"><div class="gsthd"><span class="glab">Тақырып барысы</span><b>${s+1} / 6</b></div><div class="bar"><i style="width:${(s+1)*100/6}%"></i></div>
+ <ol class="gstep">${GSTEP.map((x,i)=>`<li><button class="${i===s?'on':i<s?'past':''}" data-gs="${i}" aria-current="${i===s?'step':'false'}"><span>${i+1}</span>${x}</button></li>`).join('')}</ol></div>
+ <div class="card gpane" data-gtag="${g.tag}"><h3><span class="gxn">${s+1}</span> ${GSTEP[s]}</h3>${panes[s]}</div>
+ <div class="gnav"><button class="btn ghost" id="gprev" ${s?'':'disabled'}>← Артқа</button>${s<5?`<button class="btn sea" id="gnext">Келесі: ${GSTEP[s+1]} →</button>`:''}</div>`,900);
+ const to=i=>{S.gs[k]=i;save();gTopic(el,c,g);$('.gsteps').scrollIntoView({block:'nearest'})};
+ $$('[data-gs]').forEach(b=>b.onclick=()=>to(+b.dataset.gs));
+ $('#gprev').onclick=()=>s&&to(s-1);if($('#gnext'))$('#gnext').onclick=()=>to(s+1);
+ $('#gback').onclick=()=>{gOpen=null;vGram(el);window.scrollTo(0,0)};if($('#gall'))$('#gall').onclick=$('#gback').onclick;
+ if($('#gdone'))$('#gdone').onclick=()=>{S.gd[k]=1;save();gTopic(el,c,g)};
+ $$('.gpane [data-gk]').forEach(b=>b.onclick=()=>{S.gd[k]=1;gOpen=b.dataset.gk;save();vGram(el);window.scrollTo(0,0)});
+ $$('[data-ge]').forEach(b=>b.onclick=()=>openEx(c.n,exs.find(e=>e.id===b.dataset.ge)))}
 
 /* ---------- exercises ---------- */
 function vEx(el){const c=CH(S.ch),LT={app:c.exercises,ab:c.ab,fix:c.fix},want=S.lastEx[c.n]||'',tab=LT[S.exTab]&&LT[S.exTab].length?S.exTab:'app',L=LT[tab];if(!exCur||!L.includes(exCur))exCur=L.find(e=>e.id===want)||L[0];
