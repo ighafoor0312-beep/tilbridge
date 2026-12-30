@@ -672,6 +672,18 @@ html.thx,html.thx *{transition:background-color .35s ease,border-color .35s ease
 .gexl{margin:0 0 4px;padding:0;list-style:none;display:grid;gap:4px}
 .gexl li{border-left:3px solid var(--acc);padding:2px 0 2px 10px;font-style:italic;color:var(--ink)}
 
+/* contact form: label above its field */
+.cform label{display:block;font-weight:700;font-size:15px;margin:0 0 14px}.cform label>input,.cform label>select,.cform label>textarea{display:block;width:100%;margin-top:6px;font-weight:400}.cform textarea{min-height:150px;flex:none}.cform .grid2{gap:0 16px}
+/* placement: a little air between the level choices */
+.pstart{display:grid;gap:10px;margin:14px 0}.pstart .card{margin:0}
+/* contact form: who is writing, as three cards */
+.roles{border:0;padding:0;margin:0 0 16px;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}.roles legend{font-weight:700;font-size:15px;padding:0;margin-bottom:6px}
+.cform .role{position:relative;display:flex;flex-direction:column;align-items:center;text-align:center;gap:2px;margin:0;padding:14px 10px;border:1.5px solid var(--line2);border-radius:16px;background:var(--card);cursor:pointer;transition:border-color .15s,background .15s,box-shadow .15s}
+.cform .role input{position:absolute;opacity:0;pointer-events:none}.role .ric{font-size:28px;line-height:1.2}.role b{font-size:15px}.role small{color:var(--mute);font-weight:400;font-size:12.5px;line-height:1.35}
+.cform .role:hover{border-color:var(--acc)}.cform .role:has(input:checked){border-color:var(--sun);background:color-mix(in srgb,var(--sun) 12%,var(--card));box-shadow:0 0 0 3px color-mix(in srgb,var(--sun) 25%,transparent)}.cform .role:has(input:focus-visible){outline:3px solid var(--sun);outline-offset:2px}
+@media(max-width:520px){.roles{grid-template-columns:1fr}.cform .role{flex-direction:row;text-align:left;gap:12px;padding:12px 14px}.role small{margin-left:auto;text-align:right}}
+.pstart .gtt small{white-space:normal}
+
 .cht{color:inherit}
 </style>
 </head>
@@ -1040,15 +1052,15 @@ function vWords(el){const c=CH(S.ch);
 
 /* ---------- Write to the admin: the message is kept on the server and read on admin.html; the answer comes by email ---------- */
 function vContact(el){const R0=vContact.from||'';
- el.innerHTML=band(head('Әкімшіге жазу','Сұрағың, мәселең немесе ұсынысың бар ма? Хабарыңды жаз: әкімші email арқылы жауап береді.')+`<form class="card" id="cf">
- <div class="grid2"><label>Атың<input id="cfn" maxlength="60" autocomplete="name"></label><label>Email (жауап осыған келеді)<input id="cfe" type="email" autocomplete="email"></label></div>
- <label>Кімсің?<select id="cfr"><option value="student">Оқушы</option><option value="teacher">Мұғалім</option><option value="other">Басқа</option></select></label>
- <label>Тақырып<input id="cfs" maxlength="100" placeholder="Мысалы: 3-сабақтың аудиосы ойнамайды"></label>
+ el.innerHTML=band(head('Әкімшіге жазу','Сұрағың, мәселең немесе ұсынысың бар ма? Хабарыңды жаз: әкімші email арқылы жауап береді.')+`<form class="card cform" id="cf">
+ <div class="grid2"><label>Атың<input type="text" id="cfn" maxlength="60" autocomplete="name"></label><label>Email (жауап осыған келеді)<input id="cfe" type="email" autocomplete="email"></label></div>
+ <fieldset class="roles"><legend>Кімсің?</legend>${[['student','🎓','Оқушы','Сабақ, жаттығу, сертификат'],['teacher','🧑‍🏫','Мұғалім','Сынып, үй тапсырмасы'],['other','💬','Басқа','Ата-ана, серіктес, ұсыныс']].map((r,i)=>`<label class="role"><input type="radio" name="cfr" value="${r[0]}"${i?'':' checked'}><span class="ric" aria-hidden="true">${r[1]}</span><b>${r[2]}</b><small>${r[3]}</small></label>`).join('')}</fieldset>
+ <label>Тақырып<input type="text" id="cfs" maxlength="100" placeholder="Мысалы: 3-сабақтың аудиосы ойнамайды"></label>
  <label>Хабарың<textarea id="cft" maxlength="3000" style="min-height:140px"></textarea></label>
  <p class="small mute">Хабармен бірге тек деңгейің мен бет атауы жіберіледі (мәселені табу үшін). Жеке кодың жіберілмейді. Құпиясөз не жеке құжат деректерін жазба.</p>
  <button class="btn pri">Жіберу</button><div id="cfo" aria-live="polite"></div></form>`,720);
  $('#cf').onsubmit=async e=>{e.preventDefault();const b=e.submitter||$('#cf button');b.disabled=true;
-  try{await api('/contact',{body:{dev:devId(),name:$('#cfn').value,email:$('#cfe').value,role:$('#cfr').value,subject:$('#cfs').value,text:$('#cft').value,page:`${B.level}${R0?' · #'+R0:''}`}});
+  try{await api('/contact',{body:{dev:devId(),name:$('#cfn').value,email:$('#cfe').value,role:($('input[name=cfr]:checked')||{}).value||'other',subject:$('#cfs').value,text:$('#cft').value,page:`${B.level}${R0?' · #'+R0:''}`}});
    $('#cf').innerHTML='<p style="color:var(--ok)"><b>Хабарың жіберілді.</b> Әкімші көрсеткен email-ге жауап береді.</p>'}
   catch(x){b.disabled=false;$('#cfo').innerHTML=`<p class="no" role="alert">${esc(x.status?({'Write your name':'Атыңды жаз.','Write a valid email, so the answer can reach you':'Email дұрыс емес: жауап осыған келеді.','Write your message':'Хабарыңды жаз.'}[x.message]||x.message):'Байланыс болмады. Интернетті тексеріп, қайта көр.')}</p>`}}}
 /* ---------- Placement test (exams/place.json, built from the lessons by build_place.py) ----------
