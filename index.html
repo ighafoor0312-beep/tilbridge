@@ -684,6 +684,8 @@ html.thx,html.thx *{transition:background-color .35s ease,border-color .35s ease
 @media(max-width:520px){.roles{grid-template-columns:1fr}.cform .role{flex-direction:row;text-align:left;gap:12px;padding:12px 14px}.role small{margin-left:auto;text-align:right}}
 .pstart .gtt small{white-space:normal}
 
+.hwd{margin-top:8px;font-size:14px}.hwd summary{cursor:pointer;font-weight:700;color:var(--sea)}.hwd ul{margin:6px 0;padding-left:18px}.hwd li{margin:2px 0}.hwok{color:var(--ok);font-weight:800}
+
 .cht{color:inherit}
 </style>
 </head>
@@ -1546,12 +1548,20 @@ async function newCode(){const j=await api('/sync/new',{body:{dev:devId()}});SY=
 /* class and homework from the teacher */
 const HWP={ex:['Жаттығулар','exercises'],words:['Сөздер','cards'],lis:['Тыңдалым','listening'],rd:['Оқылым','reading']};
 async function hwFetch(){if(!KL||!SY)return;try{const j=await api(`/class/${KL.id}/homework`,{body:{code:SY.code}});const old=JSON.stringify(HW&&HW.list);HW={at:Date.now(),list:j.homework||[]};lsSet('lg-hw',HW);if(old!==JSON.stringify(HW.list)&&['start','online'].includes(location.hash.slice(1)||'start'))route()}catch(e){if(e.status===403){KL=null;lsSet('lg-class',null)}}}
-function hwLocal(hw){const c=CH(hw.lesson);if(!c)return null;const n=hw.lesson,out={};
- for(const p of hw.parts){if(p==='ex')out.ex=[c.exercises.filter(e=>typeof S.ex[n+'-'+e.id]==='number').length,c.exercises.length];if(p==='words')out.words=[c.vocab.filter((_,i)=>(n+'-'+i) in S.box).length,c.vocab.length];if(p==='lis')out.lis=[c.listen.filter(x=>(S.lis[n+'-'+x.id]||0)>=60).length,c.listen.length];if(p==='rd')out.rd=[c.reading.filter(x=>(S.rd[n+'-'+x.id]||0)>=60).length,c.reading.length]}
+// the items a homework asks for: chosen ones (hw.items) or the whole part
+function hwPick(hw,c){const I=hw.items||{},f=(k,L)=>I[k]?L.filter(x=>I[k].includes(x.id)):L;return{ex:f('ex',c.exercises),words:c.vocab.slice(0,I.words?Math.min(I.words,c.vocab.length):c.vocab.length),lis:f('lis',c.listen),rd:f('rd',c.reading)}}
+function hwLocal(hw){const c=CH(hw.lesson);if(!c)return null;const n=hw.lesson,P=hwPick(hw,c),out={};
+ for(const p of hw.parts){if(p==='ex')out.ex=[P.ex.filter(e=>typeof S.ex[n+'-'+e.id]==='number').length,P.ex.length];if(p==='words')out.words=[P.words.filter((_,i)=>(n+'-'+i) in S.box).length,P.words.length];if(p==='lis')out.lis=[P.lis.filter(x=>(S.lis[n+'-'+x.id]||0)>=60).length,P.lis.length];if(p==='rd')out.rd=[P.rd.filter(x=>(S.rd[n+'-'+x.id]||0)>=60).length,P.rd.length]}
  const v=Object.values(out),d=v.reduce((a,x)=>a+x[0],0),t=v.reduce((a,x)=>a+x[1],0);return{parts:out,pct:t?Math.round(d/t*100):0}}
+// what exactly to do, item by item, with a tick for what is done
+function hwWhat(hw){const c=CH(hw.lesson);if(!c)return '';const n=hw.lesson,P=hwPick(hw,c),ok='<span class="hwok" aria-label="орындалды">✓</span> ';
+ const li=hw.parts.map(k=>k==='ex'?`<li><b>Жаттығулар:</b><ul>${P.ex.map(e=>`<li>${typeof S.ex[n+'-'+e.id]==='number'?ok:''}<span>${esc(e.t)}</span>${e.sec?` <span class="mute small">· ${esc(e.sec)}</span>`:''}</li>`).join('')}</ul></li>`
+  :k==='words'?`<li><b>Сөздер:</b> ${P.words.length<c.vocab.length?`алғашқы ${P.words.length} сөз`:`барлық ${P.words.length} сөз`} (карточкамен жатта)<div class="small mute" lang="en">${esc(P.words.map(v=>v.w).join(', '))}</div></li>`
+  :`<li><b>${k==='lis'?'Тыңдалым':'Оқылым'}:</b><ul>${P[k].map(x=>`<li>${(S[k][n+'-'+x.id]||0)>=60?ok:''}<span lang="en">${esc(x.title)}</span></li>`).join('')}</ul></li>`).join('');
+ return `<details class="hwd"><summary>Нені орындау керек?</summary><ul>${li}</ul><p class="small mute">Әр жаттығуды бір рет орында, сөздерді карточкамен жатта, тыңдалым мен оқылымда кемінде 60% жина.</p></details>`}
 const hwDays=d=>{const t=new Date();return Math.round((Date.UTC(+d.slice(0,4),+d.slice(5,7)-1,+d.slice(8,10))-Date.UTC(t.getFullYear(),t.getMonth(),t.getDate()))/864e5)};
 const hwDue=d=>{const n=hwDays(d);return n<0?`<span style="color:var(--bad)">${-n} күн кешікті</span>`:n===0?'<b>Бүгін</b>':n===1?'Ертең':`${n} күннен кейін`};
-function hwList(list){return list.map(hw=>{const p=hwLocal(hw);if(!p)return '';const go=Object.entries(p.parts).find(([,v])=>v[0]<v[1]);return `<div class="pl"><div class="num">${hw.lesson}</div><div><b>${hw.lesson}-сабақ: ${Object.keys(p.parts).map(k=>HWP[k][0]).join(', ')}</b><p>${hwDue(hw.due)} · ${p.pct}% орындалды${hw.note?` · ${esc(hw.note)}`:''}</p><div class="bar"><i style="width:${p.pct}%"></i></div></div>${p.pct>=100?'<span class="pill">✓ Дайын</span>':`<button class="btn" data-hw="${hw.lesson}|${go?HWP[go[0]][1]:'exercises'}">Орындау</button>`}</div>`}).join('')}
+function hwList(list){return list.map(hw=>{const p=hwLocal(hw);if(!p)return '';const go=Object.entries(p.parts).find(([,v])=>v[0]<v[1]);return `<div class="pl"><div class="num">${hw.lesson}</div><div><b>${hw.lesson}-сабақ: ${Object.entries(p.parts).map(([k,v])=>`${HWP[k][0]} (${v[0]}/${v[1]})`).join(' · ')}</b><p>${hwDue(hw.due)} · ${p.pct}% орындалды${hw.note?` · ${esc(hw.note)}`:''}</p><div class="bar"><i style="width:${p.pct}%"></i></div>${hwWhat(hw)}</div>${p.pct>=100?'<span class="pill">✓ Дайын</span>':`<button class="btn" data-hw="${hw.lesson}|${go?HWP[go[0]][1]:'exercises'}">Орындау</button>`}</div>`}).join('')}
 function hwCard(){const L=(HW&&HW.list||[]).filter(h=>CH(h.lesson)&&hwDays(h.due)>=-7);if(!KL||!L.length)return '';return `<div class="sechead"><div><h2>Үй тапсырмасы</h2><p class="mute">${esc(KL.name)} сыныбынан</p></div></div><div class="plan" style="margin-bottom:30px">${hwList(L)}</div>`}
 document.addEventListener('click',e=>{const b=e.target.closest('[data-hw]');if(!b)return;const[n,r]=b.dataset.hw.split('|');S.ch=+n;save();chLabel();location.hash=r;route()});
 
