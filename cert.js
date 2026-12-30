@@ -1,7 +1,7 @@
 // Certificate drawing, shared: build.py puts it into the app page and copies it to cert.js for verify.html.
-// The approved design per level (img/cert-a1.jpg, cert-a2, cert-b1, cert-b2, cert-c1: sample details erased) with the real details on top.
+// The approved design per level (img/cert-a1.jpg, cert-a2, cert-b1, cert-b2, cert-c1, cert-c2: sample details erased) with the real details on top.
 // The seal (drawn here, the TilBridge logo in the middle) covers the picture's old medal. Colour by score: silver < 80 %, gold 80–94 %, navy ≥ 95 %.
-const LGCERT=(()=>{const E=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c])),PIC={'en-a2':'img/cert-a2.jpg','en-b1':'img/cert-b1.jpg','en-b2':'img/cert-b2.jpg','en-c1':'img/cert-c1.jpg'},LVL=b=>/^en-(a1|a2|b1|b2|c1)$/.test(b||'')?b.slice(3).toUpperCase():'A1';
+const LGCERT=(()=>{const E=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c])),PIC={'en-a2':'img/cert-a2.jpg','en-b1':'img/cert-b1.jpg','en-b2':'img/cert-b2.jpg','en-c1':'img/cert-c1.jpg','en-c2':'img/cert-c2.jpg'},LVL=b=>/^en-(a1|a2|b1|b2|c1|c2)$/.test(b||'')?b.slice(3).toUpperCase():'A1';
 // seal: scalloped metal edge, two rings, curved text, the logo in the middle
 function seal(kind,sfx){const P={gold:['#f1dc9c','#b98a3b','#dcbc6c','#fbf7ea','#a27a32','img/logo-light.png'],silver:['#f4f5f7','#9aa1aa','#d3d7dc','#f6f7f8','#7d858f','img/logo-light.png'],navy:['#f1dc9c','#b98a3b','#dcbc6c','#14294a','#e2c57c','img/logo-dark.png']}[kind],id='lcs'+kind+(sfx||''),pts=[];
  for(let i=0;i<=360;i++){const t=i*Math.PI/180,r=95+2.6*Math.cos(40*t);pts.push((100+r*Math.sin(t)).toFixed(2)+','+(100-r*Math.cos(t)).toFixed(2))}
