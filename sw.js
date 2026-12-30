@@ -1,11 +1,12 @@
 // English for Kazakh speakers: service worker (from the Lernbegleiter engine).
 // The app page opens from the saved copy at once and is refreshed in the background (a new version shows on the next visit).
-// Lessons (…/data/*.js?v=<hash>) and fonts never change under the same address: saved copy first ("ek-data", filled by the app).
+// Lessons (…/data/*.js?v=<hash>) and fonts never change under the same address: saved copy first ("ek-data").
+// Lessons are not pre-cached: only the level the learner opens is downloaded and saved (others when they switch).
 // Everything else (exam pages, teacher, exam sets …): network first, but a slow network falls back to the saved copy after 4 s.
 // Audio is only cached when the learner saves it in Баптаулар › Офлайн (mobile data!); then it is served from the cache.
-const V = "e60e7e8d74";
+const V = "91205e5aa7";
 const SHELL = "ek-shell-" + V, DATA = "ek-data";
-const PRE = ["books/en-a1/data/lessons.js?v=07e8ec300d", "books/en-a2/data/lessons.js?v=30f1222bd8", "books/en-b1/data/lessons.js?v=1d2eaecd82", "books/en-b2/data/lessons.js?v=f536417b77", "books/en-c1/data/lessons.js?v=a5f4089d97", "books/en-c2/data/lessons.js?v=b831146b21", "index.html", "manifest.webmanifest", "icons/icon-192.png", "img/logo-light.png", "img/logo-dark.png", "img/word-light.png", "img/word-dark.png", "icons/favicon.png", "fonts/inter-cyrillic-ext.woff2", "fonts/inter-cyrillic.woff2", "fonts/inter-latin-ext.woff2", "fonts/inter-latin.woff2", "fonts/nunito-cyrillic-ext.woff2", "fonts/nunito-cyrillic.woff2", "fonts/nunito-latin-ext.woff2", "fonts/nunito-latin.woff2"];
+const PRE = ["index.html", "manifest.webmanifest", "icons/icon-192.png", "img/logo-light.png", "img/logo-dark.png", "img/word-light.png", "img/word-dark.png", "icons/favicon.png", "fonts/inter-cyrillic-ext.woff2", "fonts/inter-cyrillic.woff2", "fonts/inter-latin-ext.woff2", "fonts/inter-latin.woff2", "fonts/nunito-cyrillic-ext.woff2", "fonts/nunito-cyrillic.woff2", "fonts/nunito-latin-ext.woff2", "fonts/nunito-latin.woff2"];
 self.addEventListener("install", e => e.waitUntil(caches.open(SHELL).then(c => c.addAll(PRE.map(u => new Request(u, { cache: "no-cache" })))).then(() => self.skipWaiting())));
 self.addEventListener("activate", e => e.waitUntil(
   caches.keys().then(ks => Promise.all(ks.filter(k => k.startsWith("ek-shell-") && k !== SHELL).map(k => caches.delete(k)))).then(() => self.clients.claim())));

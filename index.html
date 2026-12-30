@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="robots" content="noindex"><title>TilBridge – ағылшын тілі A1</title>
-<meta name="description" content="Қазақ тілінде сөйлейтіндерге арналған ағылшын тілі курсы, A1 деңгейі">
+<meta name="robots" content="noindex"><title>TilBridge – ағылшын тілі A1–C2</title>
+<meta name="description" content="Қазақ тілінде сөйлейтіндерге арналған ағылшын тілі курсы: A1-ден C2-ге дейін алты деңгей, аудио, грамматика, IELTS және TOEFL дайындығы">
 <link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#1c2f55"><link rel="apple-touch-icon" href="icons/icon-192.png"><link rel="icon" type="image/png" href="icons/icon-192.png">
 <style>@font-face { font-family: 'Inter'; font-style: normal; font-weight: 400 800; font-display: swap; src: url(fonts/inter-cyrillic-ext.woff2) format('woff2'); unicode-range: U+0460-052F, U+1C80-1C8A, U+20B4, U+2DE0-2DFF, U+A640-A69F, U+FE2E-FE2F; }
 @font-face { font-family: 'Inter'; font-style: normal; font-weight: 400 800; font-display: swap; src: url(fonts/inter-cyrillic.woff2) format('woff2'); unicode-range: U+0301, U+0400-045F, U+0490-0491, U+04B0-04B1, U+2116; }
@@ -1130,6 +1130,7 @@ function gList(el){const cs=gChs(),all=cs.flatMap(c=>c.grammar.map(g=>gKey(c.n,g
  if(c.n>1){const s=$(`.ggrp[data-gch="${c.n}"]`);if(s)setTimeout(()=>s.scrollIntoView({block:'start'}),30)}}
 function gTopic(el,c,g){const k=gKey(c.n,g),gi=c.grammar.indexOf(g),off=c.grammar.slice(0,gi).reduce((a,x)=>a+x.examples.length,0),P=gParas(g),t=g.table,
   exs=c.exercises.concat(c.ab).filter(e=>e.tag===g.tag),nx=c.grammar[gi+1];
+ const best=exs.reduce((m,e)=>Math.max(m,typeof S.ex[c.n+'-'+e.id]==='number'?S.ex[c.n+'-'+e.id]:-1),-1),canDone=!exs.length||best>=60;
  S.gv[c.n]=1;let s=Math.min(S.gs[k]||0,5);S.gs[k]=s;save();
  const ex1=g.examples[0],exRow=(x,j)=>`<div>${spk(`${c.n}|g|${off+j}`,x[0].replace(/\*/g,''))}<div><span lang="en">${mark(x[0])}</span><small>${tr(x[1])}</small></div></div>`,
   lang=g.en?' lang="en"':'',
@@ -1142,7 +1143,7 @@ function gTopic(el,c,g){const k=gKey(c.n,g),gi=c.grammar.indexOf(g),off=c.gramma
   `<p class="mute">Тыңда, қайтала, аудармасын салыстыр.</p><div class="exs">${g.examples.map(exRow).join('')}</div>`,
   exs.length?`<p class="mute">Бұл тақырып бойынша ${exs.length} жаттығу бар.</p><div class="gpr">${exs.map(e=>`<button class="gprow" data-ge="${e.id}"><span class="pill">${esc(e.ub)}</span><b>${esc(e.t)}</b><span class="mute small">${esc(e.sec)}</span></button>`).join('')}</div>`:`<p class="mute">Бұл тақырыпқа бөлек жаттығу жоқ: «Жаттығулар» бөліміндегі аралас тапсырмаларды орында.</p>`,
   `<p class="kbox gtip"${lang}><b>${g.en?'Tip':'Кеңес'}:</b> ${mark(g.tip)}</p><p class="glab" style="margin-top:16px">Есте сақта</p><ul class="gkeys">${keys.map(x=>`<li${lang}>${mark(x)}</li>`).join('')}</ul>
-   <div class="gend">${S.gd[k]?`<span class="gst ok">Тақырып өтті ✓</span>`:`<button class="btn pri" id="gdone">Тақырыпты аяқтау ✓</button>`}${nx?`<button class="btn ghost" data-gk="${esc(gKey(c.n,nx))}">Келесі тақырып: ${esc(nx.title)} →</button>`:`<button class="btn ghost" id="gall">Барлық тақырыптар</button>`}</div>`];
+   <div class="gend">${S.gd[k]?`<span class="gst ok">Тақырып өтті ✓</span>`:canDone?`<button class="btn pri" id="gdone">Тақырыпты аяқтау ✓</button>`:`<p class="kbox glock">Тақырыпты аяқтау үшін оның кемінде бір жаттығуын 60%-дан жоғары орында${best>=0?` (қазіргі ең жақсы нәтиже: ${Math.round(best)}%)`:''}. <button class="btn sea" id="gpract">Жаттығуларға өту</button></p>`}${nx?`<button class="btn ghost" data-gk="${esc(gKey(c.n,nx))}">Келесі тақырып: ${esc(nx.title)} →</button>`:`<button class="btn ghost" id="gall">Барлық тақырыптар</button>`}</div>`];
  el.innerHTML=band(`<div class="gtophd"><button class="btn ghost" id="gback">← Тақырыптар</button><span class="pill">${c.n}-сабақ · ${gi+1} / ${c.grammar.length} тақырып</span></div><h2 class="gh">${esc(g.title)}</h2>
  <div class="card gsteps" data-gtag="${g.tag}"><div class="gsthd"><span class="glab">Тақырып барысы</span><b>${s+1} / 6</b></div><div class="bar"><i style="width:${(s+1)*100/6}%"></i></div>
  <ol class="gstep">${GSTEP.map((x,i)=>`<li><button class="${i===s?'on':i<s?'past':''}" data-gs="${i}" aria-current="${i===s?'step':'false'}"><span>${i+1}</span>${x}</button></li>`).join('')}</ol></div>
@@ -1153,7 +1154,8 @@ function gTopic(el,c,g){const k=gKey(c.n,g),gi=c.grammar.indexOf(g),off=c.gramma
  $('#gprev').onclick=()=>s&&to(s-1);if($('#gnext'))$('#gnext').onclick=()=>to(s+1);
  $('#gback').onclick=()=>{gOpen=null;vGram(el);window.scrollTo(0,0)};if($('#gall'))$('#gall').onclick=$('#gback').onclick;
  if($('#gdone'))$('#gdone').onclick=()=>{S.gd[k]=1;save();gTopic(el,c,g)};
- $$('.gpane [data-gk]').forEach(b=>b.onclick=()=>{S.gd[k]=1;gOpen=b.dataset.gk;save();vGram(el);window.scrollTo(0,0)});
+ if($('#gpract'))$('#gpract').onclick=()=>to(4);
+ $$('.gpane [data-gk]').forEach(b=>b.onclick=()=>{if(canDone)S.gd[k]=1;gOpen=b.dataset.gk;save();vGram(el);window.scrollTo(0,0)});
  $$('[data-ge]').forEach(b=>b.onclick=()=>openEx(c.n,exs.find(e=>e.id===b.dataset.ge)))}
 
 /* ---------- exercises ---------- */
@@ -1404,7 +1406,7 @@ function tutorCtx(c){const pl=t=>String(t||'').replace(/\*/g,''),weak=Object.key
 const TMODES=[['ask','Сұрақ қою'],['chat','Әңгімелесу'],['write','Мәтінімді тексер']];
 const TSUG={ask:['am, is, are қашан қолданылады?','a мен an айырмашылығы қандай?','«have got» деген не?','th дыбысын қалай айтамын?'],chat:['Hello! How are you?','Can we talk about my family?','I want to talk about school.'],write:[]};
 function md(t){const L=esc(t).replace(/\*\*([^*]+)\*\*/g,'<b>$1</b>').split('\n');let o='',ul=false;for(let l of L){if(/^\s*(-{3,}|\*{3,})\s*$/.test(l))continue;const hd=l.match(/^\s*#{1,6}\s+(.*)/);if(hd)l=`<b>${hd[1]}</b>`;const m=l.match(/^\s*(?:[-*•]|\d+\.)\s+(.*)/);if(m){if(!ul){o+='<ul>';ul=true}o+=`<li>${m[1]}</li>`}else{if(ul){o+='</ul>';ul=false}if(l.trim())o+=`<p>${l}</p>`}}return o+(ul?'</ul>':'')}
-const TNOTE=`<p><b>AI тьютор – ағылшын тілі бойынша жеке көмекшің.</b> Жауап дайындау үшін хабарың AI қызметіне жіберіледі. IELTS · TOEFL сынамасындағы жазылым мен айтылым жауаптары да бағалау үшін осылай жіберіледі. TilBridge хабарларды сақтамайды: әңгіме тек осы құрылғыда қалады.</p><ul><li>Жеке мәлімет жазба: толық аты-жөнің, мекенжайың, телефоның, мектебің, әлеуметтік желідегі атың.</li><li>AI қателесуі мүмкін. Маңызды нәрсені кітаптан немесе мұғалімнен тексер. Толығырақ: <a href="privacy.html" target="_blank" rel="noopener">құпиялылық саясаты</a>.</li><li>Күніне шектеулі сұрақ қоюға болады.</li></ul>`;
+const TNOTE=`<p><b>AI тьютор – ағылшын тілі бойынша жеке көмекшің.</b> Жауап дайындау үшін хабарың AI қызметіне жіберіледі. IELTS · TOEFL сынамасындағы жазылым мен айтылым жауаптары да бағалау үшін осылай жіберіледі. TilBridge хабарларды сақтамайды: әңгіме тек осы құрылғыда қалады.</p><p>Жақсырақ көмектесу үшін хабармен бірге қысқа оқу мәліметі де жіберіледі: деңгейің, сабағың, оның грамматикасы мен сөздері және жаттығулардан анықталған әлсіз тақырыптарың. Атың мен кодың жіберілмейді.</p><ul><li>Жеке мәлімет жазба: толық аты-жөнің, мекенжайың, телефоның, мектебің, әлеуметтік желідегі атың.</li><li>AI қателесуі мүмкін. Маңызды нәрсені кітаптан немесе мұғалімнен тексер. Толығырақ: <a href="privacy.html" target="_blank" rel="noopener">құпиялылық саясаты</a>.</li><li>Күніне шектеулі сұрақ қоюға болады.</li></ul>`;
 let tOpen=false;const tpSub=()=>{$('#tpS').textContent=`${S.ch}-сабақты біледі · түсіндірмесі қазақша`};
 function tutorOpen(o){tOpen=o;const p=$('#tpanel'),f=$('#tfab');p.classList.toggle('hide',!o);f.classList.toggle('on',o);f.setAttribute('aria-expanded',String(o));f.setAttribute('aria-label',o?'AI көмекшіні жабу':'AI көмекші');document.body.classList.toggle('tpo',o);
  if(o){vTutor($('#tbody'));setTimeout(()=>{const t=$('#tok')||$('#tin');if(t)t.focus({preventScroll:true})},40)}else f.focus()}
