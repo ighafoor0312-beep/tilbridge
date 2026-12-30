@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="kk">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>TilBridge – Қолданбаны орнату · Install the app</title>
+<meta name="description" content="TilBridge қолданбасын телефонға не компьютерге тегін орнату. Install TilBridge for free on iPhone, Android or a computer.">
+<link rel="icon" href="icons/favicon.png">
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="theme-color" content="#1c2f55">
+<style>
+:root{color-scheme:light dark;--ink:light-dark(#1c2f55,#e6ebf5);--mute:light-dark(#55627a,#a8b3c7);--line:light-dark(#dde3ee,#2a3550);--gold:#d4a72c;--bg:light-dark(#f8fafc,#0a1020);--card:light-dark(#fff,#111a2e);--soft:light-dark(#fffbf0,#1a1a10)}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+main{max-width:860px;margin:0 auto;padding:24px 18px 60px}
+header{display:flex;align-items:center;justify-content:space-between;gap:12px}header img{height:30px}
+.logo-d{display:none}@media (prefers-color-scheme:dark){.logo-l{display:none}.logo-d{display:inline}}
+.hero{margin:22px 0 10px;padding:28px;border-radius:22px;background:linear-gradient(135deg,#1f3a70,#0b1430);color:#fff}
+.hero h1{margin:0 0 6px;font-size:32px;line-height:1.15}.hero p{margin:0;color:#c8d2e8}.hero .en{font-size:15px;margin-top:6px}
+.btn{display:inline-flex;align-items:center;gap:8px;border:0;border-radius:14px;padding:12px 20px;font:700 16px system-ui,sans-serif;cursor:pointer;text-decoration:none}
+.pri{background:var(--gold);color:#1c1a10}.ghost{background:transparent;color:inherit;border:1.5px solid var(--line)}.hero .ghost{border-color:#53668f;color:#fff}
+.row{display:flex;flex-wrap:wrap;gap:10px;margin-top:18px}
+.tabs{display:flex;gap:6px;flex-wrap:wrap;margin:26px 0 14px;padding:5px;border:1px solid var(--line);border-radius:16px;background:var(--card)}
+.tabs button{flex:1 1 140px;border:0;background:transparent;color:var(--ink);font:700 15px system-ui,sans-serif;padding:10px 12px;border-radius:12px;cursor:pointer}
+.tabs button[aria-selected=true]{background:#1c2f55;color:#fff}
+.card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:20px 22px;margin:14px 0}
+.card h2{margin:0 0 4px;font-size:21px}.card .sub{color:var(--mute);margin:0 0 12px;font-size:15px}
+ol.steps{counter-reset:s;list-style:none;padding:0;margin:0}ol.steps li{counter-increment:s;position:relative;padding:8px 0 8px 46px;border-top:1px dashed var(--line)}ol.steps li:first-child{border-top:0}
+ol.steps li:before{content:counter(s);position:absolute;left:0;top:8px;width:30px;height:30px;border-radius:50%;background:var(--gold);color:#1c1a10;font-weight:800;display:grid;place-items:center}
+ol.steps .en{display:block;color:var(--mute);font-size:14px}
+.note{background:var(--soft);border:1.5px solid var(--gold);border-radius:14px;padding:12px 16px;font-size:15px;margin-top:12px}
+.why{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:10px;margin-top:8px}.why div{border:1px solid var(--line);border-radius:14px;padding:12px 14px;background:var(--card);font-size:15px}.why b{display:block}
+.mute{color:var(--mute);font-size:14px}a{color:inherit}kbd{border:1px solid var(--line);border-radius:6px;padding:0 6px;font:inherit;font-size:14px}
+[hidden]{display:none!important}
+</style>
+</head>
+<body>
+<main>
+<header><a href="./"><img class="logo-l" src="img/logo-light.png" alt="TilBridge"><img class="logo-d" src="img/logo-dark.png" alt="TilBridge"></a><a class="btn ghost" href="./">Курсты ашу</a></header>
+
+<section class="hero">
+ <h1>TilBridge қолданбасын орнат</h1>
+ <p>Тегін. Тіркелу керек емес. Экранда белгішесі тұрады, интернетсіз де ашылады.</p>
+ <p class="en" lang="en">Install TilBridge for free: no sign-up, an icon on your home screen, and it works offline.</p>
+ <div class="row"><button class="btn pri" id="go" hidden>Қазір орнату · Install now</button><a class="btn ghost" href="./">Браузерде ашу · Open in the browser</a></div>
+ <p class="mute" id="done" hidden style="color:#c8d2e8;margin-top:12px">✓ TilBridge осы құрылғыда орнатылған. · Already installed on this device.</p>
+</section>
+
+<div class="why">
+ <div><b>Интернетсіз</b>Ашқан сабақтарың мен аудио құрылғыда сақталады.</div>
+ <div><b>Жылдам</b>Белгішеден бірден ашылады, браузер жолағы жоқ.</div>
+ <div><b>Әрқашан жаңа</b>Жаңа сабақтар өзі жаңарады, ештеңе жүктемейсің.</div>
+ <div><b>Аз орын</b>Дүкендегі қолданбадан әлдеқайда жеңіл.</div>
+</div>
+
+<div class="tabs" role="tablist" aria-label="Құрылғы · Device">
+ <button role="tab" id="t-ios" aria-controls="p-ios" aria-selected="false">iPhone · iPad</button>
+ <button role="tab" id="t-and" aria-controls="p-and" aria-selected="false">Android</button>
+ <button role="tab" id="t-pc" aria-controls="p-pc" aria-selected="false">Компьютер · Computer</button>
+</div>
+
+<section class="card" id="p-ios" role="tabpanel" aria-labelledby="t-ios">
+ <h2>iPhone не iPad</h2><p class="sub">Safari браузерінде ашу керек. · Use Safari.</p>
+ <ol class="steps">
+  <li>TilBridge сайтын <b>Safari</b>-де аш: <a href="./">ighafoor0312-beep.github.io/tilbridge</a><span class="en" lang="en">Open the site in Safari.</span></li>
+  <li>Төмендегі <b>Бөлісу</b> батырмасын бас (жоғары қараған көрсеткісі бар шаршы).<span class="en" lang="en">Tap the Share button (a square with an arrow).</span></li>
+  <li>Тізімнен <b>«На экран „Домой“» / «Add to Home Screen»</b> таңда. Көрінбесе, тізімді төмен сырғыт.<span class="en" lang="en">Choose “Add to Home Screen”; scroll down if you don't see it.</span></li>
+  <li><b>Қосу / Add</b> бас. Экранда TilBridge белгішесі пайда болады.<span class="en" lang="en">Tap Add. The TilBridge icon appears on your home screen.</span></li>
+ </ol>
+ <p class="note">Chrome не басқа браузерде ашсаң, iOS 16.4 және одан жаңа нұсқада Бөлісу мәзірінде де «Add to Home Screen» бар.<span class="en mute" lang="en" style="display:block">On iOS 16.4 and newer, other browsers also offer “Add to Home Screen” in the Share menu.</span></p>
+</section>
+
+<section class="card" id="p-and" role="tabpanel" aria-labelledby="t-and">
+ <h2>Android</h2><p class="sub">Chrome, Samsung Internet не Edge. · Chrome, Samsung Internet or Edge.</p>
+ <ol class="steps">
+  <li>Сайтты Chrome-да аш.<span class="en" lang="en">Open the site in Chrome.</span></li>
+  <li>Жоғарыдағы <b>«Қазір орнату»</b> батырмасын бас. Не болмаса, мәзірден (<kbd>⋮</kbd>) <b>«Install app» / «Қолданбаны орнату»</b> таңда.<span class="en" lang="en">Tap “Install now” above, or open the menu (⋮) and choose “Install app”.</span></li>
+  <li><b>Орнату / Install</b> бас. TilBridge қолданбалар тізімінде пайда болады.<span class="en" lang="en">Tap Install. TilBridge appears with your other apps.</span></li>
+ </ol>
+ <div id="apk" hidden class="note"><b>Дүкен арқылы орнатқың келе ме?</b> <span id="stores"></span></div>
+</section>
+
+<section class="card" id="p-pc" role="tabpanel" aria-labelledby="t-pc">
+ <h2>Компьютер · Computer</h2><p class="sub">Windows, macOS, Linux: Chrome не Edge. · Chrome or Edge.</p>
+ <ol class="steps">
+  <li>Сайтты Chrome не Edge браузерінде аш.<span class="en" lang="en">Open the site in Chrome or Edge.</span></li>
+  <li>Мекенжай жолағының оң жағындағы <b>орнату белгішесін</b> (монитор мен көрсеткі) бас, не жоғарыдағы «Қазір орнату» батырмасын.<span class="en" lang="en">Click the install icon at the right of the address bar, or “Install now” above.</span></li>
+  <li><b>Орнату / Install</b> бас. TilBridge өз терезесінде ашылады, Бастау мәзірінде не Dock-та тұрады.<span class="en" lang="en">Click Install. TilBridge opens in its own window and appears in the Start menu or Dock.</span></li>
+ </ol>
+ <p class="note">Mac-тағы Safari 17+: <b>File › Add to Dock</b>.<span class="en mute" lang="en" style="display:block">Safari 17+ on a Mac: File › Add to Dock.</span></p>
+</section>
+
+<section class="card">
+ <h2>Жиі қойылатын сұрақтар · FAQ</h2>
+ <p><b>Ақылы ма?</b> Жоқ, толығымен тегін. <span class="mute" lang="en">Is it paid? No, it's completely free.</span></p>
+ <p><b>Нәтижелерім жоғала ма?</b> Нәтижелер құрылғыда сақталады. Басқа құрылғыға көшіру үшін қолданбадағы <b>Онлайн</b> бөлімінен жеке код ал. <span class="mute" lang="en">Your progress stays on the device; use a personal code (Online page) to move it to another device.</span></p>
+ <p><b>Қалай өшіремін?</b> Белгішені басып тұрып, «Өшіру» таңда (басқа қолданбалар сияқты). <span class="mute" lang="en">Remove it like any other app: press and hold the icon, then Remove.</span></p>
+ <p class="mute"><a href="privacy.html">Құпиялылық саясаты · Privacy policy</a></p>
+</section>
+</main>
+<script>
+// show the right device first; "Install now" uses the browser's own install prompt when it offers one
+const ua=navigator.userAgent,ios=/iPhone|iPad|iPod/.test(ua)||(/Macintosh/.test(ua)&&navigator.maxTouchPoints>1),and=/Android/.test(ua);
+const tabs=[...document.querySelectorAll('[role=tab]')];
+function show(id){tabs.forEach(t=>{const on=t.id===id;t.setAttribute('aria-selected',on);t.tabIndex=on?0:-1;document.getElementById(t.getAttribute('aria-controls')).hidden=!on})}
+tabs.forEach(t=>t.onclick=()=>show(t.id));
+document.querySelector('[role=tablist]').onkeydown=e=>{const i=tabs.findIndex(t=>t.getAttribute('aria-selected')==='true'),d=e.key==='ArrowRight'?1:e.key==='ArrowLeft'?-1:0;if(d){const n=tabs[(i+d+tabs.length)%tabs.length];show(n.id);n.focus()}};
+show(ios?'t-ios':and?'t-and':'t-pc');
+const standalone=matchMedia('(display-mode: standalone)').matches||navigator.standalone;
+if(standalone)document.getElementById('done').hidden=false;
+let ev=null;addEventListener('beforeinstallprompt',e=>{e.preventDefault();ev=e;document.getElementById('go').hidden=false});
+document.getElementById('go').onclick=async()=>{if(!ev)return;ev.prompt();const r=await ev.userChoice;ev=null;document.getElementById('go').hidden=true;if(r.outcome==='accepted')document.getElementById('done').hidden=false};
+addEventListener('appinstalled',()=>{document.getElementById('go').hidden=true;document.getElementById('done').hidden=false});
+// store links are added here once the app is listed (see STORES)
+const STORES=[];
+if(STORES.length){document.getElementById('apk').hidden=false;document.getElementById('stores').innerHTML=STORES.map(([n,u])=>`<a href="${u}" rel="noopener">${n}</a>`).join(' · ')}
+if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js').catch(()=>{});
+</script>
+</body>
+</html>
