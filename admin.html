@@ -47,6 +47,13 @@ $('#look').onclick=async()=>{try{show($('#ro'),await api('/c/'+encodeURIComponen
 let sure=0;$('#rfm').onsubmit=async e=>{e.preventDefault();if(!sure){sure=1;$('#rv').textContent='Иә, кері қайтар';setTimeout(()=>{sure=0;$('#rv').textContent='Кері қайтару'},8000);return}sure=0;$('#rv').textContent='Кері қайтару';try{show($('#ro'),await api('/revoke/'+encodeURIComponent($('#rid').value.trim().toUpperCase()),{key:key(),body:{}}))}catch(x){bad($('#ro'),x)}};
 
 const ST={pending:'Мақұлдауды күтуде',active:'Белсенді',blocked:'Бұғатталған'},RL={student:'Оқушы',teacher:'Мұғалім',other:'Басқа'},dt=t=>{const d=new Date(t),p=x=>String(x).padStart(2,'0');return `${p(d.getDate())}.${p(d.getMonth()+1)}.${d.getFullYear()} ${p(d.getHours())}:${p(d.getMinutes())}`};
+/* after an approval: a ready message to the teacher in the admin's mail app (the server cannot email strangers without a domain) */
+function welcome(t){const site=new URL('teacher.html',location.href).href;
+ const sub='TilBridge: аккаунтыңыз мақұлданды · Your teacher account is approved';
+ const txt=`Сәлеметсіз бе, ${t.name}!\n\nTilBridge мұғалім аккаунтыңыз мақұлданды. Енді тіркелген email және құпиясөзбен кіре аласыз:\n${site}\n\nКіргеннен кейін «Сынып ашу» батырмасын басып, сынып кодын оқушыларыңызға беріңіз. Оқушылар қолданбадағы «Онлайн» бөлімінде осы кодпен сыныпқа қосылады.\n\nСұрағыңыз болса, осы хатқа жауап жазыңыз.\n\n---\nHello ${t.name}, your TilBridge teacher account is approved. Log in with your email and password: ${site}\n\nTilBridge`;
+ const href=`mailto:${encodeURIComponent(t.email)}?subject=${encodeURIComponent(sub)}&body=${encodeURIComponent(txt)}`;
+ $('#ao').innerHTML=`<p class="ok" role="status"><b>${esc(t.name)} мақұлданды.</b> Хат дайын: пошта бағдарламаң ашылмаса, <a class="btn sea" href="${esc(href)}">Мұғалімге хат жіберу ✉</a></p>`;
+ location.href=href}
 async function loadAll(){const k=key();if(!k)return;$('#ao').innerHTML='';let T,M;try{[T,M]=await Promise.all([api('/admin/teachers',{key:k}),api('/admin/messages',{key:k})])}catch(x){return bad($('#ao'),x)}
  const pend=T.teachers.filter(t=>t.status==='pending').length,nw=M.messages.filter(m=>m.status==='new').length;
  $('#th').textContent=`Мұғалімдер${pend?` · ${pend} жаңа өтініш`:''}`;$('#mh').textContent=`Хабарлар${nw?` · ${nw} жаңа`:''}`;
@@ -57,7 +64,7 @@ async function loadAll(){const k=key();if(!k)return;$('#ao').innerHTML='';let T,
   <div class="meta"><span>${esc(m.name)}</span><a href="${rep(m)}">${esc(m.email)}</a><span>${dt(m.created)}</span>${m.page?`<span>${esc(m.page)}</span>`:''}</div>
   <p style="white-space:pre-wrap;margin:12px 0 0">${esc(m.body)}</p>
   <div class="acts"><a class="btn sea" href="${rep(m)}">Жауап беру</a><button class="btn" data-m="${esc(m.id)}" data-s="${m.status==='new'?'done':'new'}">${m.status==='new'?'Қаралды':'Жаңа деп белгілеу'}</button><button class="btn" data-m="${esc(m.id)}" data-s="delete">Өшіру</button></div></div>`).join('')}</div>`:'<p class="mute">Әзірге хабар жоқ.</p>';
- $$('[data-t]').forEach(b=>b.onclick=async()=>{try{await api('/admin/teachers/'+b.dataset.t,{key:k,body:{status:b.dataset.s}});loadAll()}catch(x){bad($('#ao'),x)}});
+ $$('[data-t]').forEach(b=>b.onclick=async()=>{try{await api('/admin/teachers/'+b.dataset.t,{key:k,body:{status:b.dataset.s}});const t=T.teachers.find(x=>x.id===b.dataset.t);await loadAll();if(b.dataset.s==='active'&&t)welcome(t)}catch(x){bad($('#ao'),x)}});
  $$('[data-m]').forEach(b=>b.onclick=async()=>{try{await api('/admin/messages/'+b.dataset.m,{key:k,body:{status:b.dataset.s}});loadAll()}catch(x){bad($('#ao'),x)}})}
 $('#load').onclick=loadAll;$('#k').onkeydown=e=>{if(e.key==='Enter')loadAll()};if(key())loadAll();
 const medal=()=>{const v=Number($('#sc').value);$('#md').textContent=!Number.isInteger(v)||v<60||v>100?'60–100':v>=95?'Navy medal · Excellence':v>=80?'Gold medal · Achievement':'Silver medal · Completed'};$('#sc').oninput=medal;medal();
