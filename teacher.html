@@ -56,7 +56,8 @@ function login(note=''){m.innerHTML=`<h1>Мұғалім панелі</h1><p clas
  $('#lf').onsubmit=async e=>{e.preventDefault();try{const j=await api('/t/login',{body:{email:$('#le').value,password:$('#lp').value}});keep(j.token,$('#rem').checked);list()}catch(x){$('#lo').innerHTML=err(x)}};
  $('#rf').onsubmit=async e=>{e.preventDefault();try{await api('/t/register',{body:{name:$('#rn').value,school:$('#rs').value,email:$('#re').value,password:$('#rp').value}});$('#rf').innerHTML='<p class="ok" role="status"><b>Тіркелдің!</b> Әкімші мақұлдаған соң осы email және құпиясөзбен кіре аласың.</p>';$('#ro').innerHTML=''}catch(x){$('#ro').innerHTML=err(x)}};
  $('#af').onsubmit=async e=>{e.preventDefault();const k=$('#ak').value.trim();try{await api('/t/me',{key:k});keep(k,false);list()}catch(x){$('#ao').innerHTML=err(x)}};
- contactWire()}
+ contactWire();
+ if(location.hash==='#register'){const f=$('#rf');f.scrollIntoView({block:'center'});$('#rn').focus({preventScroll:true})}}
 async function list(){m.innerHTML='<p class="mute">…</p>';let j,me;try{[j,me]=await Promise.all([api('/t/classes',{key:KEY}),api('/t/me',{key:KEY})])}catch(e){keep('');return login(e.status===401?'':err(e))}
  m.innerHTML=`<div class="row" style="justify-content:space-between"><div><h1>Сыныптарым</h1><p class="mute small" style="margin:0">${esc(me.name)}${me.school?' · '+esc(me.school):''}${me.admin?' · барлық сыныптар':''}</p></div><button class="btn" id="out">Шығу</button></div>
  <form class="card row" id="nf"><input id="cn" placeholder="Сынып атауы, мысалы 9Ә ағылшын" aria-label="Сынып атауы" maxlength="60" style="flex:1 1 260px"><label class="row small">Деңгей <select id="cb" aria-label="Деңгей">${LVS.map(([id,l])=>`<option value="${id}">${l}</option>`).join('')}</select></label><button class="btn pri">Сынып ашу</button></form><div id="nm"></div>
