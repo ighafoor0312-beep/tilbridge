@@ -15,6 +15,7 @@ table{width:100%;border-collapse:collapse;font-size:14px}th,td{text-align:left;p
 .scroll{overflow-x:auto}.big{font:900 34px/1.2 Nunito,sans-serif;color:var(--hi);letter-spacing:2px}
 .status{border-radius:20px;padding:22px;margin:16px 0}.status.v{background:var(--okbg)}.status.r{background:var(--badbg)}
 :focus-visible{outline:3px solid var(--sun);outline-offset:2px}
+#print{display:none}@media print{body.pc>*:not(#print){display:none!important}#print{display:block}#print.cert{page:cert}#print.cert .czw{width:297mm;max-width:none;margin:0}}@page cert{size:A4 landscape;margin:0}
 </style>
 <script>const API=(()=>{try{return localStorage.getItem('lingora-api')||''}catch(e){return ''}})()||'https://lingora.ighafoor0312.workers.dev';
 const $=(s,r=document)=>r.querySelector(s),$$=(s,r=document)=>[...r.querySelectorAll(s)],esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -27,14 +28,21 @@ const LV={Completed:'Аяқтады · Completed',Achievement:'Жақсы нәт
 <div id="out" aria-live="polite"></div>
 <p class="small mute" style="margin-top:30px">Сертификат TilBridge қолданбасында оқығанын растайды. Ол ресми тіл сертификаты емес (CEFR, IELTS). <span lang="en">The certificate confirms study in the TilBridge app. It is not an official language certificate.</span></p>
 </main><script>
-async function check(id){const o=$('#out');id=id.trim().toUpperCase();if(!id)return;o.innerHTML='<p class="mute">…</p>';
+async function check(id){const o=$('#out');id=id.trim().toUpperCase();if(!id)return;o.innerHTML='<p class="mute">…</p>';SHOWN=null;
  try{const c=await api('/c/'+encodeURIComponent(id));const v=c.status==='valid';
   o.innerHTML=`<div class="status ${v?'v':'r'}"><h2 style="margin-top:0" class="${v?'ok':'bad'}">${v?'✓ Жарамды · Valid':'✗ Кері қайтарылған · Revoked'}</h2><p style="font:italic 30px/1.2 Georgia,serif;margin:6px 0" lang="en">${esc(c.name)}</p>
   <table><tr><th>Курс · Course</th><td lang="en">English ${esc(LGCERT.level(c.book))} · Lessons 1–${esc(c.lessons)}</td></tr><tr><th>Деңгей · Level</th><td>${esc(LV[c.level]||c.level)}</td></tr><tr><th>Жаттығулар · Exercises</th><td>${esc(c.avg)}%</td></tr><tr><th>Күні · Date</th><td>${esc(c.date)}</td></tr><tr><th>ID</th><td lang="en">${esc(c.id)}</td></tr>
   <tr><th>Тексерілді · Checked</th><td>${c.issuedBy==='admin'?'TilBridge әкімшісі берді · issued by the TilBridge admin':'Нәтижелер автоматты түрде тексерілді · progress checked automatically'}</td></tr>${v?'':`<tr><th>Кері қайтарылды · Revoked</th><td>${esc((c.revokedAt||'').slice(0,10))}</td></tr>`}</table></div>`
   const u=location.href.split('#')[0].split('?')[0]+'?id='+encodeURIComponent(c.id);let qr='';try{const q=qrcode(0,'M');q.addData(u);q.make();qr=q.createSvgTag({cellSize:4,margin:0,scalable:true,alt:'QR'})}catch(e){}
-  try{o.insertAdjacentHTML('beforeend',`<h2>Сертификат · Certificate</h2>${LGCERT.doc(c,u,qr)}`)}catch(e){}}
+  try{o.insertAdjacentHTML('beforeend',`<h2>Сертификат · Certificate</h2><div class="row"><button class="btn sea" id="dl" type="button">Жүктеу (PNG) · Download</button><button class="btn" id="pr" type="button">Басып шығару / PDF · Print</button></div>${LGCERT.doc(c,u,qr)}`);
+   $('#dl').onclick=async()=>{const b=$('#dl');b.disabled=true;try{await LGCERT.save(c,qr)}catch(e){alertBox('Сурет жасалмады: «Басып шығару / PDF» батырмасын қолдан. · Could not make the image: use Print / PDF.')}b.disabled=false};
+   SHOWN={c,u,qr};$('#pr').onclick=()=>print()}catch(e){}}
  catch(e){o.innerHTML=`<div class="status r"><b class="bad">${e.status===404?'Мұндай сертификат табылмады · No certificate with this ID':'Байланыс болмады · Could not connect'}</b></div>`}}
+/* printing (the button or the browser's own Print / Save as PDF): only the certificate, on one landscape page */
+let SHOWN=null;
+addEventListener('beforeprint',()=>{if(!SHOWN||$('#print'))return;const p=document.createElement('div');p.id='print';p.className='cert';p.innerHTML=LGCERT.doc(SHOWN.c,SHOWN.u,SHOWN.qr);document.body.append(p);document.body.classList.add('pc')});
+addEventListener('afterprint',()=>{const p=$('#print');if(p)p.remove();document.body.classList.remove('pc')});
+function alertBox(t){$('#out').insertAdjacentHTML('beforeend',`<p class="bad" role="alert">${esc(t)}</p>`)}
 addEventListener('DOMContentLoaded',()=>{const q=new URLSearchParams(location.search).get('id');if(q){$('#id').value=q;check(q)}});
 $('#f').onsubmit=e=>{e.preventDefault();history.replaceState(null,'','?id='+encodeURIComponent($('#id').value.trim().toUpperCase()));check($('#id').value)};
 </script></body></html>
