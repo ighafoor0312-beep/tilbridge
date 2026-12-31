@@ -4,7 +4,7 @@
 // Lessons are not pre-cached: only the level the learner opens is downloaded and saved (others when they switch).
 // Everything else (exam pages, teacher, exam sets …): network first, but a slow network falls back to the saved copy after 4 s.
 // Audio is only cached when the learner saves it in Баптаулар › Офлайн (mobile data!); then it is served from the cache.
-const V = "b79e353a64";
+const V = "3c72eac537";
 const SHELL = "ek-shell-" + V, DATA = "ek-data";
 const PRE = ["index.html", "manifest.webmanifest", "icons/icon-192.png", "img/logo-light.png", "img/logo-dark.png", "img/word-light.png", "img/word-dark.png", "icons/favicon.png", "fonts/inter-cyrillic-ext.woff2", "fonts/inter-cyrillic.woff2", "fonts/inter-latin-ext.woff2", "fonts/inter-latin.woff2", "fonts/nunito-cyrillic-ext.woff2", "fonts/nunito-cyrillic.woff2", "fonts/nunito-latin-ext.woff2", "fonts/nunito-latin.woff2"];
 self.addEventListener("install", e => e.waitUntil(caches.open(SHELL).then(c => c.addAll(PRE.map(u => new Request(u, { cache: "no-cache" })))).then(() => self.skipWaiting())));
